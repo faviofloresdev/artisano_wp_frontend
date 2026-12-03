@@ -227,7 +227,7 @@ test('F20 robots and sitemap include public indexable routes and exclude private
 
 test('F21 section separators stay decorative and the vivid hero keeps original media and visible focus', async () => {
   await go('/es');
-  assert.equal(await page.$$eval('.section-divider', elements => elements.length), 5);
+  assert.equal(await page.$$eval('.section-divider', elements => elements.length), 4);
   assert.equal(await page.$$eval('.section-divider', elements => elements.every(el => el.getAttribute('aria-hidden') === 'true' && !el.querySelector('a,button,input'))), true);
   await page.waitForFunction(() => [...document.querySelectorAll('.hero-art img')].length === 2 && [...document.querySelectorAll('.hero-art img')].every(image => image.complete && image.naturalWidth > 0));
   const contrast = await page.$eval('.hero-actions a', el => {
@@ -249,6 +249,9 @@ test('F22 home category buttons filter in place in ES/EN and reset to all', asyn
     await go('/'+locale);
     assert.equal(await page.$$eval('#products .product-card',e=>e.length),7);
     assert.equal(await page.$$eval('.home-category-pills a',e=>e.length),3);
+    assert.equal(await page.$eval('#products h2',e=>e.textContent),locale==='es'?'¿Qué se te antoja hoy?':'What are you craving?');
+    assert.equal(await page.$$eval('.family-card,.family-grid',e=>e.length),0,'large family cards were replaced');
+    assert.equal(await page.$$eval('#products',e=>e.length),1,'one consolidated product section');
     const cards=await page.$$eval('#products .product-card',elements=>elements.map(e=>{const r=e.getBoundingClientRect();return {top:Math.round(r.top),left:r.left,width:r.width};}));
     const rows=Object.values(cards.reduce((groups,card)=>{groups[card.top]=(groups[card.top]||0)+1;return groups;},{}));
     assert.deepEqual(rows,[4,3]);

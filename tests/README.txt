@@ -51,3 +51,7 @@ Verificaci?n home categor?as 3 diciembre2026: build/TypeScript y23/23pruebas p?b
 
 HOME SIETE PRODUCTOS ? 3 DICIEMBRE2026
 F02/F19/F21/F22/F23 cubren la ampliaci?n a7, filas reales4+3centradas en ES/EN, selecci?n y retorno a Todos, menos productos disponibles, recarga, m?vil y vac?o/fallo/recuperaci?n. Ejecuci?n dirigida: node --test --test-concurrency=1 --test-name-pattern="F02|F19|F21|F22|F23" tests/e2e/public-site.test.cjs, con la simulaci?n y compose.test.yaml ya descritos. Evidencia tmp/home_siete_2026-12-03.
+
+
+CORRECCIÓN: SECCIÓN QUÉ SE TE ANTOJA HOY
+Se reemplazan sus tarjetas grandes por los filtros compactos y el listado de siete productos. Se retira el segundo bloque de productos. F22 comprueba la sección exacta, ausencia de .family-card/.family-grid y bloque único; F21 conserva cuatro separadores decorativos. Evidencia tmp/home_antojo_2026-12-03.

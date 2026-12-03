@@ -11,10 +11,6 @@ import { SectionDivider } from './section-divider';
 export async function HomePage({ locale, category }: { locale: Locale; category?: string }) {
   const t = copy[locale];
   const [catalog, groups] = await Promise.all([products(locale, 1, '', category).catch(() => null), categories(locale).catch(() => [])]);
-  const familyLink = (name: string) => {
-    const category = groups.find(group => group.name.toLowerCase().includes(name));
-    return href(locale, 'shop') + (category ? `?category=${encodeURIComponent(category.slug)}` : '');
-  };
   return <>
     <section className="home-hero"><div className="site-container home-hero-grid">
       <div className="home-hero-copy"><h1>{t.heroTitle}</h1><p className="hero-description">{t.heroText}</p>
@@ -23,16 +19,8 @@ export async function HomePage({ locale, category }: { locale: Locale; category?
       <div className="hero-art"><FoodArt /></div>
     </div></section>
     <SectionDivider tone="orange" />
-    <section className="site-container section-pad">
-      <div className="section-heading"><h2>{t.families}</h2><p>{t.familiesText}</p></div>
-      <div className="family-grid">
-        <Link href={familyLink('arepa')} className="family-card family-card--teal"><div><h3>{t.arepas}</h3><p>{t.explore}</p></div><FoodArt kind="arepa" /></Link>
-        <Link href={familyLink('empanada')} className="family-card family-card--orange"><div><h3>{t.empanadas}</h3><p>{t.explore}</p></div><FoodArt kind="empanada" /></Link>
-      </div>
-    </section>
-    <SectionDivider tone="paper" />
-    <section id="products" className="featured-section section-pad"><div className="site-container">
-      <div className="section-heading section-heading--row"><div><h2>{t.featured}</h2><p>{t.featuredText}</p></div><Link href={href(locale, 'shop')} className="text-link">{t.allProducts}</Link></div>
+    <section id="products" className="featured-section section-pad" aria-labelledby="home-products-title"><div className="site-container">
+      <div className="section-heading section-heading--row"><div><h2 id="home-products-title">{t.families}</h2><p>{t.familiesText}</p></div><Link href={href(locale, 'shop')} className="text-link">{t.allProducts}</Link></div>
       <nav className="category-pills home-category-pills" aria-label={t.category}>
         <Link href={`${href(locale)}#products`} aria-current={!category ? 'true' : undefined}>{t.all}</Link>
         {groups.map(group => <Link key={group.id} href={`${href(locale)}?category=${encodeURIComponent(group.slug)}#products`} aria-current={category === group.slug ? 'true' : undefined}>{group.name}</Link>)}

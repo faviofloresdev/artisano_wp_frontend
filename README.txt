@@ -71,3 +71,7 @@ Botones compactos de categor?as publicadas y Todos sobre los productos. Navegaci
 
 ACTUALIZACI?N HOME ? SIETE PRODUCTOS
 La secci?n del home muestra hasta siete productos por categor?a (o Todos). En escritorio son dos filas de4y3, con segunda fila centrada cuando hay siete; tablet2columnas y m?vil1columna. Los botones siguen siendo compactos y los datos provienen solo del cat?logo publicado. Sustituye el l?mite previo de cuatro del home; no modifica tienda ni API.
+
+
+CORRECCIÓN: SECCIÓN QUÉ SE TE ANTOJA HOY
+Se reemplazan sus tarjetas grandes por los filtros compactos y el listado de siete productos. Se retira el segundo bloque de productos. F22 comprueba la sección exacta, ausencia de .family-card/.family-grid y bloque único; F21 conserva cuatro separadores decorativos. Evidencia tmp/home_antojo_2026-12-03.
