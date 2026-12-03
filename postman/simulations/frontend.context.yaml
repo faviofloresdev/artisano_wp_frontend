@@ -1,0 +1,30 @@
+purpose:
+  stands_in_for: ARTISANO public catalog API only, based on the backend OpenAPI contract.
+  unblocks: Local frontend ES/EN navigation, category filtering, pagination, product detail and controlled failure tests.
+assumptions:
+  - id: published-projection
+    status: supported
+    claim: Public reads return only the current published projection in the requested locale, with data and pagination envelopes.
+    reason: Backend contract and real PostgreSQL HTTP tests establish this limited read contract; the mock models it with synthetic fixtures.
+    verification: Backend tests/integration/public-catalog.test.cjs verifies projection, locale and withdrawal. 20 frontend browser tests passed against this HTTP simulation on 2026-12-02; real backend integration suite passed separately (22 tests).
+    source: ../artisanobites_wp_backend/docs/api/catalog.openapi.json; ../artisanobites_wp_backend/tests/integration/public-catalog.test.cjs
+    updated_at: '2026-12-02'
+  - id: no-commercial-behavior
+    status: unknown
+    claim: Purchase, stock, payment and message delivery will have separate authenticated and idempotent backend flows.
+    reason: These flows are not implemented or modeled by this catalog simulation. Passing frontend tests does not establish their behavior.
+    verification: No provider calls or commercial writes are made by this simulation. Contact fails closed in the frontend endpoint.
+    source: src/app/api/contact/route.ts; Proyecto architecture sections 18-20
+    updated_at: '2026-12-02'
+dependencies:
+  catalog:
+    source: Local ARTISANO backend contract, owned by this project. No signed-in external workspace search or cloud publication.
+    limitations: Synthetic public entries and controlled availability modes; no database, authorization, real media or stock validation.
+verification:
+  status: verified-locally
+  evidence: 20 of 20 browser tests passed; production build and TypeScript passed; local Postman smoke passed 3 requests and 8 assertions. Real PostgreSQL integration passed 22 tests separately. This establishes only the public consumer scope, not purchase, private authorization or production capacity.
+
+# Home category filtering reuses the published category query contract.
+# 2026-12-03: no mock behavior or upstream API changed. F22/F23 exercise
+# home GET selection, reset, ES/EN, invalid input, empty and unavailable modes.
+# Fixtures remain synthetic and do not establish production media/catalog content.

@@ -1,0 +1,8 @@
+simulation: artisano-frontend-catalog
+routing: path
+mocks:
+  - name: catalog
+    routeKey: catalog
+    origin:
+      - backend
+    path: postman/mocks/catalog

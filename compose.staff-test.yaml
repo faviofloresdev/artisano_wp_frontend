@@ -1,0 +1,31 @@
+﻿name: artisano-staff-frontend-qa
+services:
+  frontend:
+    image: node:24.22.3-bookworm-slim
+    working_dir: /app
+    environment:
+      STRAPI_URL: http://artisano-staff-qa:1338
+      SITE_URL: http://127.0.0.1:3001
+      NEXT_TELEMETRY_DISABLED: '1'
+      npm_config_cache: /task-tmp/npm-cache
+    ports:
+      - '127.0.0.1:3001:3000'
+    volumes:
+      - .:/app
+      - modules:/app/node_modules
+      - next:/app/.next
+      - ../../tmp/frontend:/task-tmp
+    networks:
+      - backend
+    command: [npm, run, start]
+volumes:
+  modules:
+    external: true
+    name: artisano-frontend_frontend_modules
+  next:
+    external: true
+    name: artisano-frontend_frontend_next
+networks:
+  backend:
+    external: true
+    name: artisano-backend_default

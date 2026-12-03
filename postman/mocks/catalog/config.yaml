@@ -1,0 +1,11 @@
+version: 1
+id: 5a3a5ea1-9fbc-4ffa-b570-9e308413d704
+name: artisano-catalog
+slug: artisano-catalog
+protocol: http
+port: 4311
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./handler.cjs
+    default: true
