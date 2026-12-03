@@ -47,3 +47,7 @@ ADMIN REAL AISLADO ? 3 DICIEMBRE 2026
 Ver ../artisanobites_wp_backend/tests/STAFF-ACCESS.txt desde ra?z Proyecto para pasos completos de preparaci?n, build sin servidores, helper de fixture, compose.staff-test.yaml y npm run test:admin:access. Siete casos secuenciales, requieren identidad nueva del helper en cada ejecuci?n. No corren contra usuarios reales. Cerrar QA antes de restaurar preview normal; puerto3001 compartido con QA p?blico. El smoke test:admin:categories comprueba /admin200 y ausencia de rutas de escritura; no acredita CRUD ni reemplaza los siete flujos de acceso.
 
 Verificaci?n home categor?as 3 diciembre2026: build/TypeScript y23/23pruebas p?blicas aprobadas, incluidos F22/F23. Capturas desktop/m?vil revisadas; evidencia tmp/home_categorias_2026-12-03. Cat?logo simulado, sin cambios de contrato backend.
+
+
+HOME SIETE PRODUCTOS ? 3 DICIEMBRE2026
+F02/F19/F21/F22/F23 cubren la ampliaci?n a7, filas reales4+3centradas en ES/EN, selecci?n y retorno a Todos, menos productos disponibles, recarga, m?vil y vac?o/fallo/recuperaci?n. Ejecuci?n dirigida: node --test --test-concurrency=1 --test-name-pattern="F02|F19|F21|F22|F23" tests/e2e/public-site.test.cjs, con la simulaci?n y compose.test.yaml ya descritos. Evidencia tmp/home_siete_2026-12-03.

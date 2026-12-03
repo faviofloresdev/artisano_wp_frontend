@@ -67,3 +67,7 @@ Build de producción aprobado; siete flujos de navegador contra backend real ais
 
 HOME: FILTRO DE CATEGOR?AS ? 3 DICIEMBRE 2026
 Botones compactos de categor?as publicadas y Todos sobre los productos. Navegaci?n GET en el home (?category=slug#products), hasta cuatro fichas, dise?o4/2/1columnas, selecci?n visible y teclado. F22/F23 cubren ES/EN, selecci?n/reset/recarga/m?vil y vac?o/fallo/entrada inv?lida sobre simulaci?n HTTP existente; no cambi? el contrato backend.
+
+
+ACTUALIZACI?N HOME ? SIETE PRODUCTOS
+La secci?n del home muestra hasta siete productos por categor?a (o Todos). En escritorio son dos filas de4y3, con segunda fila centrada cuando hay siete; tablet2columnas y m?vil1columna. Los botones siguen siendo compactos y los datos provienen solo del cat?logo publicado. Sustituye el l?mite previo de cuatro del home; no modifica tienda ni API.

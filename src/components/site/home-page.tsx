@@ -37,7 +37,7 @@ export async function HomePage({ locale, category }: { locale: Locale; category?
         <Link href={`${href(locale)}#products`} aria-current={!category ? 'true' : undefined}>{t.all}</Link>
         {groups.map(group => <Link key={group.id} href={`${href(locale)}?category=${encodeURIComponent(group.slug)}#products`} aria-current={category === group.slug ? 'true' : undefined}>{group.name}</Link>)}
       </nav>
-      {catalog && catalog.data.length > 0 ? <div className="product-grid home-product-grid">{catalog.data.slice(0, 4).map(item => <ProductCard key={item.id} item={item} locale={locale} />)}</div> : <div className="catalog-notice"><p>{catalog ? messages[locale].empty : messages[locale].unavailable}</p><Link href={`${href(locale)}#products`} className="text-link">{t.clearFilters}</Link></div>}
+      {catalog && catalog.data.length > 0 ? <div className="product-grid home-product-grid">{catalog.data.slice(0, 7).map(item => <ProductCard key={item.id} item={item} locale={locale} />)}</div> : <div className="catalog-notice"><p>{catalog ? messages[locale].empty : messages[locale].unavailable}</p><Link href={`${href(locale)}#products`} className="text-link">{t.clearFilters}</Link></div>}
     </div></section>
     <SectionDivider tone="paper" />
     <section className="site-container section-pad editorial-grid">

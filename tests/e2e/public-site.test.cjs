@@ -47,7 +47,7 @@ test('F02 desktop home matches the map and uses the original logo with no layout
   assert.match(await text('h1'), /Momentos que saben a casa/);
   assert.equal(await page.$$eval('#main-navigation > a', elements => elements.length), 5);
   assert.equal(await page.$eval('header img', el => el.complete && el.naturalWidth > 0), true);
-  assert.equal(await page.$$eval('.product-card', elements => elements.length), 4);
+  assert.equal(await page.$$eval('.product-card', elements => elements.length), 7);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.ok(!(await text()).includes('suscripción'));
   await page.screenshot({ path: path.join(artifactDir, 'home-desktop.png'), fullPage: true });
@@ -245,9 +245,15 @@ test('F21 section separators stay decorative and the vivid hero keeps original m
 
 test('F22 home category buttons filter in place in ES/EN and reset to all', async () => {
   for (const locale of ['es','en']) {
+    await page.setViewport({width:1440,height:1000});
     await go('/'+locale);
-    assert.equal(await page.$$eval('#products .product-card',e=>e.length),4);
+    assert.equal(await page.$$eval('#products .product-card',e=>e.length),7);
     assert.equal(await page.$$eval('.home-category-pills a',e=>e.length),3);
+    const cards=await page.$$eval('#products .product-card',elements=>elements.map(e=>{const r=e.getBoundingClientRect();return {top:Math.round(r.top),left:r.left,width:r.width};}));
+    const rows=Object.values(cards.reduce((groups,card)=>{groups[card.top]=(groups[card.top]||0)+1;return groups;},{}));
+    assert.deepEqual(rows,[4,3]);
+    assert.ok(cards[4].left>cards[0].left,'second row is centered');
+    assert.ok(Math.abs(cards[4].width-cards[0].width)<1,'same card width in both rows');
     const pillsBox=await page.$eval('.home-category-pills',e=>e.getBoundingClientRect().bottom);
     const productsTop=await page.$eval('.home-product-grid',e=>e.getBoundingClientRect().top);
     assert.ok(pillsBox<productsTop);
@@ -256,7 +262,7 @@ test('F22 home category buttons filter in place in ES/EN and reset to all', asyn
     assert.equal(new URL(page.url()).hash,'#products');
     assert.equal(await page.$eval('.home-category-pills a[aria-current]',e=>e.textContent),'Empanadas');
     const names=await page.$$eval('#products .product-card h3',e=>e.map(x=>x.textContent));
-    assert.equal(names.length,4);
+    assert.equal(names.length,6);
     assert.ok(names.every(name=>Number(name.match(/\d+/)[0])%2===0));
     await page.reload({waitUntil:'networkidle0'});
     assert.equal(await page.$eval('.home-category-pills a[aria-current]',e=>e.textContent),'Empanadas');
@@ -280,7 +286,7 @@ test('F23 home category empty, invalid and dependency failure never show unrelat
   assert.equal(await page.$$eval('#products .product-card',e=>e.length),0);
   assert.ok(await page.$('#products .catalog-notice'));
   await clickNavigate('#products .catalog-notice a');
-  assert.equal(await page.$$eval('#products .product-card',e=>e.length),4);
+  assert.equal(await page.$$eval('#products .product-card',e=>e.length),7);
   assert.equal((await go('/es?category=bad_value')).status(),404);
   assert.equal((await go('/es?category=arepas&category=empanadas')).status(),404);
   await mode('empty');await go('/es');
@@ -290,5 +296,5 @@ test('F23 home category empty, invalid and dependency failure never show unrelat
   assert.equal(await page.$$eval('#products .product-card',e=>e.length),0);
   assert.ok(await page.$('#products .catalog-notice'));
   await mode('normal');await page.reload({waitUntil:'networkidle0'});
-  assert.equal(await page.$$eval('#products .product-card',e=>e.length),4);
+  assert.equal(await page.$$eval('#products .product-card',e=>e.length),7);
 });
