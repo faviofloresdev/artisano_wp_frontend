@@ -1,7 +1,8 @@
 'use client';
 import{RefreshButton}from'./refresh-button';
 import {AdminNotifications} from './admin-alerts';
-import { WorkspaceNavigation, WorkspaceHome, workspaceEntries, type AdminModule } from './workspace-navigation';
+import { WorkspaceNavigation, workspaceEntries, type AdminModule } from './workspace-navigation';
+import { WorkspaceDashboard } from './workspace-dashboard';
 import { ManagementEditor } from './management-editor';
 import { MediaLibrary } from './media-library';
 import { SetupKey } from './setup-key';
@@ -83,7 +84,7 @@ export function AdminPortal({locale:initialLocale}:{locale:'es'|'en'}){
    {stage==='ready'&&<p className="workspace-page-group">{entries.find(e=>e.id===module)?.group}</p>}
    <h1 tabIndex={-1} id="workspace-title">{stage==='ready'?(entries.find(e=>e.id===module)?.label||t.categories):stage==='factor'||stage==='confirm'?t.factor:stage==='enroll'?t.enroll:stage==='backups'?t.backups:t.title}</h1>
    {stage==='ready'&&<p className="workspace-page-description">{entries.find(e=>e.id===module)?.description||(locale==='es'?'Gestiona tu tienda, tus pedidos y el contenido de ARTISANO.':'Manage your store, orders and ARTISANO website content.')}</p>}
-   {stage==='ready'&&module==='home'&&profile&&<WorkspaceHome entries={entries} name={profile.name} locale={locale} onChange={changeModule}/>}
+   {stage==='ready'&&module==='home'&&profile&&<WorkspaceDashboard entries={entries} locale={locale} onChange={changeModule} onSessionExpired={expireSession}/>}
    {stage==='ready'&&['catalog-attributes','products','variants','categories','attributes','inventory','customers','shipping','taxes','plans','subscriptions','newsletter','finances','retailers'].includes(module)&&profile?.capabilities.some(c=>c.action===module+'.read'&&c.locales.includes(locale))&&<ManagementEditor key={module} preferenceOwner={profile?.id} resource={module} locale={locale} onOpenStores={profile?.capabilities.some(c=>c.action==='content.read')?name=>{setStoreRetailerName(name);changeModule('stores');}:undefined} onDirtyChange={setContentDirty} onSessionExpired={expireSession}/>}
    {stage==='ready'&&module==='media'&&<MediaLibrary locale={locale}/>}
    {stage==='ready'&&module==='stores'&&profile?.capabilities.some(c=>c.action==='content.read')&&<ContentEditor key="stores" initialKey="stores" initialRetailerName={storeRetailerName} locale={locale} onDirtyChange={setContentDirty} onSessionExpired={expireSession}/>}
