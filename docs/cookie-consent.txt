@@ -1,0 +1,52 @@
+COOKIES — 8 de diciembre de 2026
+
+Primera visita pública ES/EN: aviso con Aceptar todas, Solo necesarias y
+Configurar. No se guarda aceptación por navegar, hacer scroll o cerrar el
+panel. No bloquea la navegación ni aparece en /admin.
+
+Necesarias: carrito, seguridad/sesiones del personal, prevención de abuso y
+preferencias. reCAPTCHA se solicita al enviar Contacto cuando está configurado;
+no se ejecuta automáticamente al entrar en la web.
+
+Opcionales disponibles: Google Maps y Places, agrupados en Servicios externos.
+No se añaden opciones ficticias de publicidad/analítica: no están habilitadas.
+Los mapas y direcciones se bloquean tanto en los componentes como en el loader
+compartido hasta una aceptación expresa. Las direcciones manuales y el listado
+de tiendas siguen disponibles. Los enlaces externos a Google Maps no son un
+mapa embebido: solo navegan si el usuario pulsa el enlace.
+
+Persistencia: artisano_cookie_preferences, JSON URL-encoded
+{version:1,external:boolean,updatedAt:epochMilliseconds}. Sin datos de contacto,
+identificador de usuario ni información de pedidos. Duración180días, Path=/,
+SameSite=Lax, Secure en HTTPS. No es un cookie de autenticación ni un permiso
+de backend. Versión desconocida, caducidad o contenido inválido vuelven a pedir
+la elección. Si el navegador bloquea almacenamiento, conserva la elección en
+memoria de la pestaña y muestra un aviso, sin simular persistencia.
+
+Cambio: botón Preferencias de cookies en el footer y junto a funciones bloqueadas.
+Panel dialog modal nativo, teclado Tab/Shift+Tab contenido dentro del panel,
+Escape cierra sin guardar, foco vuelve al botón original sin desplazar scroll.
+Aceptar/rechazar tienen igual prominencia visual. Servicios externos desactivados
+por defecto. Guardar modifica solo esta preferencia. Si Maps ya se ejecutó,
+retirar consentimiento provoca recarga para cerrar el SDK; se explica antes de
+guardar. Cambios de otras pestañas se leen al recuperar foco. No puede deshacer
+datos ya transmitidos ni borrar cookies gestionadas en dominios de terceros.
+Con JavaScript desactivado los componentes no cargan servicios opcionales.
+
+Mantenimiento: código fijo bilingüe en cookie-preferences.tsx y lógica central
+cookie-consent.ts. El contenido de privacidad continúa siendo editable en Strapi.
+La actualización explícita backend/scripts/refresh-cookie-policy.cjs publica solo
+la base previa intacta, compara borrador y publicación, preserva personalizaciones
+o retiradas y usa el bloqueo editorial por idioma. No se ejecuta al iniciar.
+Actualizar esta documentación y la política al agregar otro proveedor/categoría.
+Esto implementa preferencias técnicas; no representa una certificación legal.
+
+Pruebas:
+node --test tests/site/cookie-consent.test.cjs tests/catalog/google-address.test.cjs
+COOKIE_TEST_BASE_URL=<loopback> node --test --test-timeout=180000 tests/site/cookies-browser.test.cjs
+El caso UI05 requiere GOOGLE_MAPS_BROWSER_KEY=cookie-test-public-placeholder en el
+servidor frontend de prueba; intercepta todo el SDK Google con un stand-in local.
+Usa el backend habitual de compras _test; solo crea carritos/cotizaciones de prueba,
+sin confirmar pagos/pedidos ni descontar stock. No usar base comercial.
+Regresión: tests/catalog/google-address-browser.test.cjs con la misma configuración.
+Capturas/logs: tmp/cookies_2026-12-08 y tmp/cookies-*.log.

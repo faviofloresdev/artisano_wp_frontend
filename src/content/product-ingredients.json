@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "arepa-tradicional",
+    "name": {
+      "es": "Arepa tradicional",
+      "en": "Traditional arepa"
+    },
+    "ingredientsEn": "Water, White Hominy Corn, Iodized Salt (Salt, Calcium Silicate [an anticaking agent], Dextrose, Potassium Iodide).",
+    "declaredAllergen": "n/a",
+    "source": {
+      "sheet": "PRODUCTOS",
+      "ingredientsCell": "F7",
+      "allergensCell": "G7"
+    }
+  },
+  {
+    "slug": "arepa-queso",
+    "name": {
+      "es": "Arepa de queso",
+      "en": "Cheese arepa"
+    },
+    "ingredientsEn": "Water, Mozzarella Cheese (Pasteurized Cultured Milk, Salt, Kosher Enzymes, Powdered Cellulose), White Hominy Corn, Salted Sweet Cream Butter (Cream [Milk], Salt), Aged Hard Cheese (Raw Milk, Salt, and Rennet).",
+    "declaredAllergen": "milk",
+    "source": {
+      "sheet": "PRODUCTOS",
+      "ingredientsCell": "F8",
+      "allergensCell": "G8"
+    }
+  },
+  {
+    "slug": "mini-arepa-queso",
+    "name": {
+      "es": "Mini arepa de queso",
+      "en": "Mini cheese arepa"
+    },
+    "ingredientsEn": "Water, Mozzarella Cheese (Pasteurized Cultured Milk, Salt, Kosher Enzymes, Powdered Cellulose), White Hominy Corn, Salted Sweet Cream Butter (Cream [Milk], Salt), Aged Hard Cheese (Raw Milk, Salt, and Rennet).",
+    "declaredAllergen": "milk",
+    "source": {
+      "sheet": "PRODUCTOS",
+      "ingredientsCell": "F9",
+      "allergensCell": "G9"
+    }
+  },
+  {
+    "slug": "empanada-carne",
+    "name": {
+      "es": "Empanada de carne",
+      "en": "Beef empanada"
+    },
+    "ingredientsEn": "Empanada Dough (Iodized Salt [Salt, Calcium Silicate (anticaking agent), Dextrose, Potassium Iodide], Corn Flour [White Corn Meal Enriched With Iron (Ferrous Fumarate), Niacin, Thiamine, Riboflavin, Folic Acid], Water, White Vinegar [White Vinegar Diluted with Water to 5% (50 Grains) Acidity], Tapioca Starch, White Pre-Cooked Corn Meal [Enriched With Niacin, Iron, Riboflavin, Thiamin, and Folic Acid]), Shredded Beef (Beef, Corn Starch, Rice Starch, Salt, Sugar, Beef Fat, Beef Stock, Onion Powder, Malt Extract, Dehydrated Garlic, Garlic Powder), Spring Onions, Potatoes, Tomatoes, Bell pepper, Vegetable Oil (Canola Oil, Safflower Oil), Tomato Sauce (Tomato Concentrate [Tomatoes], Salt, Citric Acid, Red Bell Pepper Powder, Dextrose, Spice, Natural Flavoring), Mustard (Water, Organic Vinegar, Organic Mustard Seed, Salt, Organic Turmeric, Organic Paprika), Garlic, Salt, Annatto Achiote (Annatto Seed), Black Pepper, Ground Cumin.",
+    "declaredAllergen": null,
+    "source": {
+      "sheet": "PRODUCTOS",
+      "ingredientsCell": "F10",
+      "allergensCell": "G10"
+    }
+  },
+  {
+    "slug": "mini-empanada-carne",
+    "name": {
+      "es": "Mini empanada de carne",
+      "en": "Mini beef empanada"
+    },
+    "ingredientsEn": "Empanada Dough (Iodized Salt [Salt, Calcium Silicate (anticaking agent), Dextrose, Potassium Iodide], Corn Flour [White Corn Meal Enriched With Iron (Ferrous Fumarate), Niacin, Thiamine, Riboflavin, Folic Acid], Water, White Vinegar [White Vinegar Diluted with Water to 5% (50 Grains) Acidity], Tapioca Starch, White Pre-Cooked Corn Meal [Enriched With Niacin, Iron, Riboflavin, Thiamin, and Folic Acid]), Shredded Beef (Beef, Corn Starch, Rice Starch, Salt, Sugar, Beef Fat, Beef Stock, Onion Powder, Malt Extract, Dehydrated Garlic, Garlic Powder), Spring Onions, Potatoes, Tomatoes, Bell pepper, Vegetable Oil (Canola Oil, Safflower Oil), Tomato Sauce (Tomato Concentrate [Tomatoes], Salt, Citric Acid, Red Bell Pepper Powder, Dextrose, Spice, Natural Flavoring), Mustard (Water, Organic Vinegar, Organic Mustard Seed, Salt, Organic Turmeric, Organic Paprika), Garlic, Salt, Annatto Achiote (Annatto Seed), Black Pepper, Ground Cumin.",
+    "declaredAllergen": null,
+    "source": {
+      "sheet": "PRODUCTOS",
+      "ingredientsCell": "F11",
+      "allergensCell": "G11"
+    }
+  },
+  {
+    "slug": "empanada-pollo",
+    "name": {
+      "es": "Empanada de pollo",
+      "en": "Chicken empanada"
+    },
+    "ingredientsEn": "Empanada Dough (Iodized Salt [Salt, Calcium Silicate (anticaking agent), Dextrose, Potassium Iodide], Corn Flour [White Corn Meal Enriched With Iron (Ferrous Fumarate), Niacin, Thiamine, Riboflavin, Folic Acid], Water, White Vinegar [White Vinegar Diluted with Water to 5% (50 Grains) Acidity], Tapioca Starch, White Pre-Cooked Corn Meal [Enriched With Niacin, Iron, Riboflavin, Thiamin, and Folic Acid]), Boneless Skinless Chicken Breasts, Spring Onions, Avocado Oil Mayonnaise (Avocado Oil, Filtered Water, Egg Yolks, Organic Whole Eggs, Organic Distilled White Vinegar, Organic Mustard [Distilled Organic Vinegar, Water, Organic Mustard Seed, Salt, Organic Spices], Salt, Organic Rosemary Extract), Tomatoes, Bell Pepper, Vegetable Oil (Canola Oil, Safflower Oil), Tomato Sauce (Tomato Concentrate [Tomatoes], Salt, Citric Acid, Red Bell Pepper Powder, Dextrose, Spice, Natural Flavoring), Salt, Mustard (Water, Organic Vinegar, Organic Mustard Seed, Salt, Organic Turmeric, Organic Paprika), Garlic, Annatto Achiote (Annatto Seed), Ground Cumin, Black Pepper.",
+    "declaredAllergen": "egg",
+    "source": {
+      "sheet": "PRODUCTOS",
+      "ingredientsCell": "F12",
+      "allergensCell": "G12"
+    }
+  },
+  {
+    "slug": "mini-empanada-pollo",
+    "name": {
+      "es": "Mini empanada de pollo",
+      "en": "Mini chicken empanada"
+    },
+    "ingredientsEn": "Empanada Dough (Iodized Salt [Salt, Calcium Silicate (anticaking agent), Dextrose, Potassium Iodide], Corn Flour [White Corn Meal Enriched With Iron (Ferrous Fumarate), Niacin, Thiamine, Riboflavin, Folic Acid], Water, White Vinegar [White Vinegar Diluted with Water to 5% (50 Grains) Acidity], Tapioca Starch, White Pre-Cooked Corn Meal [Enriched With Niacin, Iron, Riboflavin, Thiamin, and Folic Acid]), Boneless Skinless Chicken Breasts, Spring Onions, Avocado Oil Mayonnaise (Avocado Oil, Filtered Water, Egg Yolks, Organic Whole Eggs, Organic Distilled White Vinegar, Organic Mustard [Distilled Organic Vinegar, Water, Organic Mustard Seed, Salt, Organic Spices], Salt, Organic Rosemary Extract), Tomatoes, Bell Pepper, Vegetable Oil (Canola Oil, Safflower Oil), Tomato Sauce (Tomato Concentrate [Tomatoes], Salt, Citric Acid, Red Bell Pepper Powder, Dextrose, Spice, Natural Flavoring), Salt, Mustard (Water, Organic Vinegar, Organic Mustard Seed, Salt, Organic Turmeric, Organic Paprika), Garlic, Annatto Achiote (Annatto Seed), Ground Cumin, Black Pepper.",
+    "declaredAllergen": "egg",
+    "source": {
+      "sheet": "PRODUCTOS",
+      "ingredientsCell": "F13",
+      "allergensCell": "G13"
+    }
+  }
+]

@@ -1,4 +1,5 @@
-﻿name: artisano-staff-frontend-qa
+# Optional isolated QA only. Daily startup: ../artisano.ps1. Remove QA containers after use.
+name: artisano-staff-frontend-qa
 services:
   frontend:
     image: node:24.22.3-bookworm-slim

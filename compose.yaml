@@ -1,3 +1,4 @@
+# Legacy isolated tooling. Daily startup: ../artisano.ps1 and ../compose.yaml.
 name: artisano-frontend
 services:
   frontend:

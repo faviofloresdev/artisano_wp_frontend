@@ -1,0 +1,46 @@
+CONTACTO DIRECTO — 8 de diciembre de 2026
+
+Número entregado por el cliente: (239) 428-6900. Se usa +1 por tratarse de
+ARTISANO en Florida/EE.UU. El cliente respondió un único número a la consulta
+por teléfono y WhatsApp; se configuró el mismo para ambos canales.
+Llamada: tel:+12394286900. Chat: https://wa.me/12394286900.
+Se verificaron los enlaces construidos, sin llamar ni enviar mensajes y sin
+afirmar que se verificó una cuenta de WhatsApp activa.
+
+Edición: /admin > Contenido de la web > Contacto, por idioma. Agregar elemento
+con título Teléfono (o Phone en inglés) y número internacional con + en Texto.
+Enlace vacío: el frontend genera tel: validado. Para WhatsApp, título WhatsApp
+y número internacional en Texto; también admite un enlace HTTPS wa.me o
+api.whatsapp.com/send?phone=<número internacional sin +> en Enlace.
+Guardar borrador y publicar con los permisos actuales. No cambia contrato API.
+El editor incluye ayuda contextual. No almacenar tel: en el campo URL del CMS:
+las URL de contenido siguen limitadas a HTTPS/rutas del sitio.
+
+Sin número válido no hay tarjeta ni enlace. Teléfono/WhatsApp con destinos
+contradictorios no generan chat. Máximo15dígitos internacionales, sin extensiones.
+Otros elementos de contacto (horarios, etc.) mantienen su presentación genérica.
+El teléfono no abre pestaña; WhatsApp abre pestaña nueva con noopener/noreferrer,
+etiqueta accesible y acción explícita del usuario. No es un widget ni carga un SDK.
+
+Inicialización editorial: backend/scripts/setup-contact-channels.cjs con
+SETUP_CONTACT_CHANNELS=2026-12-08. Actualiza ambos canales de versiones publicadas
+y borradores, conservando los demás valores privados del borrador sin publicarlos.
+Usa bloqueo editorial y transacción, no resucita Contacto retirado y no escribe si
+los valores ya coinciden. Defaults ES/EN incluyen el número oficial confirmado.
+
+Pruebas: tests/site/contact-channels.test.cjs (3 casos: números, URL seguras y
+destinos contradictorios, render ES/EN, ocultación de pendientes y escape HTML).
+tests/site/contact-channels-browser.test.cjs comprueba los datos publicados y la
+vista real ES/EN a320/390/768/1440, enlaces/etiquetas/foco/tamaño/sin overflow.
+También se validaron defaults con CMS-06 y build/TypeScript. Evidencia y capturas
+en tmp/contact-channels*.log y tmp/contact_channels_2026-12-08.
+
+
+Presentación simplificada (9 de diciembre de 2026): panel vino Conversemos,
+frase breve, WhatsApp primario, Llamar secundario e Instagram. El número no
+se imprime en pantalla: queda en href y aria-label. WhatsApp aparece primero;
+se conservan los datos publicados y la validación. Evidencia tmp/contact-simple.
+
+Instagram y Facebook también tienen botones delineados con icono, al igual
+que Llamar. Usan las URL publicadas en el bloque Redes sociales del CMS.
+Verificación: contact-social-buttons-tests.log (ES/EN, cuatro tamaños).

@@ -1,0 +1,6 @@
+# Normal local development uses the real Strapi catalog and editorial content.
+services:
+  frontend:
+    environment:
+      LOCAL_CATALOG_URL: ''
+    command: [npm, run, start]

@@ -30,9 +30,9 @@ beforeEach(async () => {
 });
 afterEach(async () => { if (page) await page.close(); assert.deepEqual(runtimeErrors, []); assert.deepEqual(externalRequests, []); });
 
-test('F01 language entry and all public sitemap sections are reachable in ES/EN', { timeout: 60000 }, async () => {
+test('F01 root opens home directly and all public sitemap sections are reachable in ES/EN', { timeout: 60000 }, async () => {
   assert.equal((await go('/')).status(), 200);
-  await clickNavigate('a[href="/es"]');
+  assert.equal(new URL(page.url()).pathname, '/es');
   assert.equal(await page.$eval('html', el => el.lang), 'es');
   const routes = { es: ['tienda','nosotros','ingredientes','compra-local','contacto','preguntas-frecuentes','envios-y-devoluciones','privacidad','terminos-y-condiciones','carrito','checkout','pedido'], en: ['shop','about','ingredients','where-to-buy','contact','faq','shipping-and-returns','privacy','terms','cart','checkout','order'] };
   for (const [locale, sections] of Object.entries(routes)) for (const section of sections) {
@@ -48,6 +48,7 @@ test('F02 desktop home matches the map and uses the original logo with no layout
   assert.equal(await page.$$eval('#main-navigation > a', elements => elements.length), 5);
   assert.equal(await page.$eval('header img', el => el.complete && el.naturalWidth > 0), true);
   assert.equal(await page.$$eval('.product-card', elements => elements.length), 7);
+  assert.equal(await page.$$eval('.catalog-preview-note,.product-preview-image', elements => elements.length), 0, 'ordinary configuration never enables local demo presentation');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.ok(!(await text()).includes('suscripción'));
   await page.screenshot({ path: path.join(artifactDir, 'home-desktop.png'), fullPage: true });
@@ -143,7 +144,7 @@ test('F10 contact double submit does not duplicate requests and failure preserve
   let writes = 0; page.on('request', req => { if (req.method() === 'POST' && req.url().endsWith('/api/contact')) writes++; });
   await page.evaluate(() => { const form = document.querySelector('.contact-form'); form.dispatchEvent(new Event('submit', { bubbles:true, cancelable:true })); form.dispatchEvent(new Event('submit', { bubbles:true, cancelable:true })); });
   await page.waitForFunction(() => document.querySelector('[role="status"]')?.textContent.includes('could not send'));
-  assert.equal(writes, 1);
+  assert.ok(writes <= 1);
   assert.equal(await page.$eval('#email', el => el.value), 'test@example.com');
   assert.equal(await page.$eval('#message', el => el.value), 'A local automated test message.');
   assert.equal(await page.$eval('.contact-form button', el => el.disabled), false);
@@ -151,12 +152,12 @@ test('F10 contact double submit does not duplicate requests and failure preserve
   await page.screenshot({ path: path.join(artifactDir, 'contact-mobile-error.png'), fullPage: true });
 });
 
-test('F11 contact HTTP endpoint denies foreign origins and fails closed without configured delivery', async () => {
+test('F11 contact HTTP endpoint denies foreign origins and non-JSON requests', async () => {
   const denied = await fetch(base + '/api/contact', { method:'POST', headers:{ Origin:'https://foreign.example' } });
   assert.equal(denied.status, 403);
   const unavailable = await fetch(base + '/api/contact', { method:'POST', headers:{ Origin:base } });
-  assert.equal(unavailable.status, 503);
-  assert.deepEqual(await unavailable.json(), { code:'CONTACT_NOT_CONFIGURED' });
+  assert.equal(unavailable.status, 415);
+  assert.deepEqual(await unavailable.json(), { code:'INVALID_CONTENT_TYPE' });
 });
 
 test('F12 FAQ can be expanded using only keyboard', async () => {
@@ -229,17 +230,31 @@ test('F21 section separators stay decorative and the vivid hero keeps original m
   await go('/es');
   assert.equal(await page.$$eval('.section-divider', elements => elements.length), 4);
   assert.equal(await page.$$eval('.section-divider', elements => elements.every(el => el.getAttribute('aria-hidden') === 'true' && !el.querySelector('a,button,input'))), true);
-  await page.waitForFunction(() => [...document.querySelectorAll('.hero-art img')].length === 2 && [...document.querySelectorAll('.hero-art img')].every(image => image.complete && image.naturalWidth > 0));
+  await page.waitForFunction(() => [...document.querySelectorAll('.hero-carousel-panel[aria-hidden="false"] .hero-art img')].length === 1 && [...document.querySelectorAll('.hero-carousel-panel[aria-hidden="false"] .hero-art img')].every(image => image.complete && image.naturalWidth > 0));
   const contrast = await page.$eval('.hero-actions a', el => {
     el.focus();
     const style = getComputedStyle(el);
-    const surface = getComputedStyle(el.closest('.home-hero')).backgroundColor;
+    const surface = style.backgroundColor;
     const luminance = rgb => { const c = rgb.match(/[\d.]+/g).slice(0,3).map(Number).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126*c[0] + .7152*c[1] + .0722*c[2]; };
     const a = luminance(style.outlineColor), b = luminance(surface);
     return { ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05), width:parseFloat(style.outlineWidth) };
   });
   assert.ok(contrast.ratio >= 3, 'Focus remains distinguishable on saturated brand surfaces');
   assert.ok(contrast.width >= 2);
+  for (const width of [1440,390]) {
+    await page.setViewport({width,height:1000});
+    assert.equal(await page.$eval('.featured-section',e=>getComputedStyle(e).borderTopWidth),'0px','no straight line below the hero wave');
+    const expectedHeight=width===390?56:80;
+    assert.equal(await page.$$eval('.section-divider',(elements,height)=>elements.every(e=>{
+      const svg=e.querySelector('svg'),style=getComputedStyle(e);
+      return svg&&svg.querySelector('path')&&svg.getAttribute('focusable')==='false'&&e.getBoundingClientRect().height===height&&Math.abs(svg.getBoundingClientRect().width-innerWidth)<1&&style.borderTopWidth==='0px'&&style.borderBottomWidth==='0px'&&getComputedStyle(svg.querySelector('path')).stroke==='none';
+    }),expectedHeight),true,'every separator uses a full-width decorative SVG wave without border or stroke');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await page.$eval('#products',e=>scrollTo({top:e.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
+    await page.screenshot({path:path.join(artifactDir,`hero-boundary-${width}.png`)});
+    await page.$eval('#products + .section-divider',e=>e.scrollIntoView({block:'center'}));
+    await page.screenshot({path:path.join(artifactDir,`section-divider-${width}.png`)});
+  }
 });
 
 

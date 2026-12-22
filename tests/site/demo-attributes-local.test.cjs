@@ -1,0 +1,10 @@
+﻿const {test}=require('node:test'),assert=require('node:assert/strict'),puppeteer=require('puppeteer-core'),fs=require('node:fs/promises'),path=require('node:path');
+test('Local demo attributes: bilingual shop filters and product information use real Strapi data',{timeout:120000},async()=>{
+ const b=await puppeteer.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true});const out=path.resolve(__dirname,'../../../../tmp/demo-attributes');await fs.mkdir(out,{recursive:true});
+ try{for(const locale of ['es','en'])for(const width of [390,1440]){
+  const p=await b.newPage();await p.setViewport({width,height:1000});await p.goto('http://127.0.0.1:3000/'+locale+'/'+(locale==='es'?'tienda':'shop'),{waitUntil:'networkidle0'});if(await p.$('[data-cookie-reject]'))await p.click('[data-cookie-reject]');
+  await p.waitForSelector('input[value=mini]');assert.equal(await p.$$eval('.product-card',es=>es.length),7);assert.ok(await p.evaluate(()=>document.body.textContent.includes(document.documentElement.lang==='es'?'Relleno':'Filling')));
+  await p.click('input[value=mini]');await p.evaluate(()=>{const button=[...document.querySelectorAll('button')].find(e=>/Aplicar atributos|Apply attributes/.test(e.textContent));button.click();});await p.waitForFunction(()=>document.querySelectorAll('.product-card').length===3);assert.ok(await p.$$eval('.product-card h3',es=>es.every(e=>/mini/i.test(e.textContent))));await p.screenshot({path:path.join(out,locale+'-shop-'+width+'.png'),fullPage:true});
+  const link=await p.$eval('.product-card h3 a',e=>e.href);await p.goto(link,{waitUntil:'networkidle0'});await p.waitForFunction(()=>[...document.querySelectorAll('.product-detail dt')].some(e=>/Size|Tama\u00f1o/.test(e.textContent)));assert.ok(await p.$$eval('.product-detail dd',es=>es.some(e=>e.textContent==='Mini')));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:path.join(out,locale+'-product-'+width+'.png'),fullPage:true});await p.close();
+ }}finally{await b.close();}
+});

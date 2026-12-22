@@ -1,0 +1,400 @@
+.workspace-app { --font-body: Arial, Helvetica, sans-serif; --font-display: Arial, Helvetica, sans-serif; font-family: var(--font-body); }
+.workspace-app .admin-main,.workspace-app .admin-header,.workspace-app .workspace-sidebar { font-family:Arial,Helvetica,sans-serif; }
+.workspace-app :is(input,select,textarea,button) { font-family: inherit; }
+.workspace-app .admin-main :is(input:not([type=checkbox]),select,textarea) { font-size:14px; font-weight:400; line-height:1.5; color:#292a32; background:#fff; border:1px solid #ced2dc; border-radius:8px; min-height:44px; padding:10px 12px; }
+.workspace-app .admin-main :is(input,select,textarea):focus-visible { outline:3px solid #a80f2726; outline-offset:1px; border-color:#a80f27; }
+.workspace-app .admin-main :is(input,select,textarea):disabled { background:#f5f6f8; color:#737480; cursor:not-allowed; }
+.workspace-app .admin-main button:not(.brand-cta) { background:#fff; border-color:#d7dbe3; color:#454957; font-size:13px; font-weight:600; border-radius:8px; }
+.workspace-app .admin-main button:not(.brand-cta):hover:not(:disabled) { background:#f5f6f8; border-color:#afb5c2; }
+.workspace-app .admin-main button.brand-cta { font-size:13px; font-weight:600; border-radius:8px; }
+.management-editor,.management-media { background: #fff; border: 1px solid #e5e6ec; border-radius: 16px; padding: 24px; min-width: 0; width:100%; max-width:none; }
+.management-editor > .management-list-actions:first-child { padding-bottom:20px; border-bottom:1px solid #edf0f4; margin-bottom:20px; }
+.management-editor > .management-list-actions:first-child .form-field { width:190px; }
+.management-list-actions { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 22px; flex-wrap: wrap; }
+.management-list-actions h2 { margin: 0; font-size: 21px; letter-spacing:-.025em; }
+.management-list-actions > p { font-size: 14px; color: #737480; max-width: 650px; }
+.management-editor .form-field,.management-upload .form-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.management-editor label,.management-upload label { font-size: 13px; font-weight: 600; line-height:1.5; color:#454957; }
+.management-editor .form-field > label { margin:0; }
+.management-editor input:not([type=checkbox]),.management-editor select,.management-editor textarea,.management-media input,.management-media select { width: 100%; min-width: 0; border: 1px solid #d8dbe4; border-radius: 8px; padding: 11px 13px; font-size: 14px; background: #fff; color: #292a32; min-height: 44px; }
+.management-editor textarea { resize: vertical; line-height: 1.6; min-height:112px; }
+.management-help { font-size: 13px; line-height: 1.65; color: #687080; margin: 0 0 22px; max-width:80ch; }
+
+.cms-copy-target { display:grid; gap:12px; padding:20px; border:1px solid #d8dbe4; border-radius:10px; }
+.management-editor > [role=status]:empty,.management-media > [role=status]:empty { display:none; }
+.management-editor > [role=status]:not(:empty) { font-size:13px; line-height:1.6; padding:12px 16px; background:#f5f7fa; color:#454957; border-radius:8px; margin:0 0 20px; }
+.management-form-heading { margin:24px 0; align-items:center; padding-bottom:20px; border-bottom:1px solid #edf0f4; }
+.management-form-heading h2 { margin-right:auto; }
+.management-sections { display:grid; gap:0; }
+.management-form-section { min-width:0; padding:24px 0; border:0; border-top:1px solid #e5e8ee; border-radius:0; display:grid; grid-template-columns:minmax(150px, .65fr) minmax(0,2fr); gap:28px; }
+.management-form-section:first-child { border-top:0; padding-top:0; }
+.management-section-heading { margin-bottom:0; }
+.management-section-heading h3 { font-size:15px; font-weight:700; margin:0; color:#292a32; letter-spacing:-.015em; text-align:left; }
+.management-section-heading p { font-size:13px; line-height:1.6; color:#737b89; margin:6px 0 0; max-width:70ch; }
+.management-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 20px; padding:0; align-items:start; }
+.management-field-wide { grid-column: 1/-1; }
+.management-required { color:#a80f27; font-size:12px; }
+.management-form-actions { display: flex; gap: 12px; flex-wrap: wrap; border-top: 1px solid #e5e8ee; margin-top:8px; padding:18px 0 0; align-items:center; }
+.management-form-actions .management-archive { margin-left:auto; }
+.management-editor .management-checkbox { display: flex; align-items: center; gap: 10px; min-height: 46px; padding:10px 12px; border:1px solid #e5e8ee; border-radius:8px; background:#fafbfc; }
+.management-editor [type=checkbox] { width: 17px; height: 17px; flex-shrink: 0; accent-color:#a80f27; }
+.management-multiple { display: flex; flex-wrap: wrap; gap: 12px 20px; padding: 16px; border: 1px solid #e5e6ec; border-radius: 8px; background:#fafbfc; }
+.management-multiple label { display: flex; gap: 8px; align-items: center; }
+.management-search { display: flex; align-items: center; gap: 12px; flex: 1; max-width: 720px; min-width: 0; }
+.management-search input { flex: 1; }
+.management-editor .workspace-table small { display: block; color: #737480; margin-top: 4px; font-size: 12px; }
+.management-editor .workspace-table td:last-child { text-align: right; }
+.management-empty { display:flex;flex-direction:column;align-items:center;gap:12px;padding:36px 24px;margin-top:16px;border:1px solid #e1e6ee;border-radius:12px;background:#fafbfd;text-align:center;color:#64748b; }
+.management-empty h2 { max-width:32ch;margin:0;font-size:18px;font-weight:600;line-height:1.4;letter-spacing:normal;color:#24364b;text-wrap:balance; }
+.management-empty p { max-width:440px;margin:0;font-size:13px;font-weight:400;line-height:1.7;text-align:center;text-wrap:pretty;overflow-wrap:break-word; }
+.management-editor .column-grid:has(tbody:empty) { display:none; }
+.management-upload { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; background: #f8f9fb; padding: 22px; border-radius: 12px; align-items: end; }
+.management-upload-file { grid-column:1/-1; }
+.management-upload-actions { grid-column:1/-1; display:flex; justify-content:flex-end; align-items:center; padding-top:16px; border-top:1px solid #e1e5ec; }
+.management-upload-actions button { min-width:150px; min-height:44px; margin:0; }
+.management-media-feedback:not(:empty) { margin:16px 0; padding:12px 16px; border:1px solid #d8dfe9; border-radius:8px; background:#f8fafc; font-size:13px; line-height:1.5; }
+.management-media-tabs { display:flex; gap:6px; padding:5px; border:1px solid #e1e5ec; border-radius:10px; background:#f5f7fa; margin-bottom:20px; }
+.management-media-tabs button { flex:1; min-height:44px; padding:10px 16px; border:1px solid transparent; border-radius:7px; background:transparent; color:#687080; font-size:13px; font-weight:600; }
+.management-media-tabs button[aria-selected=true] { background:#fff; border-color:#d8dfe9; color:#a80f27; box-shadow:0 1px 3px #1720330d; }
+.management-media-filter {display:flex;align-items:flex-end;gap:12px;margin-bottom:20px;}
+.management-media-filter label {display:grid;gap:8px;flex:1;min-width:0;font-size:13px;font-weight:600;color:#454957;}
+.management-media-filter>button {flex-shrink:0;min-height:44px;}
+.management-media-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.management-media-grid article { border: 1px solid #e5e6ec; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.management-media-grid img { width: 100%; height: 150px; object-fit: contain; background: #f8f9fb; border-radius: 8px; }
+.management-media-grid strong { font-size: 12px; overflow-wrap: anywhere; }
+.management-media-grid span { font-size: 11px; color: #737480; }
+.management-image-field { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; min-width: 0; }
+.management-image-field > input { flex: 1; min-width: 120px; }.management-image-field > img { object-fit: contain; border-radius: 8px; }
+.management-image-field > .management-media { flex-basis: 100%; }
+.management-finance-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+.management-finance-summary article { padding: 20px; border: 1px solid #e5e6ec; border-radius: 12px; background: #f8f9fb; }
+.management-finance-summary span { display: block; font-size: 12px; color: #737480; margin-bottom: 12px; }
+.management-finance-summary strong { font-size: 24px; color: #752235; }
+.management-metadata { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #e5e6ec; min-width: 0; }
+.management-metadata input,.management-metadata select { margin-top: 6px; }
+.workspace-app .cms-editor { margin:0; background:#fff; border:1px solid #e5e6ec; border-radius:16px; padding:24px; width:100%; max-width:none; }
+.workspace-app .cms-editor > h2 { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.workspace-app .cms-editor .contact-form { max-width:none; gap:22px; }
+.workspace-app .cms-editor .admin-toolbar { display:grid; grid-template-columns:180px minmax(0,1fr); padding:18px; background:#fafbfc; border:1px solid #e5e8ee; border-radius:10px; align-items:end; gap:16px; }
+.workspace-app .cms-editor .admin-toolbar label { display:grid; gap:7px; font-size:13px; font-weight:600; }
+.workspace-app .cms-editor .form-field > label { margin:0 0 8px; font-size:13px; color:#454957; }
+.workspace-app .cms-items fieldset { border-color:#e5e8ee; background:#fafbfc; border-radius:10px; padding:22px; }
+.workspace-app .cms-items legend { padding:0 8px; font-size:14px; font-weight:700; color:#454957; }
+.workspace-app .cms-actions { padding-top:20px; border-top:1px solid #edf0f4; gap:12px; }
+.workspace-app .cms-editor .admin-help { font-size:13px; line-height:1.65; color:#687080; max-width:80ch; }
+.workspace-app .cms-editor :is(label,legend,.admin-help,.contact-form>p) { font-family:Arial,Helvetica,sans-serif; }
+.workspace-app .cms-editor .contact-form>p { font-size:12px; color:#737b89; margin:0; }
+.workspace-app .cms-editor .contact-form>label { display:flex; align-items:center; gap:10px; font-size:13px; padding:12px; background:#fafbfc; border:1px solid #e5e8ee; border-radius:8px; }
+.workspace-app .cms-editor [type=checkbox] { accent-color:#a80f27; }
+.workspace-app .management-image-field > input { flex:1 0 220px; min-width:140px; width:auto; }
+.management-image-field > img { width:72px; height:72px; padding:6px; border:1px solid #e5e8ee; background:#fafbfc; }
+.workspace-sidebar nav { margin-bottom:14px; }
+.workspace-sidebar nav svg { flex-shrink: 0; }
+
+@media(max-width:1000px) { .management-media-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .management-editor,.management-media { padding: 18px; border-radius:12px; }.management-fields,.management-upload { grid-template-columns: minmax(0,1fr); }.management-form-section { padding:18px 14px; }.management-sections { gap:16px; }.management-section-heading { margin-bottom:18px; }.management-media-grid { grid-template-columns: minmax(0,1fr); }.management-search { flex-basis: 100%; }.management-editor .workspace-table td,.management-editor .workspace-table th { padding: 12px 8px; }.management-editor .workspace-table td:first-child { max-width: 140px; overflow-wrap: anywhere; }.management-list-actions > button,.management-form-actions > button { white-space: normal; }.management-upload { padding: 16px; }.management-form-actions { display:grid; grid-template-columns:1fr; }.management-form-actions .management-archive { margin-left:0; }.management-form-heading { align-items:flex-start; gap:14px; }.management-editor > .management-list-actions:first-child .form-field { width:auto; flex:1; }.management-form-heading>button { padding:10px 12px; font-size:12px; }.management-help { font-size:12px; } }
+@media(max-width:600px) { .management-finance-summary { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:600px) { .workspace-app .cms-editor { padding:18px; }.workspace-app .cms-items fieldset { padding:16px 12px; }.workspace-app .cms-actions { flex-direction:column; align-items:stretch; }.workspace-app .cms-actions>button { white-space:normal; width:100%; }.workspace-app .cms-editor .admin-toolbar { grid-template-columns:minmax(0,1fr); }.workspace-app .cms-editor .admin-toolbar label { min-width:0; } }
+.attribute-options,.attribute-values{display:grid;gap:1rem;min-width:0}
+.attribute-option-row,.attribute-value-row{border:1px solid #e2e5eb;border-radius:10px;padding:18px;display:grid;gap:16px;min-width:0;background:#fafbfc}
+.attribute-option-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.attribute-option-row legend,.attribute-value-row legend{font-size:12px;font-weight:600;padding:0 .4rem;color:#626b7a}
+.attribute-options label,.attribute-values label{display:grid;gap:.4rem;min-width:0}
+.attribute-options input,.attribute-values input,.attribute-values select{width:100%;min-width:0}
+.attribute-options .management-checkbox{display:flex;align-items:center;grid-column:1/-1}
+.attribute-options input[type=checkbox],.attribute-values input[type=checkbox]{width:auto}
+.attribute-value-row>button{justify-self:start}
+.attribute-options>.management-help,.attribute-values>.management-help{margin:0 0 2px;font-size:12px}
+.attribute-options>button{justify-self:start}
+.attribute-values>label{border-top:1px solid #e2e5eb;padding-top:16px;max-width:420px}
+@media(max-width:700px){.attribute-option-row{grid-template-columns:1fr}}
+.workspace-app .admin-unit-control{display:flex;align-items:center;border:1px solid #ced2dc;border-radius:8px;background:#fff;min-width:0;overflow:hidden}
+.workspace-app .admin-unit-control>span{font-size:12px;font-weight:600;color:#737b89;padding:0 13px;flex-shrink:0}
+.workspace-app .admin-main .admin-unit-control>input{border:0;border-radius:0;min-width:0;flex:1;width:100%}
+.workspace-app .admin-unit-control:focus-within{outline:3px solid #a80f2726;border-color:#a80f27}
+.workspace-app .admin-main input[role=switch]{appearance:none;position:relative;width:38px;height:22px;min-width:38px;flex:0 0 38px;border:1px solid #afb6c3;border-radius:20px;background:#c4c9d2;cursor:pointer;vertical-align:middle;transition:background .15s}
+.workspace-app input[role=switch]::before{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .15s}
+.workspace-app .admin-main input[role=switch]:checked{background:#a80f27;border-color:#a80f27}
+.workspace-app input[role=switch]:checked::before{transform:translateX(16px)}
+.workspace-app input[role=switch]:disabled{opacity:.5;cursor:not-allowed}
+.management-image-picker{display:grid;gap:12px;min-width:0}
+.management-image-preview{display:flex;align-items:center;gap:18px;padding:18px;border:1px dashed #ced2dc;border-radius:10px;background:#fafbfc;min-width:0}
+.management-image-preview>img{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:8px;flex-shrink:0}
+.management-image-preview>svg{color:#8992a2;flex-shrink:0;margin:0 16px}
+.management-image-preview>div{min-width:0}
+.management-image-preview p{font-size:13px;color:#687080;margin:0 0 10px;line-height:1.5}
+.management-image-link{font-size:12px;color:#737b89;min-width:0}
+.management-image-link summary{cursor:pointer;padding:6px 0}
+.management-image-link label{display:block;margin:10px 0 6px}
+@media(max-width:600px){.management-image-preview{align-items:flex-start;flex-direction:column;padding:14px}.management-image-preview>svg{margin:0}.management-image-preview button{white-space:normal}}
+
+/* Shared content surfaces and responsive form rhythm across modules. */
+.workspace-app [data-email-editor],.workspace-app [data-sales-editor] { min-width:0; background:#fff; border:1px solid #e5e6ec; border-radius:12px; padding:24px; }
+.workspace-app [data-email-editor]>div>h2 { font-size:18px; }
+.workspace-app .admin-main :is(p,label,legend) { overflow-wrap:anywhere; }
+.workspace-app .cms-editor .admin-toolbar { margin:0; padding:16px; }
+.workspace-app .cms-editor .cms-items { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:20px; }
+.cms-instagram-settings { padding:16px 20px; border:1px solid #e5e8ee; border-radius:10px; margin-block:16px; }
+.cms-instagram-settings summary { cursor:pointer; font-weight:600; color:#454957; }
+.cms-instagram-settings[open] summary { margin-bottom:20px; }
+[data-instagram-input] { min-height:130px; font-family:inherit; overflow-wrap:anywhere; }
+.workspace-app .cms-editor .cms-items fieldset { background:#fff; padding:18px; }
+.workspace-app .management-editor .workspace-table td:last-child { min-width:180px; }
+.workspace-app .management-editor .workspace-table td:last-child button { min-height:34px; padding:7px 11px; font-size:12px; }
+.workspace-app .management-editor .workspace-table td:first-child { overflow-wrap:anywhere; }
+.workspace-app .management-media-grid { grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); }
+@media(max-width:1200px) { .management-form-section { grid-template-columns:minmax(0,1fr); gap:18px; } }
+@media(max-width:1000px) { .workspace-app .cms-editor .cms-items { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) {
+ .workspace-app [data-email-editor],.workspace-app [data-sales-editor] { padding:18px; }
+ .management-form-section { padding:22px 0; }.management-sections { gap:0; }.management-section-heading { margin:0; }
+ .management-form-heading { display:grid; grid-template-columns:1fr 1fr; gap:10px; }.management-form-heading h2 { grid-column:1/-1; }
+ .management-list-actions { gap:12px; }.management-search { gap:8px; }
+ .management-editor .workspace-table td:first-child { min-width:130px; }
+}
+
+.management-editor .management-language-note { margin:0; font-size:13px; line-height:1.6; color:#697386; max-width:65ch; }
+
+.management-field-hint { font-size:12px; line-height:1.6; color:#697386; }
+.management-field-error { font-size:12px; line-height:1.6; color:#a80f27; }
+.workspace-app .admin-main input[aria-invalid=true] { border-color:#a80f27; background:#fffafb; }
+
+.column-grid { min-width:0; }
+.column-grid-toolbar { display:flex; justify-content:flex-end; margin:0 0 12px; }
+.column-grid-picker { position:relative; font-size:13px; }
+.column-grid-picker summary { display:flex; gap:10px; align-items:center; cursor:pointer; list-style:none; min-height:38px; padding:8px 12px; border:1px solid #d7dbe3; border-radius:8px; background:#fff; color:#454957; font-weight:600; }
+.column-grid-picker summary::-webkit-details-marker { display:none; }
+.column-grid-picker summary>span { font-size:11px; color:#697386; background:#f1f3f6; padding:2px 6px; border-radius:4px; }
+.column-grid-picker summary:focus-visible { outline:3px solid #a80f27; outline-offset:3px; }
+.column-grid-options { position:absolute; z-index:15; top:calc(100% + 8px); right:0; width:300px; max-width:calc(100vw - 68px); max-height:360px; overflow-y:auto; overscroll-behavior:contain; background:#fff; border:1px solid #e4e7ed; border-radius:10px; box-shadow:0 12px 32px #26304320; padding:16px; }
+.column-grid-options p { font-size:12px; line-height:1.6; margin:0 0 12px; color:#697386; }
+.workspace-app .column-grid-options label { display:flex; gap:10px; align-items:center; padding:9px 0; font-size:12px; font-weight:400; }
+.workspace-app .column-grid-options input[type=checkbox] { width:16px; height:16px; min-height:16px; flex:0 0 16px; accent-color:#a80f27; }
+.column-grid-options button { width:100%; margin-top:12px; padding:10px; }
+.grid-value-text { display:block; min-width:90px; max-width:260px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:12px; }
+.grid-thumbnail { object-fit:contain; border-radius:5px; background:#f7f8fa; }
+.grid-empty { color:#929aa8; }
+
+.workspace-table [data-column=actions] { text-align:right; }
+.grid-row-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
+.grid-row-actions>button { flex-shrink:0; white-space:nowrap; margin:0; }
+
+.workspace-app .admin-main .management-delete,.workspace-app .admin-main .management-archive { color:#a80f27; border-color:#e8bdc6; }
+.workspace-app .admin-main .management-delete:hover:not(:disabled),.workspace-app .admin-main .management-archive:hover:not(:disabled) { color:#8f0920; border-color:#a80f27; background:#fff3f5; }
+.management-archive-filter { display:flex; align-items:center; gap:8px; width:fit-content; margin:0 0 12px; font-size:12px; color:#697386; }
+.management-archive-filter input[type=checkbox] { width:16px; height:16px; }
+
+.workspace-app [data-sales-editor] { background:transparent;border:0;border-radius:0;padding:0; }
+[data-management-resource=finances] .management-sections{gap:18px}[data-management-resource=finances] .management-form-section{display:block;padding:22px;border:1px solid #dfe5eb;border-radius:12px;background:#fff}[data-management-resource=finances] .management-section-heading{margin-bottom:18px}[data-management-resource=finances] .management-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}[data-management-resource=finances] .management-form-heading{align-items:center}[data-management-resource=finances] .management-form-actions{justify-content:flex-end;gap:12px;padding-top:20px}[data-management-resource=finances] .management-finance-summary article:first-child{background:#eaf7f0;border-color:#c7e8d6}[data-management-resource=finances] .management-finance-summary article:nth-child(2){background:#fff2ee;border-color:#f4d7ce}[data-management-resource=finances] .management-finance-summary article:last-child{background:#eef3fb;border-color:#d4dff0}[data-management-resource=finances] .management-finance-summary strong{color:#24364b}
+.finance-receipt{border:1px solid #dfe5eb;border-radius:14px;background:#fff;overflow:hidden}.finance-receipt header{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;padding:26px;border-bottom:1px solid #e5e8ee}.finance-receipt h2{margin:14px 0 6px;font-size:22px}.finance-receipt header p{margin:0;color:#64748b;font-size:13px}.finance-receipt-total{display:grid;grid-template-columns:1fr auto;gap:8px;padding:26px;background:#eef8f3;color:#245a41}.finance-receipt-total strong{font-size:30px;grid-column:2;grid-row:1/3}.finance-receipt-total small{font-size:12px}.finance-receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:26px}.finance-receipt h3{margin:0 0 20px;font-size:15px}.finance-receipt dl{margin:0;display:grid;gap:16px}.finance-receipt dl>div{display:flex;gap:18px;justify-content:space-between;align-items:start;font-size:13px;line-height:1.6}.finance-receipt dt{color:#64748b}.finance-receipt dd{margin:0;text-align:right;overflow-wrap:anywhere;max-width:70%;color:#24364b;font-weight:600}.finance-receipt section:last-child dl>div:last-child{padding-top:16px;border-top:1px solid #dfe5eb;font-weight:700}.finance-source-note{padding:18px 26px;margin:0;border-top:1px solid #e5e8ee;background:#f8fafc;color:#64748b;font-size:12px;line-height:1.7}@media(max-width:700px){[data-management-resource=finances] .management-fields,.finance-receipt-grid{grid-template-columns:1fr}.finance-receipt-grid{gap:26px;padding:20px}.finance-receipt header{flex-direction:column;padding:20px}.finance-receipt header button{width:100%}[data-management-resource=finances] .management-form-section{padding:18px}.finance-receipt-total{padding:20px}.finance-receipt-total strong{font-size:25px}}
+
+[data-management-resource=finances] [data-column="field:amountMinor"]{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Shipping rules: compact editing cards and a dedicated cost summary. */
+.management-reauth{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px;margin-bottom:24px;border:1px solid #e6d6ac;border-radius:12px;background:#fffbef;color:#674c18}
+.management-reauth strong{display:block;font-size:14px;margin-bottom:6px}.management-reauth p{margin:0;font-size:13px;line-height:1.6;max-width:70ch}.management-reauth button{flex-shrink:0}
+[data-management-resource=plans]:has(.management-form)>.management-list-actions:first-child{display:none}
+[data-management-resource=plans] .management-form>[data-plan-summary]{grid-column:2;grid-row:2}
+[data-management-resource=plans] .form-field:has(#manage-variantId){grid-column:1/-1}
+[data-management-resource=plans] .form-field:has(#manage-active){align-self:end}
+[data-management-resource=plans] .management-fields:has(#manage-allowPause){align-items:start}
+[data-management-resource=plans] .management-fields:has(#manage-billingStart):not(:has(#manage-firstChargeDate)){grid-template-columns:minmax(0,1fr)}
+.management-plan-intro{font-size:13px;line-height:1.7;padding:18px 20px;margin:0 0 24px;border:1px solid #dce3ee;border-radius:12px;background:#f7f9fc;color:#4a5c76}
+[data-management-resource=subscriptions] .management-sections{gap:18px}
+[data-management-resource=subscriptions] .management-form-section{display:block;border:1px solid #dfe5ee;border-radius:14px;padding:22px;background:#fff}
+[data-management-resource=subscriptions] .management-section-heading{margin:0 0 20px}
+[data-management-resource=subscriptions] .management-form-heading{align-items:center}
+[data-management-resource=subscriptions] .management-form-actions{justify-content:flex-end}
+[data-management-resource=subscriptions] .management-form-actions .management-archive{margin-right:auto;margin-left:0;order:-1}
+@media(max-width:700px){[data-management-resource=subscriptions] .management-fields{grid-template-columns:minmax(0,1fr)}[data-management-resource=subscriptions] .management-form-section{padding:18px}}
+[data-management-resource=plans] .workspace-table{min-width:840px}
+[data-management-resource=plans] .workspace-table th,[data-management-resource=plans] .workspace-table td{padding:18px 16px;vertical-align:middle;line-height:1.5}
+[data-management-resource=plans] .workspace-table [data-column=identity]{text-align:left;min-width:200px;max-width:320px}
+[data-management-resource=plans] .workspace-table [data-column=identity]>strong{display:block;font-size:13px;font-weight:600;line-height:1.5;color:#24364b}
+[data-management-resource=plans] .workspace-table [data-column="field:priceMinor"]{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-management-resource=plans] .workspace-table [data-column="field:intervalMonths"],[data-management-resource=plans] .workspace-table [data-column=record-status]{text-align:center}
+[data-management-resource=plans] .workspace-table [data-column=actions]{text-align:right;min-width:265px}
+[data-management-resource=plans] .grid-row-actions{flex-wrap:nowrap;gap:6px}
+@media(max-width:1100px){[data-management-resource=plans] .management-form>[data-plan-summary]{grid-column:1;grid-row:auto}}
+[data-management-resource=taxes]:has(.management-form)>.management-list-actions:first-child{display:none}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form>*{grid-column:1/-1;min-width:0}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form-heading{margin:0;padding:0 0 20px;gap:12px;align-items:center}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form-heading h2{font-size:22px;margin:0 auto 0 0}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-sections{grid-column:1;grid-row:2;gap:18px}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form-section{display:block;border:1px solid #dfe5ee;border-radius:14px;padding:22px;background:#fff}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-section-heading{margin:0 0 20px}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+[data-management-resource=taxes] .form-field:has(#manage-productId){grid-column:1/-1}
+[data-management-resource=taxes] .form-field:has(#manage-active){align-self:end}
+[data-management-resource=taxes] .form-field:has(#manage-shippingTaxable){padding-top:27px}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form-actions{margin:0;justify-content:flex-end;padding-top:20px}
+:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form-actions .management-archive{order:-1;margin:0 auto 0 0}
+[data-management-resource=taxes] .tax-summary{grid-column:2;grid-row:2;align-self:start;position:sticky;top:96px;background:#f7f9fc;border:1px solid #dce3ee;border-radius:14px;padding:24px}
+.tax-summary-label{display:block;color:#4a5c76;text-transform:uppercase;letter-spacing:.04em;font-size:11px;font-weight:600;margin-bottom:10px}.tax-summary>strong{font-size:30px;color:#24364b}.tax-summary dl{display:grid;gap:18px;margin:22px 0;padding-top:20px;border-top:1px solid #dce3ee}.tax-summary dl>div{display:grid;gap:5px;font-size:12px;line-height:1.6}.tax-summary dt{color:#64748b}.tax-summary dd{margin:0;color:#24364b;font-weight:600;overflow-wrap:anywhere}.tax-summary p{border-top:1px solid #dce3ee;padding-top:16px;font-size:12px;line-height:1.7;color:#64748b;margin:0}
+[data-management-resource=taxes] .workspace-table{min-width:760px}
+[data-management-resource=taxes] .workspace-table th,[data-management-resource=taxes] .workspace-table td{padding:18px 16px;vertical-align:middle;text-align:left;line-height:1.5}
+[data-management-resource=taxes] .workspace-table td{font-size:13px}
+[data-management-resource=taxes] .workspace-table [data-column=identity]{min-width:200px;max-width:320px}
+[data-management-resource=taxes] .workspace-table [data-column=identity]>strong{display:block;font-size:13px;font-weight:600;color:#24364b;line-height:1.5}
+[data-management-resource=taxes] .workspace-table [data-column=record-status],[data-management-resource=taxes] .workspace-table [data-column="field:active"],[data-management-resource=taxes] .workspace-table [data-column="field:shippingTaxable"]{text-align:center;min-width:100px}
+[data-management-resource=taxes] .workspace-table [data-column="field:rateBps"]{text-align:right;min-width:140px;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-management-resource=taxes] .workspace-table [data-column=actions]{text-align:right;min-width:265px}
+[data-management-resource=taxes] .grid-row-actions{flex-wrap:nowrap;gap:6px}
+[data-management-resource=taxes] .column-grid:has(tbody:empty){display:none}
+[data-management-resource=taxes] .management-empty{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:16px;padding:36px 24px;border:1px solid #e1e6ee;border-radius:12px;background:#fafbfd;text-align:center}
+[data-management-resource=taxes] .management-empty h2{max-width:32ch;margin:0;font-size:18px;font-weight:600;line-height:1.4;letter-spacing:normal;color:#24364b;text-wrap:balance}
+[data-management-resource=taxes] .management-empty p{max-width:440px;margin:0;font-size:13px;line-height:1.7;color:#64748b;text-wrap:pretty}
+@media(max-width:1100px){:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form{grid-template-columns:minmax(0,1fr)}:is([data-management-resource=taxes],[data-management-resource=plans]) .management-sections,:is([data-management-resource=taxes],[data-management-resource=plans]) .tax-summary{grid-column:1;grid-row:auto;position:static}}
+@media(max-width:700px){.management-reauth{flex-direction:column;align-items:stretch;gap:16px}:is([data-management-resource=taxes],[data-management-resource=plans]) .management-fields{grid-template-columns:minmax(0,1fr)}:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form-section{padding:18px}:is([data-management-resource=taxes],[data-management-resource=plans]) .form-field:has(#manage-shippingTaxable){padding-top:0}:is([data-management-resource=taxes],[data-management-resource=plans]) .management-form-actions .management-archive{order:0;margin:0}}
+.shipping-list-guide{border:1px solid #e1e6ee;border-radius:12px;margin:8px 0 24px;background:#fafbfd}
+.shipping-list-guide>summary{cursor:pointer;padding:16px 18px;font-size:13px;font-weight:600;color:#34435b}
+.shipping-list-guide>aside{margin:0;border:0;border-top:1px solid #e1e6ee;border-radius:0 0 12px 12px}
+[data-management-resource=shipping]>.management-list-actions:first-child{display:none}
+[data-management-resource=shipping] .management-search{max-width:480px;flex:1;margin-right:auto}
+[data-management-resource=shipping] .management-list-actions:has(.management-search){justify-content:flex-start;align-items:center;margin-bottom:16px}
+[data-management-resource=shipping] .management-archive-filter{font-size:12px;margin-bottom:12px}
+[data-management-resource=shipping] .workspace-table{min-width:920px}
+[data-management-resource=shipping] .workspace-table th,[data-management-resource=shipping] .workspace-table td{padding:18px 16px;vertical-align:middle}
+[data-management-resource=shipping] [data-column=identity]{min-width:200px;max-width:280px}
+[data-management-resource=shipping] [data-column=identity]>strong{font-size:13px;line-height:1.5;font-weight:600;color:#24364b}
+[data-management-resource=shipping] [data-column="field:mode"]{min-width:160px}
+[data-management-resource=shipping] [data-column=shipping-charge]{min-width:135px;text-align:right;font-variant-numeric:tabular-nums}
+[data-management-resource=shipping] [data-column=record-status]{min-width:100px;text-align:center}
+[data-management-resource=shipping] [data-column=actions]{min-width:265px;text-align:right}
+[data-management-resource=shipping] .grid-row-actions{gap:6px;flex-wrap:nowrap}
+.shipping-list-charge strong{display:block;font-size:14px;color:#24364b}
+.shipping-list-charge small,.shipping-list-mode small{display:block;font-size:11px;color:#718096;margin-top:4px}
+.shipping-list-mode{font-size:12px;color:#34435b}
+.shipping-list-rate-pending{font-size:12px;color:#80602d}
+[data-management-resource=shipping] .workspace-table tbody tr:hover{background:#fafbfd}
+[data-management-resource=shipping] .column-grid:has(tbody:empty){display:none}
+[data-management-resource=shipping] .management-empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:36px 24px;margin-top:16px;border:1px solid #e1e6ee;border-radius:12px;background:#fafbfd;text-align:center}
+[data-management-resource=shipping] .management-empty h2{max-width:32ch;margin:0;font-size:18px;font-weight:600;line-height:1.4;letter-spacing:normal;color:#24364b;text-wrap:balance}
+[data-management-resource=shipping] .management-empty p{max-width:440px;margin:0;font-size:13px;font-weight:400;line-height:1.7;color:#64748b;text-wrap:pretty;overflow-wrap:break-word}
+@media(max-width:600px){[data-management-resource=shipping] .management-empty{padding:28px 18px}[data-management-resource=shipping] .management-empty h2{font-size:17px}[data-management-resource=shipping] .management-list-actions:has(.management-search){display:grid;grid-template-columns:1fr 1fr;gap:12px}[data-management-resource=shipping] .management-search{grid-column:1/-1;width:100%;max-width:none;margin:0;display:flex}[data-management-resource=shipping] .management-search input{min-width:0;width:auto;flex:1}[data-management-resource=shipping] .management-search button{flex-shrink:0}}
+[data-management-resource=shipping]:has(.management-form)>.management-list-actions:first-child{display:none}
+[data-management-resource=shipping] .management-form{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:24px;align-items:start}
+[data-management-resource=shipping] .management-form>*,[data-management-resource=shipping] .management-form-heading{grid-column:1/-1;min-width:0}
+[data-management-resource=shipping] .management-form-heading{margin:0;padding:0 0 20px;align-items:center;gap:12px}
+[data-management-resource=shipping] .management-form-heading h2{font-size:22px;margin:0 auto 0 0}
+[data-management-resource=shipping] .management-sections{grid-column:1;grid-row:2;gap:18px}
+[data-management-resource=shipping] [data-shipping-preview]{grid-column:2;grid-row:2}
+[data-management-resource=shipping] .management-form-section{display:block;padding:22px;border:1px solid #dfe5ee;border-radius:14px;background:#fff}
+[data-management-resource=shipping] .management-section-heading{margin:0 0 20px}
+[data-management-resource=shipping] .management-section-heading h3{font-size:14px;color:#24364b}
+[data-management-resource=shipping] .management-fields{gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-management-resource=shipping] .form-field:has(#manage-name),[data-management-resource=shipping] .form-field:has(#manage-refrigerant){grid-column:1/-1}
+[data-management-resource=shipping] .form-field:has(#manage-active){align-self:end}
+[data-management-resource=shipping] .management-fields:has(#manage-feeMinor){grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-management-resource=shipping] .management-form-actions{margin:0;justify-content:flex-end;padding-top:20px}
+[data-management-resource=shipping] .management-form-actions .management-archive{order:-1;margin:0 auto 0 0}
+[data-management-resource=shipping] .management-form>.management-help{margin:0;font-size:12px}
+@media(max-width:1100px){[data-management-resource=shipping] .management-form{grid-template-columns:minmax(0,1fr)}[data-management-resource=shipping] .management-sections,[data-management-resource=shipping] [data-shipping-preview]{grid-column:1;grid-row:auto}}
+@media(max-width:700px){[data-management-resource=shipping] .management-form{gap:18px}[data-management-resource=shipping] .management-form-section{padding:18px}[data-management-resource=shipping] .management-fields,[data-management-resource=shipping] .management-fields:has(#manage-feeMinor){grid-template-columns:minmax(0,1fr)}[data-management-resource=shipping] .management-form-heading{display:grid;grid-template-columns:1fr 1fr}[data-management-resource=shipping] .management-form-heading h2{grid-column:1/-1;font-size:20px}[data-management-resource=shipping] .management-form-actions .management-archive{margin:0;order:0}}
+
+/* Retailer and location forms share compact sections and aligned controls. */
+[data-management-resource=retailers] .management-form-section{display:block;padding:22px;border:1px solid #dfe5ee;border-radius:14px;background:#fff}
+[data-management-resource=retailers] .management-section-heading{margin:0 0 18px}
+[data-management-resource=retailers] .management-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+[data-management-resource=retailers] .form-field:has(#manage-logoUrl-choose){grid-column:1/-1}
+[data-management-resource=retailers] .form-field:has(#manage-active),[data-management-resource=retailers] .form-field:has(#manage-comingSoon){align-self:end}
+.workspace-app [data-content-key=stores]>.admin-help:first-of-type{display:none}
+.workspace-app [data-content-key=stores] .admin-toolbar:has([hidden]){grid-template-columns:220px}
+.workspace-app [data-content-key=stores] .admin-toolbar [hidden]{display:none}
+.workspace-app [data-content-key=stores] .cms-items>fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:24px;background:#fff;border:1px solid #dce3ee;border-radius:14px}
+.workspace-app [data-content-key=stores] .cms-items>fieldset>legend{font-size:17px;color:#24364b}
+.cms-location-section{min-width:0;border:1px solid #e5eaf1;border-radius:12px;padding:20px;background:#fafbfd}
+.cms-location-section>h3{font-size:14px;margin:0 0 18px;color:#24364b}
+.cms-location-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.cms-location-fields .form-field{min-width:0;margin:0}
+.cms-location-fields [data-field=title],.cms-location-fields [data-field=address],.cms-location-fields [data-field=hours],.cms-location-fields [data-field=retailer],.cms-location-fields .cms-product-options{grid-column:1/-1}
+.workspace-app [data-content-key=stores] .cms-product-options{margin:0;padding:0;border:0;background:transparent;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.workspace-app [data-content-key=stores] .cms-product-options>legend{display:none}
+.workspace-app [data-content-key=stores] .cms-product-options>.admin-help{grid-column:1/-1;margin:0 0 6px}
+.workspace-app [data-content-key=stores] .cms-product-options>label{display:flex;gap:10px;align-items:center;padding:12px;background:#fff;border:1px solid #e0e6ef;border-radius:8px;font-size:13px;line-height:1.5;margin:0}
+.workspace-app [data-content-key=stores] input[type=checkbox]{width:18px;height:18px;flex-shrink:0;margin:0}
+.workspace-app [data-content-key=stores] .cms-checkbox-field{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;background:white;border:1px solid #e0e6ef;border-radius:8px}
+.workspace-app [data-content-key=stores] .cms-checkbox-field>label{margin:0;line-height:1.5}
+.cms-item-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+[data-content-key=stores] .cms-item-actions{grid-column:1/-1;padding-top:16px;border-top:1px solid #e5eaf1}
+@media(max-width:1000px){.workspace-app [data-content-key=stores] .cms-items>fieldset{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){[data-management-resource=retailers] .management-fields,.cms-location-fields{grid-template-columns:minmax(0,1fr)}.workspace-app [data-content-key=stores] .cms-items>fieldset{padding:16px;gap:16px}.cms-location-section{padding:16px}.workspace-app [data-content-key=stores] .cms-product-options{grid-template-columns:minmax(0,1fr)}.workspace-app [data-content-key=stores] .admin-toolbar:has([hidden]){grid-template-columns:minmax(0,1fr)}}
+
+[data-management-resource=retailers] .management-sections{gap:18px}
+.workspace-app [data-content-key=stores].cms-editor .cms-items{grid-template-columns:minmax(0,1fr)}
+.workspace-app [data-content-key=stores] .cms-location-fields :is(input:not([type=checkbox]),select,textarea){min-width:0;width:100%;box-sizing:border-box}
+.workspace-app [data-content-key=stores] .cms-location-fields .form-field{align-self:start}
+.workspace-app [data-content-key=stores] .cms-product-options>label{min-width:0;overflow-wrap:break-word}
+
+.cms-location-fields [data-field=postalCode]{grid-column:1/-1}
+
+.store-table-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.store-table-heading>div{flex:1;min-width:180px}
+.store-table-heading h2{font-size:20px;margin:0 0 8px;color:#24364b}
+.store-table-heading p{font-size:13px;color:#64748b;margin:0;line-height:1.6}
+.store-tables .workspace-table{min-width:680px}
+.store-tables .workspace-table th,.store-tables .workspace-table td{text-align:left;vertical-align:middle;padding:16px}
+.store-tables .workspace-table small{display:block;color:#64748b;margin-top:6px;font-size:12px}
+.store-tables .workspace-table td:first-child strong{font-size:14px;font-weight:600}
+.store-table-empty{padding:24px;background:#fafbfd;border:1px solid #e0e6ef;border-radius:10px;color:#64748b;font-size:13px}
+.store-page-settings{border:1px solid #e0e6ef;border-radius:10px;padding:16px;font-size:13px}
+.store-page-settings>summary{cursor:pointer;color:#4a5c76;font-weight:600}
+.store-page-settings[open]{display:grid;gap:18px}
+@media(max-width:600px){.store-table-heading>div{flex-basis:100%}.store-table-heading>button{flex:1}.store-tables .workspace-table th,.store-tables .workspace-table td{padding:12px}}
+
+.store-tables{margin-top:24px}.store-tables .grid-row-actions{justify-content:flex-start}
+
+[data-content-key=stores] [data-invalid=true] :is(input,select,textarea){border-color:#b5102b;box-shadow:0 0 0 1px #b5102b}[data-content-key=stores] .management-field-error{font-size:12px;line-height:1.6;color:#a30f25;margin-top:6px}
+
+.workspace-app [data-content-key=stores] .cms-checkbox-field{flex-wrap:wrap}.workspace-app [data-content-key=stores] .cms-checkbox-field>label{flex:1}.workspace-app [data-content-key=stores] .cms-checkbox-field>.management-field-error{flex:0 0 100%;margin-top:0}
+.workspace-app .admin-main button.admin-refresh-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;min-width:40px;max-width:40px;height:40px;min-height:40px;padding:0;margin-inline-start:auto;align-self:center;border:1px solid #d7dbe3;border-radius:8px;background:#fff;color:#526171;line-height:1}
+.workspace-app .admin-main button.admin-refresh-button svg{display:block;flex:none;width:18px;height:18px}
+.workspace-app .admin-main button.admin-refresh-button:hover:not(:disabled){background:#f5f6f8;color:#a80f27;border-color:#afb5c2}
+.workspace-app .admin-main button.admin-refresh-button:focus-visible{outline:2px solid #a80f27;outline-offset:3px}
+.workspace-app .admin-main .admin-refresh-toolbar{display:flex;flex-direction:row;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.workspace-app .admin-main .admin-refresh-toolbar>.form-field,.workspace-app .admin-main .admin-refresh-toolbar>div{flex:1 1 170px;min-width:0;margin:0}
+.workspace-app .admin-main .admin-refresh-toolbar>p{flex:1;min-width:0;margin:0}
+.workspace-app .admin-main .admin-refresh-toolbar button.admin-refresh-button{align-self:flex-end}
+.workspace-app .admin-main .admin-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.workspace-app .admin-main .admin-panel-heading h3{margin:0;min-width:0}
+.workspace-app .admin-main .admin-panel-tools{display:flex;align-items:center;gap:10px;margin-inline-start:auto;min-width:0}
+
+
+
+
+/* Compact Instagram editing, scoped away from public embeds. */
+.workspace-app [data-content-key=home-instagram].cms-editor{padding:18px}
+.workspace-app [data-content-key=home-instagram]>.admin-help:first-of-type{display:none}
+.workspace-app [data-content-key=home-instagram] [data-instagram-editor-help]{margin:0 0 12px}
+.workspace-app [data-content-key=home-instagram] .admin-toolbar{padding:12px;gap:10px}
+.workspace-app [data-content-key=home-instagram] .contact-form{gap:12px}
+.workspace-app [data-content-key=home-instagram] .cms-instagram-settings{margin:4px 0;padding:12px 14px}
+.workspace-app [data-content-key=home-instagram] .cms-items{grid-template-columns:minmax(0,1fr);gap:14px}
+.workspace-app [data-content-key=home-instagram] .cms-items>fieldset{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px 20px;padding:14px;align-items:start;align-content:start}
+.workspace-app [data-content-key=home-instagram] .form-field{gap:5px;align-content:start}
+.workspace-app [data-content-key=home-instagram] .form-field>label{margin-bottom:4px}
+.workspace-app [data-content-key=home-instagram] [data-instagram-input]{height:84px;min-height:84px;padding:10px 12px;font-size:13px}
+.workspace-app [data-content-key=home-instagram] [data-field=title] input{height:40px;padding:8px 12px;font-size:13px}
+.workspace-app [data-content-key=home-instagram] .management-field-hint{margin:0;font-size:12px;line-height:1.5}
+.workspace-app [data-content-key=home-instagram] .cms-item-actions{gap:6px;align-self:start}
+.workspace-app [data-content-key=home-instagram] .cms-item-actions button{min-height:36px;padding:6px 10px;font-size:12px}
+.workspace-app [data-content-key=home-instagram] .cms-item-actions .cms-actions{display:contents;padding:0;margin:0;border:0}
+.workspace-app [data-content-key=home-instagram] .cms-item-actions button{margin:0;line-height:1.4;white-space:nowrap}
+@media(max-width:600px){
+ .workspace-app [data-content-key=home-instagram] .cms-item-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;width:100%}
+ .workspace-app [data-content-key=home-instagram] .cms-item-actions button{width:100%;min-height:44px;white-space:normal}
+}
+.workspace-app [data-content-key=home-instagram] .instagram-post-preview{grid-column:2;grid-row:1 / span 3;min-width:0;width:100%;padding:10px;max-width:250px;justify-self:end;border:1px solid #e5e8ee;border-radius:10px;background:#f8f9fb}
+.workspace-app [data-content-key=home-instagram] .instagram-post-preview h3{font-size:12px;margin-bottom:8px}
+.instagram-preview-scale{zoom:.65;width:100%}
+@media(max-width:1100px){
+ .workspace-app [data-content-key=home-instagram] .cms-items>fieldset{grid-template-columns:minmax(0,1fr)}
+ .workspace-app [data-content-key=home-instagram] .instagram-post-preview{grid-column:1;grid-row:4;justify-self:center}
+}
+@media(pointer:coarse){.workspace-app [data-content-key=home-instagram] .cms-item-actions button{min-height:44px}}
+
+.workspace-app [data-content-key=home-instagram] .instagram-post-input{grid-column:1;grid-row:1}
+.workspace-app [data-content-key=home-instagram] .cms-items>fieldset>[data-field=title]{grid-column:1;grid-row:2}
+.workspace-app [data-content-key=home-instagram] .cms-item-actions{grid-column:1;grid-row:3}

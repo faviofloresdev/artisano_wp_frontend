@@ -10,6 +10,7 @@ export const sections = {
 } as const;
 export type Section = keyof typeof sections;
 export function href(locale: Locale, section?: Section, slug?: string) {
+  if(section==='shipping')return `/${locale}/${sections.faq[locale]}#shipping`;
   return `/${locale}${section ? `/${sections[section][locale]}` : ''}${slug ? `/${encodeURIComponent(slug)}` : ''}`;
 }
 export function sectionFor(locale: Locale, segment: string): Section | undefined {

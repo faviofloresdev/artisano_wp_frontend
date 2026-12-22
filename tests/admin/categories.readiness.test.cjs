@@ -5,8 +5,8 @@ const fs = require('node:fs/promises');
 const puppeteer = require('puppeteer-core');
 
 // Entry-point smoke only. Real identity and scoped reads are covered by access.test.cjs.
-// Category writes remain outside this increment.
-test('CAT-UI-00 admin sign-in is available; category write management remains absent', async () => {
+// Full category CRUD and MFA browser coverage lives in the backend management suite.
+test('CAT-UI-00 admin sign-in is available and legacy category routes stay private', async () => {
   const base = process.env.ADMIN_TEST_BASE_URL || 'http://127.0.0.1:3000';
   assert.ok(['127.0.0.1','localhost','[::1]'].includes(new URL(base).hostname), 'Readiness checks target local development only.');
   const executablePath = process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' : '/usr/bin/chromium');
@@ -21,7 +21,7 @@ test('CAT-UI-00 admin sign-in is available; category write management remains ab
       const response = await page.goto(base+route,{waitUntil:'networkidle0'});
       checks.push({route,status:response.status()});
       assert.equal(response.status(),route==='/admin'?200:404,route);
-      if(route==='/admin'){await page.waitForSelector('#staff-email');assert.equal(await page.$$eval('.admin-category-list',elements=>elements.length),0);}else assert.equal(await page.$$eval('form',elements=>elements.length),0);
+      if(route==='/admin'){await page.waitForSelector('#staff-email');assert.equal(await page.$$eval('.admin-category-list',elements=>elements.length),0);}else {assert.equal(await page.$$eval('#staff-password,.management-form,.workspace-home',elements=>elements.length),0);}
       if(route==='/admin') await page.screenshot({path:path.join(artifacts,'admin-acceso-disponible.png'),fullPage:true});
     }
     assert.deepEqual(errors,[]);

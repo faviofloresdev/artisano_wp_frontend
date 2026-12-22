@@ -1,0 +1,11 @@
+.root {min-width:0;}
+.root>p {color:var(--admin-muted,#64748b);font-size:.9rem;margin:0 0 16px;}
+.grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px;padding:0;margin:0 0 16px;list-style:none;}
+.card {display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px;border:1px solid #d8deea;border-radius:12px;background:#fff;}
+.card img {width:100%;height:150px;object-fit:contain;border-radius:8px;background:#f8fafc;}
+.card strong {font-size:.9rem;}
+.actions {display:flex;gap:6px;flex-wrap:wrap;}
+.actions button {min-width:36px;padding:8px 10px;}
+.toolbar {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid #e2e6ed;border-radius:10px;background:#f8fafc;}
+.toolbar span {font-size:13px;color:#64748b;}
+.toolbar button {flex-shrink:0;}

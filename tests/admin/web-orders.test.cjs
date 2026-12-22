@@ -1,0 +1,36 @@
+const{before,after,test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createHmac,randomUUID}=require('node:crypto'),puppeteer=require('puppeteer-core');
+const base='http://127.0.0.1:3000',out=path.resolve('../../tmp/web_admin_2026-12-08');let browser,p,fixture;const errors=[];
+function totp(secret){let bits='';for(const c of secret.replace(/=+$/,''))bits+='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5,'0');const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const h=createHmac('sha1',Buffer.from(bits.match(/.{8}/g).map(x=>parseInt(x,2)))).update(b).digest();return((h.readUInt32BE(h[19]&15)&0x7fffffff)%1000000).toString().padStart(6,'0');}
+async function click(label,page=p){const b=await page.evaluateHandle(label=>[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===label),label);assert.ok(b.asElement(),label);await b.evaluate(e=>e.click());await b.dispose();}
+async function login(role,lang='es'){const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));await page.setViewport({width:1440,height:1000});await page.goto(base+'/admin'+(lang==='en'?'?lang=en':''),{waitUntil:'networkidle0'});await page.type('#staff-email',fixture[role].email);await page.type('#staff-password',fixture[role].password);await page.$eval('button[type=submit]',e=>e.click());await page.waitForSelector('#enroll-password');await page.type('#enroll-password',fixture[role].password);await page.$eval('button[type=submit]',e=>e.click());await page.waitForSelector('.admin-setup-key');await page.type('#staff-code',totp(await page.$eval('.admin-setup-key',e=>e.textContent)));await page.$eval('button[type=submit]',e=>e.click());await page.waitForSelector('.admin-backup-list');await page.$eval('main button',e=>e.click());await page.waitForSelector('.workspace-sidebar');await click(lang==='es'?'Pedidos y ventas':'Orders and sales',page);await page.waitForSelector('[data-sales-editor]');return page;}
+
+async function open(id,page=p){await page.waitForFunction(id=>[...document.querySelectorAll('[data-sales-editor] li')].some(e=>e.textContent.includes(id)),{},id);await page.evaluate(id=>{const row=[...document.querySelectorAll('[data-sales-editor] li')].find(e=>e.textContent.includes(id));row.querySelector('button').click();},id);await page.waitForFunction(id=>document.querySelector('[data-sale-receipt]')?.textContent.includes(id),{},id);}
+async function state(value,page=p){await page.waitForFunction(value=>document.querySelector('[data-order-fulfillment] [role=status]')?.textContent===value,{},value);}
+before(async()=>{fixture=JSON.parse(await fs.readFile(path.resolve('../../tmp/backend/web-admin-browser-fixture.json'),'utf8'));assert.equal(fixture.purpose,'Isolated web admin browser identity only');await fs.mkdir(out,{recursive:true});browser=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});p=await login('operator');},{timeout:60000});
+after(async()=>{await browser?.close();assert.deepEqual(errors,[]);});
+test('WEB-UI-01 web pending payment has no delivery actions; paid order can be prepared, dispatched and delivered',async()=>{
+ await open(fixture.webIds.es_pending);assert.equal(await p.$('[data-order-fulfillment]'),null);assert.ok((await p.$eval('[data-sale-receipt]',e=>e.textContent)).includes('Pago pendiente'));
+ await open(fixture.webIds.es_paid);await state('Pendiente de preparación');assert.ok((await p.$eval('[data-sale-receipt]',e=>e.textContent)).includes('Pagado'));
+ await click('Iniciar preparación');await state('En preparación');await click('Registrar despacho');await state('Enviado');await click('Confirmar entrega');await state('Entregado');assert.equal(await p.$('[data-order-fulfillment] form'),null);
+ await p.screenshot({path:path.join(out,'pedido-web-entregado-desktop.png'),fullPage:true});
+});
+test('WEB-UI-02 English read-only role, mobile layout and forged transition protection',async()=>{
+ const context=await browser.createBrowserContext(),original=browser.newPage.bind(browser);browser.newPage=()=>context.newPage();let page;try{page=await login('viewer','en');}finally{browser.newPage=original;}
+ try{await open(fixture.webIds.en_paid,page);assert.equal(await page.$('[data-order-fulfillment] form'),null);assert.ok((await page.$eval('[data-sale-receipt]',e=>e.textContent)).includes('Paid'));
+ const status=await page.evaluate(async id=>(await fetch('/api/staff/sales/orders/'+id+'/transition',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locale:'en',requestId:crypto.randomUUID(),version:1,target:'preparing',trackingNumber:null,note:''})})).status,fixture.webIds.en_paid);assert.equal(status,403);
+ for(const width of [320,390,768,1440]){await page.setViewport({width,height:1000});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+ await page.setViewport({width:390,height:1000});await page.screenshot({path:path.join(out,'pedido-web-consulta-en-mobile.png'),fullPage:true});
+ const cookie=(await page.cookies()).map(c=>c.name+'='+c.value).join('; '),envFile=path.join(out,'postman-private.json');
+ try{await fs.writeFile(envFile,JSON.stringify({id:randomUUID(),name:'Isolated web admin test',values:[{key:'staffCookie',value:cookie,enabled:true},{key:'orderId',value:fixture.webIds.en_paid,enabled:true}],_postman_variable_scope:'environment'}));
+ const {execFileSync}=require('node:child_process');const result=execFileSync('postman',['collection','run',path.resolve('../artisanobites_wp_backend/postman/collections/web-admin'),'-e',envFile],{encoding:'utf8',windowsHide:true});await fs.writeFile(path.join(out,'postman-result.txt'),result);
+ }finally{await fs.unlink(envFile).catch(()=>{});}
+ }finally{await context.close();}
+});
+test('WEB-UI-03 lost committed response retries the same command without repeating a transition',async()=>{
+ const context=await browser.createBrowserContext(),original=browser.newPage.bind(browser);browser.newPage=()=>context.newPage();let page;try{page=await login('logistics','en');}finally{browser.newPage=original;}
+ try{await open(fixture.webIds.en_paid,page);await state('Awaiting preparation',page);await page.setRequestInterception(true);let lost=false;const keys=[];
+ const handler=async r=>{if(r.method()==='POST'&&r.url().endsWith('/transition')){keys.push(JSON.parse(r.postData()).requestId);if(!lost){lost=true;const cookie=(await page.cookies()).map(c=>c.name+'='+c.value).join('; '),result=await fetch(r.url(),{method:'POST',headers:{'Content-Type':'application/json',Origin:base,Cookie:cookie},body:r.postData()});assert.equal(result.status,200);return r.abort('failed');}}return r.continue();};page.on('request',handler);
+ await click('Start preparing',page);await page.waitForSelector('[role=alert]');await click('Start preparing',page);await state('Preparing',page);assert.equal(keys.length,2);assert.equal(keys[0],keys[1]);page.off('request',handler);await page.setRequestInterception(false);
+ assert.equal(await page.$$eval('[data-sale-receipt]>ul:last-child>li',nodes=>nodes.length),3);
+ }finally{await context.close();}
+});

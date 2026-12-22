@@ -3,6 +3,7 @@ export type Locale = (typeof locales)[number];
 export function isLocale(value: string): value is Locale { return value === 'es' || value === 'en'; }
 export const messages = {
   es: {
+    noAvailable: 'Por ahora no hay productos disponibles.',
     catalog: 'Nuestros productos', intro: 'Conoce nuestras presentaciones y encuentra tu próxima elección.',
     search: 'Buscar productos', searchHint: 'Nombre o descripción', submit: 'Buscar', clear: 'Limpiar búsqueda',
     empty: 'Todavía no hay productos publicados.', noResults: 'No encontramos productos con esa búsqueda.',
@@ -13,6 +14,7 @@ export const messages = {
     notFound: 'No encontramos esta página.', home: 'Ir al catálogo', language: 'Cambiar idioma',
   },
   en: {
+    noAvailable: 'No products are currently available.',
     catalog: 'Our products', intro: 'Explore our product sizes and find your next choice.',
     search: 'Search products', searchHint: 'Name or description', submit: 'Search', clear: 'Clear search',
     empty: 'No products have been published yet.', noResults: 'No products match your search.',

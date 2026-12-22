@@ -1,0 +1,9 @@
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--brand-wine); }
+.image { z-index: -2; object-fit: cover; object-position: center; }
+.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgba(36,21,15,.86),rgba(36,21,15,.55) 48%,rgba(36,21,15,.08) 85%); pointer-events: none; }
+.hero .copy { position: relative; min-height: 410px; padding-block: 72px 96px; color: var(--color-paper); }
+.eyebrow { font-size: calc(.8rem + 2pt); text-transform: uppercase; font-weight: 700; letter-spacing: .1em; margin-bottom: 18px; }
+.hero h1 { color: inherit; max-width: 16ch; font-size: clamp(2.5rem,4.6vw,4.5rem); margin-bottom: 22px; }
+.copy > p:last-child { max-width: 43ch; margin-bottom: 0; font-size: calc(1.05rem + 2pt); line-height: 1.7; }
+.hero > :last-child { position: absolute; bottom: -1px; left: 0; width: 100%; }
+@media(max-width:600px) { .hero .copy { min-height: 360px; padding-block: 48px 80px; } .image { object-position: 62% center; } .shade { background: rgba(36,21,15,.7); } }

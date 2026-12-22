@@ -1,0 +1,26 @@
+const{test}=require('node:test'),assert=require('node:assert/strict'),puppeteer=require('puppeteer-core'),fs=require('node:fs/promises'),path=require('node:path');
+
+test('Ingredients: branded section contrast, readable cards/accordions, keyboard focus and responsive SVG transitions',async()=>{
+ const browser=await puppeteer.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true});
+ try{const page=await browser.newPage(),out=path.resolve('../../tmp/ingredients_grid_2026-12-08'),errors=[];await fs.mkdir(out,{recursive:true});page.on('pageerror',e=>errors.push(e.message));
+ for(const locale of ['es','en'])for(const width of [320,390,768,1440,1920]){
+  await page.setViewport({width,height:1000});await page.goto(`http://127.0.0.1:3000/${locale}/${locale==='es'?'ingredientes':'ingredients'}`,{waitUntil:'networkidle0'});await page.waitForSelector('#product-ingredients details');if(await page.$('[data-cookie-reject]'))await page.click('[data-cookie-reject]');
+  const grid=await page.evaluate(()=>{const cards=[...document.querySelectorAll('#product-ingredients details')],list=cards[0].parentElement,parent=list.parentElement,box=list.getBoundingClientRect(),style=getComputedStyle(parent),a=cards[0].getBoundingClientRect(),b=cards[1].getBoundingClientRect();return{width:box.width,available:parent.getBoundingClientRect().width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),firstTop:a.top,secondTop:b.top,firstWidth:a.width,secondWidth:b.width};});assert.ok(Math.abs(grid.width-grid.available)<2);assert.ok(Math.abs(grid.firstWidth-grid.secondWidth)<2);if(width>760)assert.ok(Math.abs(grid.firstTop-grid.secondTop)<2);else assert.ok(grid.secondTop>grid.firstTop+50);
+  const result=await page.evaluate(()=>{
+   const lum=s=>{const c=s.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return c[0]*.2126+c[1]*.7152+c[2]*.0722;};
+   const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+   const bg=el=>{for(let n=el;n;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}return'rgb(255,255,255)';};
+   const hero=document.querySelector('[data-ingredient-hero]'),overview=document.querySelector('#ingredient-overview'),recipes=document.querySelector('#product-ingredients');
+   const elements=[...document.querySelectorAll('[data-ingredients-page] h1,[data-ingredients-page] h2,[data-ingredients-page] h3,[data-ingredients-page] p,[data-ingredients-page] a,[data-ingredients-page] summary span')];
+   return{backgrounds:[hero,overview,recipes].map(e=>getComputedStyle(e).backgroundColor),ratios:elements.map(e=>({text:e.textContent.slice(0,25),ratio:ratio(getComputedStyle(e).color,bg(e))})),transitions:[...document.querySelectorAll('[data-ingredients-page] .section-divider')].map(e=>({from:e.dataset.from,to:e.dataset.to,svg:!!e.querySelector('svg')})),overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  assert.deepEqual(result.backgrounds,['rgb(249, 124, 6)','rgb(160, 16, 32)','rgb(255, 250, 243)']);
+  assert.ok(result.ratios.every(r=>r.ratio>=4.5),JSON.stringify(result.ratios.filter(r=>r.ratio<4.5)));assert.equal(result.overflow,false);
+  assert.deepEqual(result.transitions.map(({from,to})=>[from,to]),[['orange','wine'],['wine','paper'],['paper','beige']]);assert.ok(result.transitions.every(t=>t.svg));
+  assert.equal(await page.$$eval('#ingredient-overview section',es=>es.length),8);assert.equal(await page.$$eval('#product-ingredients details',es=>es.length),7);assert.doesNotMatch(await page.$eval('#product-ingredients',e=>e.textContent),/Si tienes alergias alimentarias|If you have food allergies/);
+  await page.focus('#product-ingredients details summary');assert.ok(await page.$eval('#product-ingredients details summary',e=>parseFloat(getComputedStyle(e).outlineWidth)>=2));await page.keyboard.press('Enter');assert.ok(await page.$eval('#product-ingredients details',e=>e.open));assert.equal(await page.$eval('#product-ingredients details:nth-child(2)',e=>e.open),false);assert.ok(await page.$eval('#product-ingredients details > div',e=>e.textContent.length>60));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.keyboard.press('Enter');assert.equal(await page.$eval('#product-ingredients details',e=>e.open),false);
+  if(width===390||width===1440||width===1920){for(const card of await page.$$('#ingredient-overview section')){await card.evaluate(e=>e.scrollIntoView({behavior:'instant',block:'center'}));await page.waitForFunction(id=>Number(getComputedStyle(document.getElementById(id)).opacity)>.99,{},await card.evaluate(e=>e.id));}await page.evaluate(async()=>{for(const i of document.images)i.loading='eager';await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));await document.fonts.ready;document.activeElement?.blur();scrollTo({top:0,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});await page.screenshot({path:path.join(out,`ingredientes-${locale}-${width}.png`),fullPage:true});}
+ }
+ assert.deepEqual(errors,[]);
+ }finally{await browser.close();}
+});

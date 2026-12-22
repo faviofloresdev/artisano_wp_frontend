@@ -1,0 +1,4 @@
+# Consistent source line endings across Windows and CI.
+* text=auto eol=lf
+*.woff binary
+*.woff2 binary

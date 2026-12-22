@@ -1,0 +1,37 @@
+.reviews { background: var(--brand-orange); padding-block: 48px; }
+.reviewContent { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.eyebrow { font-size: calc(.85rem + 2pt); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; }
+.reviews h2, .instagram h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; margin-bottom: 20px; }
+.reviews h2 { max-width: 13ch; }
+.reviewIntro { max-width: 440px; margin-bottom: 24px; font-size: calc(1.05rem + 2pt); }
+.reviewAction, .followAction { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px; padding: 12px 20px; background: var(--color-ink); color: var(--color-paper); font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.reviewAction:hover, .followAction:hover { text-decoration: underline; text-underline-offset: 4px; }
+.reviewPhotos { display: flex; align-items: center; gap: 20px; padding: 16px; }
+.reviewPhotos img { width: calc(50% - 10px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+.reviewPhotos img:first-child { transform: rotate(-5deg); }
+.reviewPhotos img:last-child { transform: rotate(5deg); margin-top: 32px; }
+.reviewStack > div:first-child { max-width: 800px; margin-bottom: 36px; }
+.reviewStack h2 { max-width: 20ch; }
+.reviewStack .reviewIntro { max-width: 620px; }
+.reviewGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.review { background: var(--color-paper); border-radius: 18px; padding: 28px; margin: 0; }
+.review .exampleLabel { display: inline-block; background: var(--brand-beige); color: var(--color-ink); font-size: calc(.7rem + 2pt); font-weight: 700; padding: 4px 10px; border-radius: 50px; margin-bottom: 20px; }
+.review blockquote { margin: 0; font-size: 1.15rem; }
+.review blockquote p { margin-bottom: 24px; }
+.review figcaption { font-size: .875rem; font-weight: 700; }
+.instagram { background: var(--color-paper); padding-block: 48px 72px; }
+.socialHeading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 36px; }
+.socialHeading h2 { max-width: 620px; }
+.socialHeading p { margin-bottom: 0; }
+.followAction { flex-shrink: 0; }
+.followAction svg { flex-shrink: 0; }
+@media (max-width: 1000px) {
+  .reviewContent { gap: 32px; }
+  .socialHeading { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .reviewContent { grid-template-columns: 1fr; }
+  .reviewGrid { grid-template-columns: 1fr; }
+  .reviewPhotos { max-width: 480px; margin-inline: auto; }
+  .reviews, .instagram { padding-block: 32px 48px; }
+}

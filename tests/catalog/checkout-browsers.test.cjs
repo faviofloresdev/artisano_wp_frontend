@@ -1,0 +1,21 @@
+async function paymentFrame(page){for(let i=0;i<90;i++){for(const frame of page.frames())if(new URL(frame.url()||'about:blank').hostname==='js.stripe.com'&&await frame.locator('input[name=number]').count())return frame;await page.waitForTimeout(500);}throw Error('Stripe Payment Element unavailable');}
+async function fillCheckout(page){for(const[name,value]of Object.entries({name:'QA customer',email:'qa@example.invalid',phone:'3055550100',street:'123 Example Street',city:'Miami',postalCode:'33101'}))await page.locator(`[name=${name}]`).fill(value);}
+// Opt-in real sandbox UI. WebKit and device emulation are not physical Safari/iOS/Android certification.
+const{test}=require('node:test'),assert=require('node:assert/strict'),{chromium,firefox,webkit,devices}=require('playwright'),fs=require('node:fs/promises'),path=require('node:path');
+if(process.env.STRIPE_SANDBOX_BROWSER_TEST!=='true')throw Error('Explicit sandbox test opt-in required.');
+require('../helpers/stripe-sandbox-environment.cjs')();
+const base='http://127.0.0.1:3000',out=path.resolve('../../tmp/checkout_browsers_2026-12-08');
+for(const config of[
+ {name:'edge-desktop',engine:chromium,launch:{channel:'msedge'},options:{viewport:{width:1440,height:1000}}},
+ {name:'firefox-desktop',engine:firefox,options:{viewport:{width:1440,height:1000}}},
+ {name:'webkit-desktop',engine:webkit,options:{viewport:{width:1440,height:1000}}},
+ {name:'webkit-iphone-emulated',engine:webkit,options:{...devices['iPhone 13']}},
+ {name:'chrome-android-emulated',engine:chromium,launch:{channel:'chrome'},options:{...devices['Pixel 7']}},
+ {name:'chrome-third-party-cookies-blocked',engine:chromium,launch:{channel:'chrome'},restricted:true,options:{viewport:{width:390,height:900}}}
+])test('BROWSER '+config.name+' shop/cart/checkout and real Stripe card form',async()=>{
+ await fs.mkdir(out,{recursive:true});const browser=await config.engine.launch({headless:true,...config.launch}),context=await browser.newContext(config.options),page=await context.newPage();page.on('dialog',d=>d.type()==='beforeunload'?d.accept():d.dismiss());let id;
+ try{if(config.restricted){const session=await context.newCDPSession(page);await session.send('Network.enable');await session.send('Network.setCookieControls',{enableThirdPartyCookieRestriction:true,disableThirdPartyCookieMetadata:true,disableThirdPartyCookieHeuristics:true});}
+  await page.goto(base+'/es/tienda',{waitUntil:'networkidle'});const consent=page.locator('[data-cookie-reject]');if(await consent.count())await consent.click();assert.equal(await page.locator('.product-card').count(),7);await page.goto(base+'/es/tienda/arepa-queso',{waitUntil:'networkidle'});await page.getByRole('button',{name:'Añadir al carrito',exact:true}).click();await page.locator('[data-purchase-box] [role=status]').waitFor();await page.goto(base+'/es/carrito',{waitUntil:'networkidle'});assert.equal(await page.locator('[data-cart-line]').count(),1);await page.goto(base+'/es/checkout',{waitUntil:'networkidle'});await fillCheckout(page);const created=page.waitForResponse(r=>r.url().includes('/api/purchase/checkout/stripe?')&&r.request().method()==='POST');await page.getByRole('button',{name:'Continuar al pago',exact:true}).click();const body=await(await created).json();id=body.data.id;assert.equal(body.data.ui,'elements');
+  const frame=await paymentFrame(page);await frame.locator('input[name=number]').waitFor({timeout:45000});assert.ok(await frame.locator('input[name=cvc]').isVisible());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:path.join(out,config.name+'.png'),fullPage:true});await page.reload({waitUntil:'domcontentloaded'});await paymentFrame(page);const cart=await page.evaluate(()=>fetch('/api/purchase/cart?locale=es').then(r=>r.json()));assert.equal(cart.data.activePayment.id,id);
+ }finally{if(id){await page.evaluate(async id=>{await fetch(`/api/purchase/checkout/stripe/${id}/cancel?locale=es`,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()},body:'{}'});},id).catch(()=>{});}await context.close();await browser.close();}
+});

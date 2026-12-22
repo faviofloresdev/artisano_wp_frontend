@@ -1,0 +1,48 @@
+.layout:global(.product-detail) { align-items: start; }
+.gallery { min-width: 0; align-self:start; }
+.photo { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: var(--brand-beige); }
+.photo img { object-fit: contain; }
+.zoomSurface { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:zoom-in; --zoom-x:50%; --zoom-y:50%; }
+.zoomSurface img { transform:scale(1); transform-origin:var(--zoom-x) var(--zoom-y); transition:transform 220ms ease; }
+.zoomSurface[data-zoomed=true] { cursor:zoom-out; }
+.zoomSurface[data-zoomed=true] img { transform:scale(2.2); }
+.zoomSurface:focus-visible { outline:3px solid var(--brand-wine); outline-offset:-4px; border-radius:18px; }
+.zoomOpen { position:absolute; right:16px; bottom:16px; display:grid; place-items:center; width:44px; height:44px; border:1px solid #decaba; border-radius:50%; background:#fff; color:var(--brand-wine); box-shadow:0 2px 8px #0001; }
+.thumbnails { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.thumbnails button { min-width: 80px; min-height: 80px; padding: 3px; border: 2px solid transparent; border-radius: 10px; background: var(--color-paper); }
+.thumbnails button[aria-pressed=true] { border-color: var(--brand-wine); }
+.thumbnails img { display: block; border-radius: 6px; object-fit: contain; }
+.intro { padding-top: 24px; min-width: 0; }
+.intro h1 { font-size: clamp(2.4rem,4vw,4.2rem); margin-bottom: 20px; }
+.presentation { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: calc(.85rem + 2pt); color: var(--brand-coffee); font-weight: 700; }
+.presentation span { background: var(--brand-beige); border-radius: 20px; padding: 4px 12px; }
+.quickFacts { list-style: none; padding: 0; margin: 24px 0; }
+.quickFacts li { display: flex; align-items: baseline; gap: 10px; margin: 8px 0; }
+.quickFacts li::before { content: '✦'; color: var(--brand-orange); font-size: 1rem; }
+.features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; margin: 20px 0; list-style: none; }
+.feature { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 12px 8px; min-height: 90px; border-radius: 12px; background: #fff; color: var(--brand-wine); text-align: center; }
+.feature span { max-width: 16ch; font-size: .8rem; line-height: 1.45; font-weight: 700; color: var(--color-ink); }
+.feature svg { flex-shrink: 0; }
+.action { display: flex; width: 100%; gap: 20px; min-height: 54px; align-items: center; justify-content: center; padding: 14px 20px; border-radius: 10px; background: var(--brand-orange); color: var(--color-ink); font-weight: 700; margin-top: 24px; }
+.action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.accordions { display: grid; gap: 12px; margin-top: 28px; overflow-anchor: none; }
+.accordion { border-radius: 12px; background: #fff; min-width: 0; }
+.accordion summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 70px; padding: 18px 22px; color: var(--brand-wine); font-size: 1.05rem; line-height: 1.4; font-weight: 700; list-style: none; }
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary:focus-visible { outline: 2px solid var(--brand-wine); outline-offset: 3px; border-radius: 12px; }
+.accordion summary > span { font-size: 1.8rem; line-height: 1; transition: transform 280ms ease; }
+.accordion[open] summary > span { transform: rotate(45deg); }
+.accordionBody { padding: 0 22px 22px; }
+.accordionBody p { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.8; font-size: calc(.94rem + 2pt); margin-bottom: 16px; }
+.accordionBody p:last-child { margin-bottom: 0; }
+/* Animate the native disclosure in both directions; older browsers keep native behavior. */
+@supports (interpolate-size: allow-keywords) {
+ .accordion { interpolate-size: allow-keywords; }
+ .accordion::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 320ms cubic-bezier(.22,1,.36,1), opacity 220ms ease, content-visibility 320ms allow-discrete; }
+ .accordion[open]::details-content { block-size: auto; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .accordion summary > span,.accordion::details-content,.zoomSurface img { transition: none; }
+}
+@media(max-width:760px) { .gallery { position: static; } .intro { padding-top: 0; } .photo { aspect-ratio: 4 / 5; } .features { gap: 8px; } .accordion summary { padding-inline: 18px; } .accordionBody { padding-inline: 18px; } }
+.attributes{display:grid;gap:.5rem;margin:1rem 0}.attributes>div{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;border-bottom:1px solid #dfd1c4;padding:.5rem 0}.attributes dt{font-weight:600}.attributes dd{margin:0}

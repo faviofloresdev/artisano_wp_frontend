@@ -1,0 +1,20 @@
+const messages:Record<string,[string,string]>={
+ RECURRING_ITEMS_REQUIRED:['Agrega al menos una presentación antes de guardar.','Add at least one variant before saving.'],
+ INVALID_RECURRING_ITEMS:['Revisa las presentaciones: sin duplicados, con precios positivos y cantidades enteras entre 1 y 99.','Check variants: no duplicates, positive prices and whole-number quantities from 1 to 99.'],
+ SUBSCRIPTION_ITEM_NOT_ALLOWED:['Una presentación no está disponible en el plan seleccionado. Revisa los productos de la suscripción.','A variant is unavailable in the selected plan. Review the subscription products.'],
+ PLAN_NOT_ACTIVE:['El plan no está disponible. Selecciona un plan activo.','The plan is unavailable. Select an active plan.'],
+ PLAN_PAUSE_NOT_ALLOWED:['Este plan no permite pausas. Revisa su configuración.','This plan does not allow pausing. Review its settings.'],
+ OUT_OF_STOCK:['No hay stock suficiente para todas las presentaciones. Revisa las cantidades antes de activar la suscripción.','There is not enough stock for all variants. Review quantities before activating the subscription.'],
+ FIRST_CHARGE_DATE_REQUIRED:['Selecciona la fecha del primer cobro o elige otro inicio de cobro.','Select the first payment date or choose a different billing start.'],
+ PRICE_REQUIRED:['Ingresa un precio por ciclo mayor que cero.','Enter a price per cycle greater than zero.'],
+ TAX_RULE_OVERLAP:['Ya existe un impuesto activo para ese estado, código postal y producto. Edita el existente o cambia su alcance.','An active tax already exists for that state, ZIP code and product. Edit it or change the scope.'],
+ FINANCE_SOURCE_READ_ONLY:['Este ingreso proviene de un pedido pagado y se consulta sin modificar sus importes.','This income comes from a paid order; its amounts cannot be changed here.'],
+ CODE_IMMUTABLE:['El código identifica este registro y no puede cambiarse. Duplica el registro si necesitas otro código.','The code identifies this record and cannot be changed. Duplicate the record if you need another code.'],
+ CODE_ALREADY_EXISTS:['Ya existe un registro con este código. Usa un código diferente.','A record with this code already exists. Use a different code.'],
+ SLUG_ALREADY_EXISTS:['Esta dirección ya está en uso en el idioma seleccionado. Usa otra dirección.','This URL slug is already in use in the selected language. Choose another slug.'],
+ ATTRIBUTE_IDENTITY_IMMUTABLE:['El tipo y el código del atributo publicado no pueden cambiarse. Crea otro atributo para usar un tipo diferente.','The published attribute type and code cannot be changed. Create another attribute to use a different type.'],
+ VARIANT_PRODUCT_IMMUTABLE:['Una presentación guardada no puede trasladarse a otro producto. Crea una presentación nueva.','A saved variant cannot be moved to another product. Create a new variant.'],
+ RETIRE_OPTIONS_INSTEAD_OF_REMOVING:['No puedes eliminar opciones publicadas. Desactívalas para conservar los productos y su historial.','Published options cannot be removed. Disable them to preserve products and their history.'],
+ INVALID_RELATION:['Una relación seleccionada ya no está disponible. Actualiza el listado y revisa los campos relacionados.','A selected relationship is no longer available. Refresh the list and review the related fields.'],
+};
+export const managementErrorMessage=(code:string,locale:'es'|'en')=>messages[code]?.[locale==='es'?0:1];

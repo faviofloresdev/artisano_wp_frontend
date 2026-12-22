@@ -1,0 +1,33 @@
+purpose:
+  stands_in_for: Instagram embed.js script and public post iframe documents.
+  unblocks: Browser validation of native Instagram embeds selected through the ARTISANO content panel.
+  scope: UI integration only; existing CMS endpoints and payload fields are unchanged.
+transport:
+  harness: tests/site/instagram-embeds-browser.test.cjs
+  interception: Chrome request interception at the production Instagram hostnames; no custom application HTTP endpoint.
+  owner_mock_search: Not performed; no signed-in Meta-owned mock is available in this local workflow.
+assumptions:
+  - claim: Official embed.js exposes window.instgrm.Embeds.process and replaces permalink blockquotes with iframes.
+    status: supported
+    source: https://developers.facebook.com/documentation/instagram-platform/oembed
+    verification: Direct browser check observed official script and iframe HTTP 200; controlled model exercises our DOM boundary.
+  - claim: A created iframe proves the Instagram post is visible.
+    status: rejected
+    verification: Direct check created height-zero iframes that never became visible due to an Instagram internal script error. Readiness now requires a visible, nonzero-height iframe and has a bounded timeout.
+  - claim: All configured posts are currently public, available and embed-enabled.
+    status: unknown
+    verification: Actual visible Instagram content was not confirmed. No static photographs are substituted.
+cases:
+  - Necessary-only consent creates no Instagram requests.
+  - One official script serves multiple visible post embeds.
+  - Failed script load shows direct link and permits retry.
+  - Unresponsive embedding ends after the timeout with a direct link.
+  - Revoking consent reloads and prevents further Instagram requests.
+  - Only HTTPS Instagram post/reel permalinks pass normalization.
+  - Admin edits/reorders/saves/publishes existing CMS payloads without image inputs.
+
+editor_embed_input:
+  persistence: Canonical permalink only in existing items[].url; pasted HTML/scripts discarded.
+  preview: Explicit button; real component and cookie preferences; closes on edits.
+  verified: Admin browser ES/EN390/1440 with controlled CMS and Instagram transport; five public/parser tests pass.
+  live_control: Personal post CKm91d2JxXd loaded actual photos in the real component; never published to the brand CMS.

@@ -12,8 +12,8 @@ assumptions:
   - id: no-commercial-behavior
     status: unknown
     claim: Purchase, stock, payment and message delivery will have separate authenticated and idempotent backend flows.
-    reason: These flows are not implemented or modeled by this catalog simulation. Passing frontend tests does not establish their behavior.
-    verification: No provider calls or commercial writes are made by this simulation. Contact fails closed in the frontend endpoint.
+    reason: These flows are outside this catalog simulation. Contact now has its own backend contract and provider simulation; passing catalog tests does not establish delivery behavior.
+    verification: No provider calls or commercial writes are made by this simulation. Contact delivery is implemented separately and fails closed when provider configuration is absent.
     source: src/app/api/contact/route.ts; Proyecto architecture sections 18-20
     updated_at: '2026-12-02'
 dependencies:
@@ -28,3 +28,18 @@ verification:
 # 2026-12-03: no mock behavior or upstream API changed. F22/F23 exercise
 # home GET selection, reset, ES/EN, invalid input, empty and unavailable modes.
 # Fixtures remain synthetic and do not establish production media/catalog content.
+
+# 2026-12-04: optional preview mode uses labelled synthetic demo products,
+# reference packaging photographs are assigned by the local frontend only.
+# API shape, pagination and category semantics stay the same.
+# Staff remains on real local Strapi; no real database writes.
+# 4 local browser flows + 1 public-origin guard and 3 normal regressions passed.
+
+# 2026-12-04 visual revision: preview contains seven distinct presentations from
+# ARTISANO HB.pdf (pages4-10), three arepas/four empanadas, clean names/copy/slugs.
+# Per explicit user request the public UI no longer shows demo guidance labels.
+# This remains loopback-only, noindex and synthetic. No production catalog writes.
+# Normal mode keeps thirteen fixtures, parity filters and the XSS regression value.
+# API shape is unchanged. No prices/ratings/stock inferred from PDF references.
+# Browser evidence: 16 visual/hero/header/guard checks; 23 public cases across
+# local visual/ordinary configurations. F02 repeated under ordinary3001 and passed.

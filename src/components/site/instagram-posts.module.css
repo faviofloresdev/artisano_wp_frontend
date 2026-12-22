@@ -1,0 +1,29 @@
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:24px}
+.card{position:relative;min-width:0;overflow:hidden;background:#fff;border:1px solid #e8d9ca;border-radius:14px;box-shadow:0 4px 16px rgb(72 24 19 / 4%);transition:box-shadow .25s ease,border-color .25s ease}
+.card[data-state=ready]:hover{border-color:#c89a87;box-shadow:0 8px 24px rgb(72 24 19 / 9%)}
+.embed{min-width:0;overflow:hidden}
+.embed :global(.instagram-media),.embed iframe{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;border:0!important;box-shadow:none!important}
+.card[data-state=loading] .embed{opacity:0;position:absolute;inset:0}
+.placeholder{display:flex;min-height:240px;padding:28px;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;color:var(--brand-wine);background:#fff6ee}
+.placeholder p{margin:0;font-size:1rem;line-height:1.6;color:var(--color-ink)}
+.link{display:flex;justify-content:center;align-items:center;padding:14px 20px;min-height:48px;border-top:1px solid #e8d9ca;font-weight:600;color:var(--brand-wine);text-decoration:underline;text-underline-offset:4px}
+.consent{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px;padding:24px;background:#fff;border:1px solid #e8d9ca;border-radius:16px}
+.consent p{margin:0;font-size:1rem;line-height:1.65;max-width:65ch}
+.consent button{flex-shrink:0}
+.retry{border:1px solid currentColor;border-radius:8px;background:#fff;color:var(--brand-wine);padding:10px 20px;min-height:44px;font-weight:600}
+.mobileControls{display:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .grid{position:relative;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:4px 12px}
+ .grid::-webkit-scrollbar{display:none}
+ .grid:focus-visible{outline:2px solid var(--brand-wine);outline-offset:4px}
+ .consent{align-items:flex-start;flex-direction:column}
+ .card{width:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+ .mobileControls{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--brand-wine);font-size:.875rem;font-weight:600}
+ .mobileControls>div{display:flex;gap:8px}
+ .mobileControls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #e8d9ca;border-radius:50%;background:#fff;color:var(--brand-wine)}
+ .mobileControls button:disabled{opacity:.35}
+ .mobileControls button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+}
+.grid:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}

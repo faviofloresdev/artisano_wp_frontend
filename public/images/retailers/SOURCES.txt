@@ -1,0 +1,13 @@
+key-food
+Official website: https://www.keyfood.com/
+Official asset: https://sublime-basketball-77c39afa7f.media.strapiapp.com/brand_logo_light_cd87040a85.svg
+Retrieved: 2026-12-06
+SHA256: 2264d5e9dceca9674b7a7d1b3241ddeea57b473028b186c76f3e27c85ea8eabc
+Original SVG; used as an external image without recoloring.
+
+seed-to-table
+Official website: https://seedtotablemarket.com/
+Official asset: https://seedtotablemarket.com/wp-content/uploads/2022/03/2022-seed-to-table-logo.svg
+Retrieved: 2026-12-06
+SHA256: 6c2f347a234c6ecf9c301a7242b7487b426fa0ef89937157c91ac03efc61f1b9
+Original SVG; used as an external image without recoloring.

@@ -1,0 +1,11 @@
+# Local isolated purchase walkthrough. Start the backend test fixture server first.
+# Uses the existing loopback-only frontend port; no additional public listener.
+services:
+  frontend:
+    environment:
+      STRAPI_URL: http://artisano-purchase-test-backend:1338
+      CMS_URL: http://artisano-purchase-test-backend:1338
+      SITE_URL: http://127.0.0.1:3000
+      LOCAL_CATALOG_URL: ''
+      PURCHASE_TEST_MODE: 'true'
+    command: [npm, run, start]

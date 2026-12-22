@@ -1,0 +1,28 @@
+.section { color: var(--color-paper); padding-block: 48px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
+.copy { min-width: 0; }
+.eyebrow { display: flex; align-items: center; gap: 10px; text-transform: uppercase; font-size: calc(.8rem + 2pt); font-weight: 700; letter-spacing: .08em; margin-bottom: 16px; }
+.eyebrow > span { color: var(--brand-orange); font-size: calc(1.5rem + 2pt); line-height: 1; }
+.copy h2 { font-size: clamp(2rem, 3.4vw, 3.5rem); line-height: 1.08; letter-spacing: -.025em; max-width: 13ch; color: inherit; margin-bottom: 24px; }
+.description { font-size: calc(1rem + 2pt); line-height: 1.7; margin-bottom: 24px; }
+.copy ul { padding: 0; margin: 0 0 28px; list-style: none; }
+.copy li { display: flex; align-items: flex-start; gap: 10px; font-size: .875rem; line-height: 1.6; margin-bottom: 10px; }
+.copy li svg { color: var(--brand-orange); flex-shrink: 0; margin-top: 3px; }
+.action { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 50px; padding: 13px 20px; border-radius: 8px; background: var(--brand-orange); color: var(--color-ink); font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.action:focus-visible { outline: 3px solid var(--color-paper); outline-offset: 5px; }
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; }
+  .photos img { aspect-ratio: 2 / 3; }
+  .copy h2 { font-size: 2.5rem; }
+}
+@media (max-width: 760px) {
+  .section { padding-block: 24px 40px; }
+  .layout { grid-template-columns: 1fr; gap: 32px; }
+  .photos { gap: 12px; }
+  .photos img { aspect-ratio: 3 / 4; border-radius: 10px; }
+  .copy { max-width: 540px; }
+  .copy h2 { font-size: clamp(2.1rem, 7vw, 3rem); max-width: 15ch; margin-bottom: 20px; }
+}

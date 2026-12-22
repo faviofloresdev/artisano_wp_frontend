@@ -1,0 +1,49 @@
+/* Shared visual contract for calls to action. Layout stays with each section. */
+:root { --cta-background: #bf4b00; --cta-background-hover: #a94000; }
+:root .brand-cta.brand-cta {
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cta-background);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 24px;
+  letter-spacing: normal;
+  text-align: center;
+  text-transform: none;
+  text-decoration: none;
+  white-space: normal;
+  box-shadow: none;
+  filter: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+:root .brand-cta.brand-cta:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--cta-background-hover);
+  color: var(--color-paper);
+  text-decoration: none;
+  box-shadow: none;
+  filter: none;
+}
+:root .brand-cta.brand-cta:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px var(--color-paper);
+}
+:root .brand-cta.brand-cta:disabled, :root .brand-cta.brand-cta[aria-disabled='true'] {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.brand-cta svg { flex-shrink: 0; color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  :root .brand-cta.brand-cta { transition: none; }
+}

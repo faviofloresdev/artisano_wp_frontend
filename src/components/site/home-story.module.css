@@ -1,0 +1,13 @@
+.section .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.eyebrow { margin-bottom: 18px; font-size: calc(.8rem + 2pt); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.section .title { max-width: 17ch; margin-bottom: 0; font-size: clamp(2.25rem, 3.8vw, 3.5rem); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.copy { max-width: 490px; }
+.copy p { margin-bottom: 26px; font-size: calc(1.125rem + 2pt); line-height: 1.8; }
+.action { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 50px; padding: 13px 22px; border-radius: 8px; background: var(--brand-orange); color: var(--color-ink); font-size: .9rem; font-weight: 700; }
+.action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.action:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 5px; }
+@media (max-width: 760px) {
+  .section .layout { grid-template-columns: 1fr; gap: 28px; }
+  .section .title { max-width: 19ch; font-size: clamp(2.1rem, 7vw, 3rem); }
+  .copy p { font-size: calc(1rem + 2pt); line-height: 1.75; margin-bottom: 22px; }
+}

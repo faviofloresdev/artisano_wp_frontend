@@ -1,0 +1,21 @@
+import type{Locale}from'@/lib/i18n';
+export function purchaseError(code:string,locale:Locale){const es=locale==='es';
+ if(code==='SHIPPING_PACKAGE_NOT_CONFIGURED')return es?'No podemos calcular el paquete de uno de tus productos en este momento. Tu carrito se conserva.':'We cannot calculate the package for one of your products right now. Your cart is saved.';
+ if(code==='CARRIER_RATE_UNAVAILABLE')return es?'No encontramos un envío disponible para esta dirección y estos productos. Tu carrito se conserva.':'No shipping option is available for this address and these products. Your cart is saved.';
+ if(code==='CARRIER_UNAVAILABLE')return es?'El transportista no responde en este momento. Tus datos se conservan; vuelve a intentarlo.':'The carrier is not responding right now. Your details are saved; please retry.';
+ if(code==='SHIPPING_NOT_CONFIGURED')return es?'No podemos calcular el envío de uno de tus productos en este momento. Tu carrito se conserva.':'We cannot calculate shipping for one of your products right now. Your cart is saved.';
+ if(code==='CARRIER_RATES_NOT_CONFIGURED')return es?'El cálculo de envío no está disponible en este momento. Tu carrito se conserva.':'Shipping calculation is currently unavailable. Your cart is saved.';
+ if(code==='TAX_NOT_CONFIGURED')return es?'No podemos calcular los impuestos para esta dirección en este momento. Tu carrito se conserva.':'We cannot calculate tax for this address right now. Your cart is saved.';
+ if(code==='SHIPPING_OR_TAX_NOT_CONFIGURED')return es?'No podemos calcular el total con envío e impuestos en este momento. Tu carrito se conserva.':'We cannot calculate the total with shipping and tax right now. Your cart is saved.';
+ if(code==='OUT_OF_STOCK'||code==='NOT_AVAILABLE')return es?'La cantidad solicitada ya no está disponible. Revisa tu carrito.':'The requested quantity is no longer available. Please review your cart.';
+ if(code==='CART_CONFLICT')return es?'Tu carrito cambió en otra ventana. Lo actualizamos; revisa las cantidades antes de continuar.':'Your cart changed in another window. We refreshed it; review the quantities before continuing.';
+ if(code==='CART_EXPIRED')return es?'Tu carrito venció. Vuelve a elegir tus productos.':'Your cart expired. Please choose your products again.';
+ if(code==='OUTSIDE_DELIVERY_AREA')return es?'Por ahora solo hacemos entregas en zonas habilitadas de Florida.':'We currently deliver only to eligible areas of Florida.';
+ if(code==='TEST_DECLINED')return es?'Pago rechazado. Tu carrito se conserva; revisa el método de pago e inténtalo nuevamente.':'Payment declined. Your cart is preserved; check your payment method and try again.';
+ if(code==='QUOTE_EXPIRED')return es?'La cotización venció. Revisa nuevamente la entrega antes de continuar.':'The quote expired. Check delivery again before continuing.';
+ if(code==='PAYMENT_IN_PROGRESS')return es?'Hay un pago pendiente. Revísalo antes de modificar el carrito.':'A payment is pending. Review it before changing your cart.';
+ if(code==='STRIPE_NOT_CONFIGURED')return es?'El pago con Stripe todavía necesita configuración.':'Stripe payments still need configuration.';
+ if(code==='CART_LIMIT')return es?'Tu carrito alcanzó el máximo de presentaciones.':'Your cart has reached the maximum number of products.';
+ if(code==='RETRY_PENDING')return es?'Hay un cambio pendiente de confirmar. Usa Reintentar antes de hacer otro cambio.':'A previous change still needs confirmation. Select Retry before making another change.';
+ return es?'No pudimos confirmar la operación. Tus productos se conservan; puedes reintentar.':'We could not confirm the operation. Your items are preserved; you can retry.';
+}

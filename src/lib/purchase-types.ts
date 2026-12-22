@@ -1,0 +1,7 @@
+export type Offer={variantId:string;productId:string;sku:string;label?:string;media?:{primary:string;gallery:string[];alt:string};units:number;currency:'USD';unitPriceMinor:number|null;available:boolean;reason:'AVAILABLE'|'OUT_OF_STOCK'|'NOT_CONFIGURED'};
+export type CartLine={variantId:string;productId:string|null;slug:string|null;name:string;image:string|null;quantity:number;unitPriceMinor:number|null;lineTotalMinor:number|null;available:boolean};
+export type Cart={activePayment?:{id:string;state:string};version:number;currency:'USD';lines:CartLine[];quantity:number;subtotalMinor:number|null;ready:boolean};
+export type Quote={id?:string;cartVersion:number;currency:'USD';subtotalMinor:number;shippingMinor:number|null;taxMinor:number|null;totalMinor:number|null;canPay:boolean;testMode?:boolean;provider?:'stripe';blockers:string[]};
+export type TestOrder={id:string;state:'test_paid'|'test_declined'|'creating'|'pending'|'paid'|'cancelled'|'review';mode:'simulation'|'stripe_test';currency:'USD';totalMinor:number;subtotalMinor:number;shippingMinor:number;taxMinor:number;lines:CartLine[];address:{name:string;email:string;street:string;line2:string;city:string;state:string;postalCode:string;country:string}};
+export const emptyCart:Cart={version:0,currency:'USD',lines:[],quantity:0,subtotalMinor:0,ready:false};
+export function money(minor:number,locale:'es'|'en'){return new Intl.NumberFormat(locale==='es'?'es-US':'en-US',{style:'currency',currency:'USD'}).format(minor/100);}

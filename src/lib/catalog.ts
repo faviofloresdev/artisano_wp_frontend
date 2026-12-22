@@ -1,29 +1,38 @@
+import type {Facet,Selection} from '@/components/catalog/attribute-filters';
 import 'server-only';
 import type { Locale } from './i18n';
+import { localCatalogPreview } from './local-preview';
 
 export interface CatalogEntry {
   id: string; locale: Locale; name: string; slug: string; summary: string | null;
   seo: { title: string | null; description: string | null; indexable: boolean };
+  media?: {primary:string;secondary?:string;gallery?:string[];alt:string};
+  presentation?: {category?:string;units?:number};
+  details?: {ingredients?:string;allergens?:string;storage?:string;preparation?:string};
+  attributes?:{attributeId:string;label:string;displayValue:string}[];
+  features?: {code:string;label:string;icon:string;iconImageUrl?:string;certified:boolean}[];
 }
 export interface CatalogPage {
   data: CatalogEntry[];
-  meta: { pagination: { page: number; pageSize: number; pageCount: number; total: number } };
+  meta: { pagination: { page: number; pageSize: number; pageCount: number; total: number }; attributes?:Facet[];features?: {code:string;label:string;count:number}[] };
 }
+export class CatalogQueryInvalid extends Error {}
 export class CatalogUnavailable extends Error {}
 async function request<T>(route: string, locale: Locale, query: Record<string, string> = {}): Promise<T | null> {
-  const origin = process.env.STRAPI_URL;
+  const origin = localCatalogPreview() ? process.env.LOCAL_CATALOG_URL : process.env.STRAPI_URL;
   if (!origin) throw new CatalogUnavailable('Catalog service is not configured.');
   const url = new URL(`api/v1/catalog/${route}`, origin.endsWith('/') ? origin : `${origin}/`);
   url.search = new URLSearchParams({ locale, ...query }).toString();
   try {
     const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+    if(response.status===400)throw new CatalogQueryInvalid('Invalid catalog query.');
     if (response.status === 404) return null;
     if (!response.ok) throw new CatalogUnavailable('Catalog request failed.');
     return await response.json() as T;
-  } catch { throw new CatalogUnavailable('Catalog request failed.'); }
+  } catch(e) { if(e instanceof CatalogQueryInvalid)throw e;throw new CatalogUnavailable('Catalog request failed.'); }
 }
-export async function products(locale: Locale, page: number, q: string, category?: string): Promise<CatalogPage> {
-  const result = await request<CatalogPage>('products', locale, { page: String(page), pageSize: '12', ...(q ? { q } : {}), ...(category ? { category } : {}) });
+export async function products(locale: Locale, page: number, q: string, category?: string,features?:string[],facets?:Selection[],inStock=false,pageSize=12): Promise<CatalogPage> {
+  const result = await request<CatalogPage>('products', locale, { page: String(page), pageSize: String(pageSize), ...(inStock?{inStock:'true'}:{}), ...(q ? { q } : {}), ...(category ? { category } : {}),...(features?.length?{features:features.join(',')}:{}),...(facets?.length?{facets:JSON.stringify(facets)}:{}) });
   if (!result) throw new CatalogUnavailable('Catalog not found.');
   return result;
 }
