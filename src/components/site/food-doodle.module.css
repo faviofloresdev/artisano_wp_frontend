@@ -1,0 +1,19 @@
+.ornament { display: block; width: 116px; height: 64px; flex-shrink: 0; pointer-events: none; user-select: none; }
+.wine { color: var(--brand-wine); }
+.paper { color: var(--color-paper); }
+.ink { color: var(--color-ink); }
+/* Each composition is attached to a photo or its editorial heading, never the viewport. */
+.photoGroup, .copyGroup { position: relative; padding-top: 76px; }
+.photoGroup > .ornament, .copyGroup > .ornament { position: absolute; top: 0; left: 0; }
+.photoGroup > .ornament { left: 12px; }
+.heading { position: relative; padding-inline-end: 148px; }
+.heading > .ornament { position: absolute; right: 0; top: 0; width: 128px; height: 80px; }
+.heroHeading { position: relative; }
+.heroHeading > .ornament { position: absolute; right: 0; top: 50%; width: 180px; height: 100px; transform: translateY(-85%); }
+@media(max-width:1200px) { .heroHeading > .ornament { display: none; } }
+@media(max-width:760px) {
+  .ornament { width: 100px; height: 56px; }
+  .photoGroup, .copyGroup { padding-top: 68px; }
+  .heading { padding-inline-end: 0; }
+  .heading > .ornament { display: none; }
+}

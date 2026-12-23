@@ -1,4 +1,5 @@
-.section { color: var(--color-paper); padding-block: 48px; }
+.section { position: relative; color: var(--color-paper); padding-block: 112px 48px; }
+.section > svg[data-food-doodle] { position: absolute; top: 12px; right: clamp(24px,8vw,144px); }
 .layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; }
 .photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
@@ -19,7 +20,8 @@
   .copy h2 { font-size: 2.5rem; }
 }
 @media (max-width: 760px) {
-  .section { padding-block: 24px 40px; }
+  .section { padding-block: 88px 40px; }
+  .section > svg[data-food-doodle] { top: 12px; right: 20px; }
   .layout { grid-template-columns: 1fr; gap: 32px; }
   .photos { gap: 12px; }
   .photos img { aspect-ratio: 3 / 4; border-radius: 10px; }

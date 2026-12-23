@@ -10,6 +10,8 @@ import {SectionDivider} from './section-divider';
 import {SectionReveal} from './section-reveal';
 import {CardReveal} from './card-reveal';
 import styles from './about-page.module.css';
+import {FoodDoodle} from './food-doodle';
+import doodles from './food-doodle.module.css';
 
 export function AboutPage({locale,cms}:{locale:Locale;cms?:WebContent}){
  const es=locale==='es',t=copy[locale],slot=contentSlot(cms,'about');
@@ -33,7 +35,7 @@ export function AboutPage({locale,cms}:{locale:Locale;cms?:WebContent}){
    return <Fragment key={code}>
     <section id={`about-${code}`} data-about-section={code} data-about-layout={code} data-reveal-children={code==='story'?true:undefined} className={`${styles.block} ${styles[color]} ${styles[code]||''}`}><div data-story-reveal={code==='story'?true:undefined} className={`site-container ${styles.blockGrid} ${index%2?styles.reversed:''} ${!item.imageUrl?styles.textOnly:''}`}>
      {item.imageUrl&&<div className={styles.photo}><Image src={item.imageUrl} alt={item.imageAlt||''} unoptimized={item.imageUrl.startsWith('https://')} width={650} height={720} sizes="(max-width:760px) 90vw, 45vw"/></div>}
-     <div className={styles.storyCopy}><p className={styles.eyebrow}>{label}</p>{item.title&&<h2>{item.title}</h2>}{item.text&&<p>{item.text}</p>}{code==='ingredients'&&<Link className={`brand-cta ${styles.primary}`} href={href(locale,'ingredients')}>{es?'Conoce nuestros ingredientes':'Explore our ingredients'}<span aria-hidden="true">↗</span></Link>}{code==='journey'&&<Link className={`brand-cta ${styles.primary}`} href={href(locale,'stores')}>{t.stores}</Link>}</div>
+     <div className={`${styles.storyCopy} ${code==='tradition'||code==='ingredients'?doodles.copyGroup:''}`}>{code==='tradition'&&<FoodDoodle kind="empanada" tone="ink"/>}{code==='ingredients'&&<FoodDoodle kind="kitchen" tone="paper"/>}<p className={styles.eyebrow}>{label}</p>{item.title&&<h2>{item.title}</h2>}{item.text&&<p>{item.text}</p>}{code==='ingredients'&&<Link className={`brand-cta ${styles.primary}`} href={href(locale,'ingredients')}>{es?'Conoce nuestros ingredientes':'Explore our ingredients'}<span aria-hidden="true">↗</span></Link>}{code==='journey'&&<Link className={`brand-cta ${styles.primary}`} href={href(locale,'stores')}>{t.stores}</Link>}</div>
      {code==='story'&&<CardReveal selector=":scope > div"/>}
     </div></section>{color!==next&&<SectionDivider from={color} to={next}/>}
    </Fragment>;

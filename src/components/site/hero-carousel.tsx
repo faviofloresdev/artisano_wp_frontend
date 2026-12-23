@@ -42,7 +42,7 @@ export function HeroCarousel({ locale, cms }: { locale: Locale; cms?: WebContent
   }, []);
   useEffect(() => {
     if (focused || hidden || slideCount < 2) return;
-    const timer = window.setTimeout(() => setSelection(current => ({ index: (current.index + 1) % slideCount, direction: 1 })), 10_000);
+    const timer = window.setTimeout(() => setSelection(current => ({ index: (current.index + 1) % slideCount, direction: 1 })), 15_000);
     return () => window.clearTimeout(timer);
   }, [focused, hidden, slideCount, selection]);
   const move=(step:number)=>setSelection(current=>({index:(current.index+step+slides.length)%slides.length,direction:step}));

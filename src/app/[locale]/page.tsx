@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HomePage } from '@/components/site/home-page';
 import { isLocale } from '@/lib/i18n';
-import { copy } from '@/lib/site-copy';
 import { publicSiteUrl } from '@/lib/catalog';
 import { localCatalogPreview } from '@/lib/local-preview';
 export const dynamic = 'force-dynamic';
@@ -11,7 +10,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const origin = publicSiteUrl();
-  return { title: `ARTISANO · ${copy[locale].heroEyebrow}`, description: copy[locale].heroText,
+  return { title: locale === 'es' ? 'Arepas y empanadas colombianas en Florida | Artisano Bites' : 'Colombian Arepas & Empanadas in Florida | Artisano Bites', description: locale === 'es' ? 'Conoce las arepas y empanadas colombianas de Artisano Bites en Florida. Explora nuestros productos y encuentra dónde comprarlos.' : 'Explore Colombian arepas and empanadas from Artisano Bites in Florida. See our products and find where to buy them.',
     robots: localCatalogPreview() || Object.keys(await searchParams).length > 0 ? { index: false, follow: true } : undefined,
     alternates: origin ? { canonical: new URL(`/${locale}`, origin).href, languages: { es: new URL('/es', origin).href, en: new URL('/en', origin).href } } : undefined };
 }

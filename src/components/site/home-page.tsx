@@ -16,6 +16,8 @@ import { HomeStory } from './home-story';
 import { Fragment } from 'react';
 import { webContent } from '@/lib/web-content';
 import { contentSlot, contentText } from '@/lib/web-content-shared';
+import { FoodDoodle } from './food-doodle';
+import doodles from './food-doodle.module.css';
 
 export async function HomePage({ locale, category }: { locale: Locale; category?: string }) {
   const t = copy[locale];
@@ -24,7 +26,7 @@ export async function HomePage({ locale, category }: { locale: Locale; category?
   const sections:{key:string;tone:'paper'|'wine'|'teal';node:React.ReactNode}[]=[];
   if(ingredientsContent!==null)sections.push({key:'ingredients',tone:'wine',node:<HomeIngredients locale={locale} content={ingredientsContent}/>});
   if(story!==null)sections.push({key:'story',tone:'teal',node:<HomeStory locale={locale} content={story}/>});
-  if(stores!==null)sections.push({key:'stores',tone:'paper',node:<section className="retail-section section-pad"><div className="site-container"><div className="local-banner"><div><h2>{contentText(stores,'title',t.localTitle)}</h2><p>{contentText(stores,'text',t.localText)}</p></div><Link href={stores?.primaryHref||href(locale,'stores')} className={buttonVariants()}>{contentText(stores,'primaryLabel',t.heroStores)}</Link></div></div></section>});
+  if(stores!==null)sections.push({key:'stores',tone:'paper',node:<section className="retail-section section-pad"><div className="site-container"><div className="local-banner"><div className={doodles.copyGroup}><FoodDoodle kind="pair" tone="paper"/><h2>{contentText(stores,'title',t.localTitle)}</h2><p>{contentText(stores,'text',t.localText)}</p></div><Link href={stores?.primaryHref||href(locale,'stores')} className={buttonVariants()}>{contentText(stores,'primaryLabel',t.heroStores)}</Link></div></div></section>});
   const editorial=sections.map(section=>{const from=previousTone;previousTone=section.tone;return <Fragment key={section.key}><SectionDivider from={from} to={section.tone}/>{section.node}</Fragment>;});
   const [catalog, groups] = await Promise.all([products(locale, 1, '', category,undefined,undefined,true).catch(() => null), categories(locale).catch(() => [])]);
   return <>

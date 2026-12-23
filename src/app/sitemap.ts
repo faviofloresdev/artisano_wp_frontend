@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const contactReady = !!contentSlot(cms, 'contact')?.text?.trim() && !storeLocations(contentSlot(cms, 'stores')?.items).some(store => store.isSample);
     const faqReady = ['faq', 'shipping'].some(key => contentSlot(cms, key)?.items?.some(item => item.title?.trim() && item.text?.trim()));
     const storesReady = storeLocations(contentSlot(cms, 'stores')?.items).some(store => !store.isSample);
-    const sections: (Section | undefined)[] = [undefined, 'shop', ...(faqReady ? ['faq' as const] : []), ...(contactReady ? ['contact' as const] : []), ...(storesReady ? ['stores' as const] : [])];
+    const sections: (Section | undefined)[] = [undefined, 'shop', ...(contentSlot(cms, 'catering') ? ['catering' as const] : []), ...(faqReady ? ['faq' as const] : []), ...(contactReady ? ['contact' as const] : []), ...(storesReady ? ['stores' as const] : [])];
     return sections.map(section => ({ locale, section }));
   }));
   const indexablePages = pagesByLocale.flat();

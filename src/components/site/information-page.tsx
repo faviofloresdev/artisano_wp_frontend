@@ -10,12 +10,14 @@ import { contentSlot, type WebContent } from '@/lib/web-content-shared';
 import {PolicyPage} from './policy-page';
 import { AboutPage } from './about-page';
 import { HelpPage } from './help-page';
+import { CateringPage } from './catering-page';
 
 export function InformationPage({ locale, section, cms }: { locale: Locale; section: Exclude<Section, 'shop'>; cms?: WebContent }) {
   const t = copy[locale];
   const content=contentSlot(cms,section);
   const sectionLabel=section==='checkout'?t.checkoutTitle:section==='confirmation'?t.orderTitle:t[section];
   if(section==='about')return <AboutPage locale={locale} cms={cms}/>;
+  if(section==='catering')return <CateringPage locale={locale} cms={cms}/>;
   if(section==='faq'||section==='shipping')return <HelpPage locale={locale} cms={cms}/>;
   if(section==='privacy'||section==='terms')return <PolicyPage locale={locale} section={section} cms={cms}/>;
   if(content===null&&['contact','faq'].includes(section))return <PageHero title={sectionLabel}/>;

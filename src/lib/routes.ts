@@ -3,6 +3,7 @@ export const sections = {
   shop: { es: 'tienda', en: 'shop' }, stores: { es: 'compra-local', en: 'where-to-buy' },
   about: { es: 'nosotros', en: 'about' }, ingredients: { es: 'ingredientes', en: 'ingredients' },
   contact: { es: 'contacto', en: 'contact' }, faq: { es: 'preguntas-frecuentes', en: 'faq' },
+  catering: { es: 'catering', en: 'catering' },
   shipping: { es: 'envios-y-devoluciones', en: 'shipping-and-returns' },
   privacy: { es: 'privacidad', en: 'privacy' }, terms: { es: 'terminos-y-condiciones', en: 'terms' },
   cart: { es: 'carrito', en: 'cart' }, checkout: { es: 'checkout', en: 'checkout' },

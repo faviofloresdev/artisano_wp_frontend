@@ -5,10 +5,12 @@ import type { Locale } from '@/lib/i18n';
 import { contentText, type ContentSection } from '@/lib/web-content-shared';
 import styles from './home-story.module.css';
 import { CardReveal } from './card-reveal';
+import { StoryScrollLines } from './story-scroll-lines';
 
 export function HomeStory({ locale, content }: { locale: Locale; content?: ContentSection }) {
   const t = copy[locale];
   return <section data-reveal-children className={`story-strip ${styles.section}`} aria-labelledby="home-story-title">
+    <StoryScrollLines />
     <div data-story-reveal className={`site-container ${styles.layout}`}>
       <div>
         <p className={styles.eyebrow}>{locale === 'es' ? 'Sobre ARTISANO' : 'About ARTISANO'}</p>

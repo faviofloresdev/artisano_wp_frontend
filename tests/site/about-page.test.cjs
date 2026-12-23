@@ -6,10 +6,10 @@ test('About: published CMS content, bilingual desktop/mobile, images, SVG transi
   for(const locale of ['es','en'])for(const width of [320,390,768,1440]){
    await page.setViewport({width,height:1000});const route=locale==='es'?'nosotros':'about';await page.goto(`http://127.0.0.1:3000/${locale}/${route}`,{waitUntil:'networkidle0'});
    await page.waitForSelector('[data-about-page]');if(await page.$('[data-cookie-reject]'))await page.click('[data-cookie-reject]');assert.equal(await page.$$eval('main h1',e=>e.length),1);
-   assert.match(await page.$eval('h1',e=>e.textContent),locale==='es'?/Raíces colombianas/:/Colombian roots/);
+   assert.match(await page.$eval('h1',e=>e.textContent),/Artisano Bites/i);
    assert.equal(await page.$eval('h1',e=>getComputedStyle(e).color),await page.$eval('[data-about-page]',e=>{const probe=document.createElement('span');probe.style.color='var(--color-paper)';e.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color;}));
    const body=await page.$eval('main',e=>e.textContent);assert.doesNotMatch(body,/Muy pronto compartiremos|Soon we will share|certificad|certified|100%|fundad|founded/i);
-   assert.deepEqual(await page.$$eval('[data-about-section]',es=>es.map(e=>e.dataset.aboutSection)),['story','tradition','journey','ingredients']);assert.equal(await page.$$eval('[data-about-page] .section-divider svg',e=>e.length),4);assert.equal(await page.$('#about-people'),null);assert.match(body,/Key Food/);const colors=await page.$$eval('[data-about-section]',es=>es.map(e=>getComputedStyle(e).backgroundColor));assert.equal(new Set(colors).size,4);const visual=await page.evaluate(()=>{
+   assert.deepEqual(await page.$$eval('[data-about-section]',es=>es.map(e=>e.dataset.aboutSection)),['story','tradition','journey','ingredients']);assert.equal(await page.$$eval('[data-about-page] .section-divider svg',e=>e.length),4);assert.equal(await page.$('#about-people'),null);assert.match(body,locale==='es'?/futuro mejor/:/better future/);const colors=await page.$$eval('[data-about-section]',es=>es.map(e=>getComputedStyle(e).backgroundColor));assert.equal(new Set(colors).size,4);const visual=await page.evaluate(()=>{
     const blocks=[...document.querySelectorAll('[data-about-section]')];
     return blocks.filter(e=>e.querySelector('img')).map(e=>{
      const photo=e.querySelector('img').parentElement,copy=e.querySelector('h2').parentElement;

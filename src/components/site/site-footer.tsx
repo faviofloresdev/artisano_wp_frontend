@@ -23,7 +23,7 @@ export function SiteFooter({ locale, cms }: { locale: Locale; cms?: WebContent }
           {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label={locale === 'es' ? 'ARTISANO en Instagram (nueva pestaña)' : 'ARTISANO on Instagram (new tab)'}><SocialIcon network="instagram" /></a>}
         </div>
       </div></div>
-      <nav className="footer-discover" aria-labelledby="footer-discover-title"><h2 id="footer-discover-title">{t.discover}</h2>{link('shop', t.shop)}{link('stores', t.stores)}{link('about', t.about)}{link('ingredients', t.ingredients)}</nav>
+      <nav className="footer-discover" aria-labelledby="footer-discover-title"><h2 id="footer-discover-title">{t.discover}</h2>{link('shop', t.shop)}{link('catering', t.catering)}{link('stores', t.stores)}{link('about', t.about)}{link('ingredients', t.ingredients)}</nav>
       <nav className="footer-help" aria-labelledby="footer-help-title"><h2 id="footer-help-title">{t.help}</h2>{link('faq', t.faq)}{link('contact', t.contact)}</nav>
       {content!==null && <NewsletterForm locale={locale} content={content} />}
     </div>

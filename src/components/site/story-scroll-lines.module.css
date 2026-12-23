@@ -1,0 +1,54 @@
+.lines {
+  --wave-size: 80px;
+  position: absolute;
+  z-index: 1;
+  inset: calc(-1 * var(--wave-size)) 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  color: var(--color-paper);
+  /* Match SectionDivider's exact contour, including its teal portions. */
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 40C180 8 300 8 480 34S780 72 960 44S1140 20 1200 28V80H0Z'/%3E%3C/svg%3E"),
+    linear-gradient(white, white),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 40C180 8 300 8 480 34S780 72 960 44S1140 20 1200 28V0H0Z'/%3E%3C/svg%3E");
+  mask-size: 100% var(--wave-size), 100% calc(100% - 2 * var(--wave-size)), 100% var(--wave-size);
+  mask-position: top, center, bottom;
+  mask-repeat: no-repeat;
+}
+
+.lines svg {
+  position: absolute;
+  width: clamp(16px, calc((100vw - 1200px) / 2 - 24px), 300px);
+  fill: none;
+}
+
+.left { top: 0; left: 0; height: 46%; }
+.right { bottom: 0; right: 0; height: 68%; }
+
+.lines path {
+  stroke: currentColor;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--line-progress, 1));
+}
+
+.lines .rim { stroke-width: 2px; opacity: .8; }
+
+@media (max-width: 1248px) {
+  .lines svg { width: 96px; height: 56px; }
+  .left { top: 8px; }
+  .right { bottom: 8px; }
+  .lines path { stroke-width: 2px; }
+}
+
+@media (max-width: 600px) {
+  .lines { --wave-size: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines path { stroke-dashoffset: 0; }
+}

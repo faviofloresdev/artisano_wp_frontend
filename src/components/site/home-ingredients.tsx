@@ -4,6 +4,7 @@ import type { Locale } from '@/lib/i18n';
 import { href } from '@/lib/routes';
 import styles from './home-ingredients.module.css';
 import { contentText, type ContentSection } from '@/lib/web-content-shared';
+import { FoodDoodle } from './food-doodle';
 
 const messages = {
   es: { eyebrow: 'Nuestros ingredientes', title: 'Cada receta, a la vista.', text: 'Maíz, quesos y rellenos con su propia combinación. Descubre qué lleva cada una de nuestras siete presentaciones.', points: ['Maíz en nuestras arepas y empanadas', 'Rellenos de queso, carne y pollo', 'Ingredientes y alérgenos por producto'], action: 'Conoce los ingredientes', arepa: 'Arepas tradicionales servidas junto a su empaque', empanada: 'Empanadas de pollo servidas junto a su empaque' },
@@ -14,6 +15,7 @@ export function HomeIngredients({ locale, content }: { locale: Locale; content?:
   const t = messages[locale];
   const first=content?.imageUrl||'/images/products/scenes/arepa-tradicional.jpeg',second=content?.secondImageUrl||'/images/products/scenes/empanada-pollo.jpeg';
   return <section id="ingredients" className={`ingredients-section ${styles.section}`} aria-labelledby="home-ingredients-title">
+    <FoodDoodle kind="kitchen" tone="paper"/>
     <div className={`site-container ${styles.layout}`}>
       <div className={styles.photos}>
         <Image src={first} alt={content?.imageAlt||t.arepa} unoptimized={first.startsWith('https://')} width={450} height={600} sizes="(max-width: 760px) 44vw, 29vw" />

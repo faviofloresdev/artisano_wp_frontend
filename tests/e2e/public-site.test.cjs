@@ -44,7 +44,7 @@ test('F01 root opens home directly and all public sitemap sections are reachable
 
 test('F02 desktop home matches the map and uses the original logo with no layout overflow', async () => {
   await go('/es');
-  assert.match(await text('h1'), /Momentos que saben a casa/);
+  assert.match(await text('h1'), /arepas y empanadas colombianas en Florida/i);
   assert.equal(await page.$$eval('#main-navigation > a', elements => elements.length), 5);
   assert.equal(await page.$eval('header img', el => el.complete && el.naturalWidth > 0), true);
   assert.equal(await page.$$eval('.product-card', elements => elements.length), 7);

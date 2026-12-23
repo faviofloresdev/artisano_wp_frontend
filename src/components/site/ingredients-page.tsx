@@ -8,6 +8,8 @@ import { buttonVariants } from '@/components/ui/button';
 import { SectionDivider } from './section-divider';
 import {IngredientCardReveal} from './ingredient-card-reveal';
 import styles from './ingredients-page.module.css';
+import {FoodDoodle} from './food-doodle';
+import doodles from './food-doodle.module.css';
 import { contentSlot, contentText, type ContentSection, type WebContent } from '@/lib/web-content-shared';
 
 export function IngredientPhotos({ locale, content }: { locale: Locale; content?: ContentSection }) {
@@ -32,7 +34,7 @@ export async function IngredientsPage({ locale, cms }: { locale: Locale; cms?: W
       </div>
     </section>}
     {overview!==null&&<>{intro!==null&&<SectionDivider from="orange" to="wine"/>}<section id="ingredient-overview" className={styles.overview} aria-labelledby="ingredient-overview-title"><div className="site-container">
-      <div className={styles.heading}><h2 id="ingredient-overview-title">{contentText(overview,'title',t.heading)}</h2><p>{contentText(overview,'text',t.overview)}</p></div>
+      <div className={`${styles.heading} ${doodles.heading}`}><FoodDoodle kind="kitchen" tone="paper"/><h2 id="ingredient-overview-title">{contentText(overview,'title',t.heading)}</h2><p>{contentText(overview,'text',t.overview)}</p></div>
       <div className={styles.ingredientGrid}>{highlights.map(ingredient => {
         const {name,subtitle,text}=ingredient;
         return <section id={`ingredient-${ingredient.id}`} key={ingredient.id} className={styles.ingredient} aria-labelledby={`ingredient-${ingredient.id}-title`}>

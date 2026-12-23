@@ -22,7 +22,7 @@ export function SiteHeader({ locale, content }: { locale: Locale; content?: Cont
     return () => window.removeEventListener('keydown', close);
   }, [open]);
   const links: { section?: Section; label: string }[] = [
-    { label: t.home }, { section: 'shop', label: t.shop }, { section: 'about', label: t.about }, { section: 'contact', label: t.contact },
+    { label: t.home }, { section: 'shop', label: t.shop }, { section: 'catering', label: t.catering }, { section: 'about', label: t.about }, { section: 'contact', label: t.contact },
   ];
   const storeCta = (className: string) => <Link href={href(locale, 'stores')} className={`brand-cta navigation-cta ${className}`} aria-current={pathname === href(locale, 'stores') ? 'page' : undefined} onClick={() => setOpen(false)}>{t.stores}</Link>;
   return <>

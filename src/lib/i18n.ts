@@ -4,9 +4,9 @@ export function isLocale(value: string): value is Locale { return value === 'es'
 export const messages = {
   es: {
     noAvailable: 'Por ahora no hay productos disponibles.',
-    catalog: 'Nuestros productos', intro: 'Conoce nuestras presentaciones y encuentra tu próxima elección.',
+    catalog: 'Arepas y empanadas colombianas', intro: 'Explora nuestras presentaciones y mira qué trae cada paquete antes de elegir.',
     search: 'Buscar productos', searchHint: 'Nombre o descripción', submit: 'Buscar', clear: 'Limpiar búsqueda',
-    empty: 'Todavía no hay productos publicados.', noResults: 'No encontramos productos con esa búsqueda.',
+    empty: 'Estamos preparando el catálogo. Vuelve pronto para conocer nuestras arepas y empanadas.', noResults: 'Por aquí no apareció ese antojo. Prueba otra búsqueda o borra los filtros.',
     unavailable: 'El catálogo no está disponible en este momento. Inténtalo nuevamente en unos minutos.',
     detail: 'Ver producto', back: 'Volver al catálogo', previous: 'Anterior', next: 'Siguiente',
     page: 'Página', of: 'de', products: 'productos', florida: 'Entregas inicialmente en Florida',
@@ -15,9 +15,9 @@ export const messages = {
   },
   en: {
     noAvailable: 'No products are currently available.',
-    catalog: 'Our products', intro: 'Explore our product sizes and find your next choice.',
+    catalog: 'Colombian arepas and empanadas', intro: 'Explore our products and see what comes in each pack before choosing.',
     search: 'Search products', searchHint: 'Name or description', submit: 'Search', clear: 'Clear search',
-    empty: 'No products have been published yet.', noResults: 'No products match your search.',
+    empty: 'Our catalog is on its way. Check back for our arepas and empanadas.', noResults: 'That craving did not turn up here. Try another search or clear the filters.',
     unavailable: 'The catalog is currently unavailable. Please try again in a few minutes.',
     detail: 'View product', back: 'Back to catalog', previous: 'Previous', next: 'Next',
     page: 'Page', of: 'of', products: 'products', florida: 'Initial deliveries within Florida',

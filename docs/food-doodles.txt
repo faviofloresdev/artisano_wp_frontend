@@ -1,0 +1,31 @@
+ADORNOS CULINARIOS — 22 de diciembre de 2026
+
+Dirección vigente: el usuario indica que la versión anterior estaba bien y
+se restaura. Empanadas, arepitas, utensilios, plato y vapor; no sustituirlos
+por composiciones exclusivamente abstractas. FoodDoodle ofrece empanada,
+arepas, pair, kitchen y serving, con los trazos y colores anteriores.
+
+Se conservan las ubicaciones ya revisadas: Home (esquina superior derecha
+de Ingredientes, título de historia y puntos de venta); Nosotros (Tradición
+e Ingredientes); Ingredientes (encabezado general); FAQ (lateral del hero
+de escritorio); Dónde comprar (CTA de elegir desde casa).
+
+El cambio pedido con flecha en Home se mantiene: el adorno es hijo de la
+sección, top12px y margen derecho responsivo, con espacio superior reservado.
+No devolverlo encima de las fotos. No cambiar fotografías, estructura,
+fondos o contenido. Las secciones retiradas del CMS siguen ocultas.
+
+SVG renderizados en servidor, sin JavaScript, animación o dependencias.
+aria-hidden=true, focusable=false y pointer-events=none. Los contenedores
+reservan espacio para no superponer fotos, textos o controles. En móvil
+se reducen los grupos y se ocultan los adornos laterales estrechos.
+
+Sin adornos en formularios, filtros, navegación, mapas, fichas, políticas,
+carrito o pago. La cantidad por sección depende de la composición.
+
+Validación de restauración: TypeScript y navegador ES/EN en cinco tamaños,
+incluyendo la posición de Home señalada por el usuario. Ver registros
+tmp/culinary-restored-types.log y culinary-restored-browser.log.
+
+El bloque Sobre ARTISANO de Home queda sin adorno ni espacio reservado para él,
+por indicación del usuario del 22 de diciembre de 2026.
