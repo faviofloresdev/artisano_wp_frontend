@@ -5,12 +5,18 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const out=path.resolve('../../tmp/newsletter_2026-12-05');
 
-for(const [locale,width] of [['es',1440],['en',390]])test(`NEWSLETTER ${locale}: validation, consent, honest unavailable state and recovery at ${width}px`,async()=>{
+for(const [locale,width] of [['es',1440],['en',390]])test(`NEWSLETTER ${locale}: validation, consent and server failure preserve inputs for retry at ${width}px`,async()=>{
  const browser=await puppeteer.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true});
  try{
   await fs.mkdir(out,{recursive:true});
   const page=await browser.newPage();await page.setViewport({width,height:1000});
+  await page.setRequestInterception(true);page.on('request',r=>{
+   if(r.url().startsWith('https://www.google.com/recaptcha/api.js'))return r.respond({status:200,contentType:'application/javascript',body:"window.grecaptcha={ready:cb=>cb(),execute:async()=> 'synthetic-newsletter-token'};"});
+   if(new URL(r.url()).pathname==='/api/newsletter')return r.respond({status:503,contentType:'application/json',body:JSON.stringify({code:'NEWSLETTER_UNAVAILABLE'})});
+   return r.continue();
+  });
   await page.goto(`http://127.0.0.1:3000/${locale}`,{waitUntil:'networkidle0'});
+  if(await page.$('[data-cookie-reject]'))await page.click('[data-cookie-reject]');
   await page.$eval('.footer-newsletter',e=>e.scrollIntoView());
   const initial=await page.evaluate(()=>scrollY);
   await page.click('.newsletter-fields button');
@@ -26,11 +32,12 @@ for(const [locale,width] of [['es',1440],['en',390]])test(`NEWSLETTER ${locale}:
   await page.click('#newsletter-consent');
   const requests=[];page.on('request',r=>{if(r.method()==='POST')requests.push(r.url());});
   await page.click('.newsletter-fields button');
+  await page.waitForFunction(()=>document.querySelector('.newsletter-status').textContent.length>0&&document.querySelector('.newsletter-form').getAttribute('aria-busy')==='false');
   const status=await page.$eval('.newsletter-status',e=>e.textContent);
   assert.match(status,locale==='es'?/No pudimos completar/:/could not complete/);
   assert.equal(await page.$eval('#newsletter-email',e=>e.value),'reader@example.com');
-  await page.click('.newsletter-fields button');assert.equal(await page.$eval('.newsletter-status',e=>e.textContent),status);
-  assert.deepEqual(requests,[]); // No subscriber service exists; no data leaves the browser.
+  await page.click('.newsletter-fields button');await page.waitForFunction(()=>document.querySelector('.newsletter-status').textContent.length>0&&document.querySelector('.newsletter-form').getAttribute('aria-busy')==='false');assert.equal(await page.$eval('.newsletter-status',e=>e.textContent),status);
+  assert.equal(requests.filter(url=>new URL(url).pathname==='/api/newsletter').length,2); // The failing dependency is intercepted; no real subscriber is created.
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.equal(await page.$eval('.newsletter-privacy',e=>new URL(e.href).pathname),locale==='es'?'/es/privacidad':'/en/privacy');
   assert.ok(initial>0);

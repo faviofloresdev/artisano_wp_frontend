@@ -25,7 +25,7 @@ export function SiteFooter({ locale, cms }: { locale: Locale; cms?: WebContent }
       </div></div>
       <nav className="footer-discover" aria-labelledby="footer-discover-title"><h2 id="footer-discover-title">{t.discover}</h2>{link('shop', t.shop)}{link('catering', t.catering)}{link('stores', t.stores)}{link('about', t.about)}{link('ingredients', t.ingredients)}</nav>
       <nav className="footer-help" aria-labelledby="footer-help-title"><h2 id="footer-help-title">{t.help}</h2>{link('faq', t.faq)}{link('contact', t.contact)}</nav>
-      {content!==null && <NewsletterForm locale={locale} content={content} />}
+      {content!==null && <NewsletterForm locale={locale} content={content} captchaKey={process.env.RECAPTCHA_SITE_KEY || ''} />}
     </div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} ARTISANO</span><div>{link('privacy', t.privacy)}{link('terms', t.terms)}<CookieSettingsButton locale={locale}/></div><span>{locale === 'es' ? 'Hecho para compartir.' : 'Made for sharing.'}</span></div>
   </div></footer>;

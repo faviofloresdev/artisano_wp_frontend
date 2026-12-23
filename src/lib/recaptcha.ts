@@ -13,6 +13,12 @@ export async function prepareContactCaptcha(key:string):Promise<Captcha>{
  return pending;
 }
 export async function executeContactCaptcha(key:string):Promise<string>{
+ return executeActionCaptcha(key,'contact');
+}
+export async function executeNewsletterCaptcha(key:string):Promise<string>{
+ return executeActionCaptcha(key,'newsletter');
+}
+async function executeActionCaptcha(key:string,action:string):Promise<string>{
  const api=await prepareContactCaptcha(key);
- return new Promise<string>((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('CONTACT_VERIFICATION_FAILED')),10000);api.execute(key,{action:'contact'}).then(token=>{clearTimeout(timeout);if(!token)reject(Error('CONTACT_VERIFICATION_FAILED'));else resolve(token);},()=>{clearTimeout(timeout);reject(Error('CONTACT_VERIFICATION_FAILED'));});});
+ return new Promise<string>((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('CONTACT_VERIFICATION_FAILED')),10000);api.execute(key,{action}).then(token=>{clearTimeout(timeout);if(!token)reject(Error('CONTACT_VERIFICATION_FAILED'));else resolve(token);},()=>{clearTimeout(timeout);reject(Error('CONTACT_VERIFICATION_FAILED'));});});
 }
