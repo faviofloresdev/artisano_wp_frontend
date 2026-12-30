@@ -15,13 +15,14 @@ after(async()=>{if(browser)await browser.close();assert.deepEqual(errors,[]);});
 test('HERO-01 three complete banners cycle with their own heading, text, image, background and actions',async()=>{
  assert.equal(await page.$$eval('.hero-carousel-indicators button',e=>e.length),3);
  const height=await page.$eval('.home-hero',e=>e.getBoundingClientRect().height);
+ assert.ok(height<=720,'Hero stays compact instead of growing with the video aspect ratio');
  const states=[];
  const expected=['artisano-productos-poster.webp','empanada-pollo-hero.webp','arepa-tradicional-hero.webp','artisano-productos-poster.webp'];
  for(let i=0;i<expected.length;i++){
   assert.ok((await image()).includes(expected[i]));
   await page.waitForFunction(()=>{const i=document.querySelector('.hero-carousel-panel[aria-hidden="false"] img');return i.complete&&i.naturalWidth>0;});
   const photo=await page.$eval(activePanel+' img',e=>({src:decodeURIComponent(e.src),width:e.width,height:e.height,fit:getComputedStyle(e).objectFit,alt:e.alt}));
-  assert.ok(photo.src.includes('/images/home/hero/wide/')||photo.src.includes('/images/home/hero/video/'));assert.equal(photo.fit,'cover');assert.equal(photo.width,1440,'background covers the full viewport width');assert.equal(photo.height,height,'background covers the full hero height');assert.ok(photo.alt.length>30);
+  assert.ok(photo.src.includes('/images/home/hero/wide/')||photo.src.includes('/images/home/hero/video/'));assert.equal(photo.fit,'cover');assert.equal(photo.width,1440,'background covers the full viewport width');assert.ok(Math.abs(photo.height-height)<1,'background covers the full hero height within subpixel rounding');assert.ok(photo.alt.length>30);
   const state=await page.$eval(activePanel,e=>({title:e.querySelector('h1').textContent,text:e.querySelector('.hero-description').textContent,color:getComputedStyle(e).backgroundColor,link:new URL(e.querySelector('.hero-actions a').href).pathname}));
   states.push(state);assert.equal(await page.$$eval('h1',es=>es.length),1);
   assert.equal(state.link,i===2?'/es/nosotros':'/es/tienda');
@@ -101,6 +102,7 @@ test('HERO-03 mobile English full banners retain stable height and controls with
   assert.ok(rect.width>=44&&rect.height>=44);assert.ok(rect.left>=0&&rect.right<=390);
  }
  const height=await page.$eval('.home-hero',e=>e.getBoundingClientRect().height);
+ assert.ok(height<=720,'Hero stays compact instead of growing with the video aspect ratio');
  const initialTitle=await page.$eval('h1',e=>e.textContent);
  await page.click('.hero-carousel-arrow--next');assert.match(await selected(),/2$/);
  assert.notEqual(await page.$eval('h1',e=>e.textContent),initialTitle);
