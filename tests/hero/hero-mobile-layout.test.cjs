@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),puppeteer=require('puppeteer-core');
-test('Mobile banners put full media first with readable copy and distinct usable CTAs',{timeout:100000},async()=>{
+test('Mobile banners put readable copy and usable CTAs over full-bleed background media',{timeout:100000},async()=>{
  const browser=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  try { for(const locale of ['es','en'])for(const width of [320,390,600]){
   const page=await browser.newPage();await page.setViewport({width,height:844});await page.goto(`http://127.0.0.1:3000/${locale}`,{waitUntil:'networkidle0'});
@@ -12,9 +12,9 @@ test('Mobile banners put full media first with readable copy and distinct usable
     const media=panel.querySelector('.hero-art'),copy=panel.querySelector('.home-hero-copy'),image=panel.querySelector('video')||panel.querySelector('img'),controls=document.querySelector('.hero-carousel-controls');
     return{media:rect(media),copy:rect(copy),controls:rect(controls),fit:getComputedStyle(image).objectFit,buttons:[...panel.querySelectorAll('.hero-actions a')].map(e=>({rect:rect(e),bg:getComputedStyle(e).backgroundColor,border:parseFloat(getComputedStyle(e).borderTopWidth),font:parseFloat(getComputedStyle(e).fontSize),overflow:e.scrollWidth>e.clientWidth})),overflow:document.documentElement.scrollWidth>innerWidth};
    });
-   assert.ok(geometry.copy.top>=geometry.media.bottom+20,'Copy and buttons sit below the image');
-   assert.ok(Math.abs(geometry.media.width/geometry.media.height-1916/1080)<0.01,'Full video aspect ratio is retained');
-   assert.equal(geometry.fit,'contain');assert.ok(geometry.controls.top>=geometry.copy.bottom+8,'Controls do not cover the text or image');
+   assert.ok(geometry.copy.top>=geometry.media.top&&geometry.copy.bottom<=geometry.media.bottom,'Copy overlays the background within its bounds');
+   assert.equal(geometry.media.width,width,'Background fills the viewport width');assert.equal(geometry.media.height,original,'Background fills the entire hero height');
+   assert.equal(geometry.fit,'cover');assert.ok(geometry.controls.top>=geometry.copy.bottom+8,'Controls do not cover the text or image');
    assert.notEqual(geometry.buttons[0].bg,geometry.buttons[1].bg,'Primary and secondary CTAs are distinct');assert.ok(geometry.buttons[1].border>=1,'Secondary CTA has a visible button outline');
    for(const button of geometry.buttons){assert.ok(button.rect.height>=48);assert.ok(button.rect.left>=0&&button.rect.right<=width);assert.ok(button.font>=14);assert.equal(button.overflow,false);}
    assert.equal(geometry.overflow,false);assert.equal(await page.$eval('.home-hero',e=>e.getBoundingClientRect().height),original);
