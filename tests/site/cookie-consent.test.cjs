@@ -4,7 +4,7 @@ afterEach(()=>{delete global.document;delete global.window;delete global.locatio
 test('Cookie preference parsing rejects malformed, outdated, expired, future and wrongly typed choices',()=>{
  const{parseConsent,consentLifetime}=lib(),now=Date.now(),encode=v=>encodeURIComponent(JSON.stringify(v));
  for(const v of ['broken','%notencoded',encode({version:2,external:true,updatedAt:now}),encode({version:1,external:'true',updatedAt:now}),encode({version:1,external:true,updatedAt:now+1}),encode({version:1,external:true,updatedAt:now-consentLifetime*1000})])assert.equal(parseConsent(v,now),null);
- assert.deepEqual(parseConsent(encode({version:1,external:false,updatedAt:now}),now),{version:1,external:false,updatedAt:now});assert.equal(lib().readConsent(),null);
+ assert.deepEqual(parseConsent(encode({version:1,external:false,updatedAt:now}),now),{version:2,external:false,analytics:false,updatedAt:now});assert.equal(lib().readConsent(),null);
 });
 test('Consent is persisted only on an explicit choice, with bounded lifetime and secure cookie attributes',()=>{
  const c=lib();let cookie='',written='',events=0;global.location={protocol:'https:'};global.window={dispatchEvent:()=>events++};global.document={get cookie(){return cookie;},set cookie(v){written=v;cookie=v.split(';')[0];}};
