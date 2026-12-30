@@ -7,7 +7,7 @@ async function start(existing=true){await p.waitForFunction(()=>[...document.que
 async function quantity(n){await p.$eval('#sale-quantity-0',(e,n)=>{const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;set.call(e,String(n));e.dispatchEvent(new Event('input',{bubbles:true}));},n);}
 async function newOrder(){await start();await click('Calcular venta');await p.waitForSelector('#sale-review-title');await click('Confirmar venta');await p.waitForSelector('[data-order-fulfillment]');return p.$eval('[data-sale-receipt] p strong',e=>e.textContent);}
 async function state(value,page=p){await page.waitForFunction(value=>document.querySelector('[data-order-fulfillment] [role=status]')?.textContent===value,{},value);}
-async function input(selector,value,page=p){await page.click(selector,{clickCount:3});await page.keyboard.press('Backspace');await page.type(selector,value);}
+async function input(selector,value,page=p){await page.click(selector,{count:3});await page.keyboard.press('Backspace');await page.type(selector,value);}
 before(async()=>{fixture=JSON.parse(await fs.readFile(path.resolve('../../tmp/backend/manual-sales-browser-fixture.json'),'utf8'));assert.ok(fixture.logistics&&fixture.postmanOrderId);await fs.mkdir(out,{recursive:true});browser=await puppeteer.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true});p=await login('operator');},{timeout:60000});
 after(async()=>{await browser?.close();assert.deepEqual(errors,[]);});
 test('FUL-UI-01 complete preparation/dispatch/delivery, double click, tracking validation and readable history',async()=>{

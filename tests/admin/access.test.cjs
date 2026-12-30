@@ -19,7 +19,7 @@ test('ADMIN-UI-03 wrong password shows error, preserves email and reveals no dat
  await page.type('#staff-email',fixture.email);await page.type('#staff-password','wrong-password-for-browser');await submit();await page.waitForSelector('[role=alert]');assert.match(await text(),/Revisa tus credenciales/);assert.equal(await page.$eval('#staff-email',e=>e.value),fixture.email);assert.equal(await page.$$eval('.admin-category-list',a=>a.length),0);
 });
 test('ADMIN-UI-04 real password, TOTP setup and backup acknowledgement unlock only assigned category',async()=>{
- await page.click('#staff-password',{clickCount:3});await page.keyboard.press('Backspace');await page.type('#staff-password',fixture.password);await submit();await page.waitForSelector('#enroll-password');
+ await page.click('#staff-password',{count:3});await page.keyboard.press('Backspace');await page.type('#staff-password',fixture.password);await submit();await page.waitForSelector('#enroll-password');
  assert.equal(await page.evaluate(async()=>fetch('/api/staff/categories?locale=es').then(r=>r.status)),403);
  await page.type('#enroll-password',fixture.password);await submit();await page.waitForSelector('.admin-setup-key');const secret=await page.$eval('.admin-setup-key',e=>e.textContent);await page.type('#staff-code',totp(secret));await submit();await page.waitForSelector('.admin-backup-list');backupCode=await page.$eval('.admin-backup-list code',e=>e.textContent);
  await page.click('main button');await page.waitForSelector('.workspace-home');await openCategories();await page.waitForSelector('.workspace-table');assert.ok((await text()).includes(fixture.categoryCode));assert.equal(await page.$$eval('.workspace-table tbody tr',e=>e.length),1);
@@ -29,7 +29,7 @@ test('ADMIN-UI-05 ungranted English locale clears data; Spanish reload recovers'
  await page.select('#content-locale','en');await page.waitForFunction(()=>!document.querySelector('.workspace-table'));assert.match(await text(),/no está habilitado/);await page.select('#content-locale','es');await page.waitForSelector('.workspace-table');assert.ok((await text()).includes(fixture.categoryCode));
 });
 test('ADMIN-UI-06 logout, fresh MFA challenge, backup recovery and mobile layout',async()=>{
- await page.click('header button');await page.waitForSelector('#staff-email');await page.click('#staff-email',{clickCount:3});await page.keyboard.press('Backspace');await page.type('#staff-email',fixture.email);await page.type('#staff-password',fixture.password);await submit();await page.waitForSelector('#staff-code');assert.equal(await page.$$eval('.admin-category-list',a=>a.length),0);
+ await page.click('header button');await page.waitForSelector('#staff-email');await page.click('#staff-email',{count:3});await page.keyboard.press('Backspace');await page.type('#staff-email',fixture.email);await page.type('#staff-password',fixture.password);await submit();await page.waitForSelector('#staff-code');assert.equal(await page.$$eval('.admin-category-list',a=>a.length),0);
  await page.click('.admin-text-button');await page.type('#staff-code',backupCode);await submit();await page.waitForSelector('.workspace-home');await openCategories();await page.waitForSelector('.workspace-table');await page.setViewport({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:path.join(out,'admin-categorias-mobile.png')});
 });
 test('ADMIN-UI-07 reload preserves cookie session and English text without browser-stored factors',async()=>{

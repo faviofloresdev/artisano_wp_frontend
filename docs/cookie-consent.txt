@@ -1,12 +1,13 @@
-COOKIES — 8 de diciembre de 2026
+COOKIES — actualizado el 29 de diciembre de 2026
 
 Primera visita pública ES/EN: aviso con Aceptar todas, Solo necesarias y
 Configurar. No se guarda aceptación por navegar, hacer scroll o cerrar el
 panel. No bloquea la navegación ni aparece en /admin.
 
 Necesarias: carrito, seguridad/sesiones del personal, prevención de abuso y
-preferencias. reCAPTCHA se solicita al enviar Contacto cuando está configurado;
-no se ejecuta automáticamente al entrar en la web.
+preferencias. Cloudflare Turnstile protege Contacto y newsletter cuando está
+configurado; puede prepararse al cargar esos formularios. No se presenta como
+una suscripción publicitaria ni como Google reCAPTCHA.
 
 Opcionales disponibles: Google Maps y Places, agrupados en Servicios externos.
 No se añaden opciones ficticias de publicidad/analítica: no están habilitadas.

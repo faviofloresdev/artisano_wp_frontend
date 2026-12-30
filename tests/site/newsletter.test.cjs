@@ -11,7 +11,7 @@ for(const [locale,width] of [['es',1440],['en',390]])test(`NEWSLETTER ${locale}:
   await fs.mkdir(out,{recursive:true});
   const page=await browser.newPage();await page.setViewport({width,height:1000});
   await page.setRequestInterception(true);page.on('request',r=>{
-   if(r.url().startsWith('https://www.google.com/recaptcha/api.js'))return r.respond({status:200,contentType:'application/javascript',body:"window.grecaptcha={ready:cb=>cb(),execute:async()=> 'synthetic-newsletter-token'};"});
+   if(r.url().startsWith('https://challenges.cloudflare.com/turnstile/v0/api.js'))return r.respond({status:200,contentType:'application/javascript',body:"window.widgets={};window.turnstile={render:(el,options)=>{const id=crypto.randomUUID();widgets[id]=options;return id;},reset:()=>{},remove:id=>delete widgets[id],execute:id=>{const options=widgets[id];window.lastNewsletterAction=options.action;options.callback((options.action==='newsletter'?'newsletter:':'')+(window.captchaPrefix||'good')+':'+crypto.randomUUID());}};"});
    if(new URL(r.url()).pathname==='/api/newsletter')return r.respond({status:503,contentType:'application/json',body:JSON.stringify({code:'NEWSLETTER_UNAVAILABLE'})});
    return r.continue();
   });

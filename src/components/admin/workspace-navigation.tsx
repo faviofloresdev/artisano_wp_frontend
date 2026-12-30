@@ -2,12 +2,13 @@
 
 import { BrandLogo } from '@/components/site/brand-logo';
 import { useState } from 'react';
-export type AdminModule = 'catalog-attributes' | 'home' | 'categories' | 'content' | 'instagram' | 'sales' | 'emails' | 'products' | 'variants' | 'attributes' | 'inventory' | 'customers' | 'shipping' | 'shipments' | 'taxes' | 'plans' | 'subscriptions' | 'newsletter' | 'finances' | 'media' | 'stores' | 'retailers';
+export type AdminModule = 'users' | 'catalog-attributes' | 'home' | 'categories' | 'content' | 'instagram' | 'sales' | 'emails' | 'products' | 'variants' | 'attributes' | 'inventory' | 'customers' | 'shipping' | 'shipments' | 'taxes' | 'plans' | 'subscriptions' | 'newsletter' | 'finances' | 'media' | 'stores' | 'retailers';
 type Entry = { id: AdminModule; label: string; description: string; group: string };
 export function workspaceEntries(locale: 'es' | 'en', capabilities: { action: string; locales: string[] }[]): Entry[] {
  const es = locale === 'es', has = (action: string) => capabilities.some(c => c.action === action && c.locales.includes(locale));
  return [
   { id: 'home' as const, label: es ? 'Inicio' : 'Overview', description: '', group: es ? 'Mi espacio' : 'Workspace' },
+  ...(has('users.manage') ? [{id:'users' as const,label:es?'Usuarios y accesos':'Users and access',description:es?'Invita al personal, asigna roles y administra sus accesos.':'Invite staff, assign roles and manage access.',group:es?'Configuraci\u00f3n':'Configuration'}] : []),
   ...(has('order.read') ? [{ id: 'sales' as const, label: es ? 'Pedidos y ventas' : 'Orders and sales', description: es ? 'Consulta las compras y acompaña cada pedido hasta su entrega.' : 'Review purchases and follow each order through delivery.', group: es ? 'Operación' : 'Operations' }] : []),
   ...([
    ['catalog-attributes','Atributos de productos','Product attributes','Cat\u00e1logo','Catalog'],['products','Productos','Products','Catálogo','Catalog'],['variants','Presentaciones y precios','Variants and prices','Catálogo','Catalog'],['categories','Categorías','Categories','Catálogo','Catalog'],['attributes','Características y filtros','Features and filters','Catálogo','Catalog'],['inventory','Inventario','Inventory','Catálogo','Catalog'],['customers','Clientes','Customers','Operación','Operations'],['shipping','Configuración de envíos','Shipping settings','Configuración','Configuration'],['taxes','Impuestos','Taxes','Configuración','Configuration'],['plans','Planes recurrentes','Recurring plans','Configuración','Configuration'],['subscriptions','Suscripciones','Subscriptions','Suscripciones','Subscriptions'],['newsletter','Newsletter','Newsletter','Comunicación','Communication'],['finances','Ingresos y gastos','Income and expenses','Finanzas','Finance'],['retailers','Tiendas y cadenas','Retailers','Puntos de venta','Retail locations'],['media','Imágenes','Images','Comunicación','Communication'],
@@ -21,12 +22,13 @@ export function workspaceEntries(locale: 'es' | 'en', capabilities: { action: st
   ] : []),
  ].sort((a,b)=>{
   const groups=es?['Mi espacio','Catálogo','Configuración','Puntos de venta','Operación','Suscripciones','Finanzas','Comunicación']:['Workspace','Catalog','Configuration','Retail locations','Operations','Subscriptions','Finance','Communication'];
-  const order:AdminModule[]=['home','categories','catalog-attributes','attributes','products','variants','inventory','shipping','taxes','plans','retailers','stores','customers','sales','shipments','subscriptions','finances','media','content','instagram','emails','newsletter'];
+  const order:AdminModule[]=['home','categories','catalog-attributes','attributes','products','variants','inventory','shipping','taxes','plans','users','retailers','stores','customers','sales','shipments','subscriptions','finances','media','content','instagram','emails','newsletter'];
   return groups.indexOf(a.group)-groups.indexOf(b.group)||order.indexOf(a.id)-order.indexOf(b.id);
  });
 }
 export function ModuleIcon({ module }: { module: AdminModule }) {
  const paths: Partial<Record<AdminModule, string>> = {
+  users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-3.9',
   home: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
   sales: 'M6 7h12l2 14H4L6 7ZM9 8V6a3 3 0 0 1 6 0v2',
   categories: 'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',

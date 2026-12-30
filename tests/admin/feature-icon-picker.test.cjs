@@ -41,7 +41,7 @@ test('Feature icon library: visual options, live product preview, keyboard, save
    const initial=(await preview()).svg;
    await page.click('#manage-icon-protein + span');assert.equal(await page.$eval(radios+':checked',e=>e.value),'protein');assert.notEqual((await preview()).svg,initial);
    await page.focus('#manage-icon-protein');await page.keyboard.press('ArrowRight');assert.equal(await page.$eval(radios+':checked',e=>e.value),'frozen');
-   const nameId=locale==='es'?'#manage-labelEs':'#manage-labelEn';await page.click(nameId,{clickCount:3});await page.type(nameId,locale==='es'?'Mi característica':'My feature');assert.equal((await preview()).name,locale==='es'?'Mi característica':'My feature');
+   const nameId=locale==='es'?'#manage-labelEs':'#manage-labelEn';await page.click(nameId,{count:3});await page.type(nameId,locale==='es'?'Mi característica':'My feature');assert.equal((await preview()).name,locale==='es'?'Mi característica':'My feature');
    await page.click('#manage-icon + span');assert.equal(await page.$eval(radios+':checked',e=>e.value),'gluten-free');
    await page.click('#manage-iconImageUrl-choose');await page.waitForSelector('.management-media-tabs');await page.click('.management-media-tabs button:nth-child(2)');await page.waitForSelector('.management-upload input[type=file]',{visible:true});assert.equal(await page.$eval('.management-upload select',e=>e.value),'icons');
    await (await page.$('.management-upload input[type=file]')).uploadFile(uploadPath);await page.type('.management-upload input:not([type=file])','Synthetic icon');

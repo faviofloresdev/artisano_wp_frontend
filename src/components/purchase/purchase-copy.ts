@@ -1,5 +1,8 @@
 import type{Locale}from'@/lib/i18n';
 export function purchaseError(code:string,locale:Locale){const es=locale==='es';
+ if(code==='PURCHASE_RATE_LIMITED')return es?'Espera un minuto antes de volver a calcular el envío. Tu carrito se conserva.':'Please wait a minute before calculating shipping again. Your cart is saved.';
+ if(code==='QUOTE_IN_PROGRESS')return es?'Ya estamos calculando tu envío. Espera unos segundos antes de reintentar.':'Your shipping is already being calculated. Wait a few seconds before retrying.';
+ if(code==='QUOTE_CONFIGURATION_CHANGED')return es?'Las condiciones de entrega cambiaron. Vuelve a calcular el envío para continuar.':'Delivery conditions changed. Recalculate shipping to continue.';
  if(code==='SHIPPING_PACKAGE_NOT_CONFIGURED')return es?'No podemos calcular el paquete de uno de tus productos en este momento. Tu carrito se conserva.':'We cannot calculate the package for one of your products right now. Your cart is saved.';
  if(code==='CARRIER_RATE_UNAVAILABLE')return es?'No encontramos un envío disponible para esta dirección y estos productos. Tu carrito se conserva.':'No shipping option is available for this address and these products. Your cart is saved.';
  if(code==='CARRIER_UNAVAILABLE')return es?'El transportista no responde en este momento. Tus datos se conservan; vuelve a intentarlo.':'The carrier is not responding right now. Your details are saved; please retry.';

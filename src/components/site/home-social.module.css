@@ -10,7 +10,8 @@
 .reviewPhotos img { width: calc(50% - 10px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
 .reviewPhotos img:first-child { transform: rotate(-5deg); }
 .reviewPhotos img:last-child { transform: rotate(5deg); margin-top: 32px; }
-.reviewStack > div:first-child { max-width: 800px; margin-bottom: 36px; }
+.reviewStack { margin-bottom: 36px; }
+.reviewStack > div:first-child { max-width: 800px; }
 .reviewStack h2 { max-width: 20ch; }
 .reviewStack .reviewIntro { max-width: 620px; }
 .reviewGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }

@@ -25,11 +25,11 @@ async function handle(request:NextRequest,context:{params:Promise<{path:string[]
  const secret=process.env.PURCHASE_BFF_SECRET,origin=process.env.STRAPI_URL;
  if(!secret||!origin)return NextResponse.json({error:{code:'PURCHASE_NOT_CONFIGURED'}},{status:503,headers});
  const token=valid?current:randomBytes(32).toString('base64url');
- const finish=(data:unknown,status:number)=>{const result=NextResponse.json(data,{status,headers});if(status===410)result.cookies.delete(cookieName);else if(!valid)result.cookies.set(cookieName,token,{httpOnly:true,sameSite:'lax',secure:new URL(process.env.SITE_URL||request.url).protocol==='https:',path:'/',maxAge:30*86400});return result;};
+ const finish=(data:unknown,status:number,retry?:string|null)=>{const result=NextResponse.json(data,{status,headers});if(retry&&/^\d{1,4}$/.test(retry))result.headers.set('Retry-After',retry);if(status===410)result.cookies.delete(cookieName);else if(!valid)result.cookies.set(cookieName,token,{httpOnly:true,sameSite:'lax',secure:new URL(process.env.SITE_URL||request.url).protocol==='https:',path:'/',maxAge:30*86400});return result;};
  const url=new URL(`/api/v1/purchase/${path}`,origin);url.searchParams.set('locale',locale!);
  try{
   const response=await fetch(url,{method,headers:{'Content-Type':'application/json','X-Purchase-Key':secret,Authorization:`Bearer ${token}`,...(method==='PUT'||path==='checkout/simulate'||path==='checkout/stripe'?{'Idempotency-Key':request.headers.get('idempotency-key')||''}:{})},...(body?{body}:{}),cache:'no-store',signal:AbortSignal.timeout(path==='checkout/quote'?20000:8000)});
-  return finish(await response.json(),response.status);
+  return finish(await response.json(),response.status,response.headers.get('retry-after'));
  }catch{return finish({error:{code:'PURCHASE_UNAVAILABLE'}},503);}
 }
 export const GET=handle,PUT=handle,POST=handle;

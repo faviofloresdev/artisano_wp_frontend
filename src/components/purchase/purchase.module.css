@@ -67,8 +67,11 @@
 .notice h3 { font-size: 1.15rem; margin-bottom: 12px; }
 .notice p { font-size: calc(.85rem + 2pt); margin: 0; line-height: 1.65; }
 .orderLines { list-style: none; padding: 0; margin: 0 0 24px; }
-.orderLines li { display: flex; justify-content: space-between; gap: 16px; font-size: .85rem; line-height: 1.6; padding-block: 8px; }
+.orderLines li { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: .85rem; line-height: 1.6; padding-block: 8px; }
 .orderLines strong { white-space: nowrap; }
+.orderProduct { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.orderProduct > span { min-width: 0; overflow-wrap: anywhere; }
+.orderProduct img { display: block; flex-shrink: 0; width: 56px; height: 64px; object-fit: cover; border: 1px solid #eee3d7; border-radius: 8px; background: var(--color-paper); }
 .addressFields { border: 0; padding: 0; margin: 0; min-width: 0; }
 .testPayment { background: #fff5d6; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
 .testPayment h3 { font-size: 1rem; margin-bottom: 10px; }
@@ -115,3 +118,4 @@
 .presentationOption small {grid-column:2;font-size:.75rem;font-weight:400;line-height:1.5;}
 .buyBox .presentationSelected {border-color:var(--brand-wine);background:#fff4f5;box-shadow:0 0 0 1px var(--brand-wine);}
 .presentationOption:focus-within {outline:2px solid var(--brand-wine);outline-offset:3px;}
+.legalNotice{margin:0;font-size:14px;line-height:1.7;color:var(--color-ink-2);overflow-wrap:anywhere}.legalNotice a{color:var(--brand-wine);text-decoration:underline;text-underline-offset:3px}.legalNotice a:focus-visible{outline:2px solid var(--brand-wine);outline-offset:3px}

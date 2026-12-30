@@ -5,6 +5,7 @@ import {useRouter} from 'next/navigation';
 import type {Locale} from '@/lib/i18n';
 import {href} from '@/lib/routes';
 import styles from './purchase.module.css';
+import {PurchaseLegalNotice} from './purchase-legal-notice';
 
 export function StripeGateway({locale, clientSecret, orderId, onBusyChange}: {
   locale: Locale; clientSecret: string; orderId: string; onBusyChange?: (busy: boolean) => void;
@@ -85,6 +86,7 @@ export function StripeGateway({locale, clientSecret, orderId, onBusyChange}: {
       <div ref={root}/>
       {!loading && <>
         {message && <p role="alert" className={styles.error}>{message}</p>}
+        <PurchaseLegalNotice locale={locale}/>
         <button type="submit" className={`brand-cta ${styles.primary}`} disabled={paying || !total}>
           {paying ? (es ? 'Procesando pago…' : 'Processing payment…') : `${es ? 'Pagar' : 'Pay'} ${total}`}
         </button>

@@ -17,6 +17,7 @@ import { Fragment } from 'react';
 import { webContent } from '@/lib/web-content';
 import { contentSlot, contentText } from '@/lib/web-content-shared';
 import { FoodDoodle } from './food-doodle';
+import {ServiceState} from './service-state';
 import doodles from './food-doodle.module.css';
 
 export async function HomePage({ locale, category }: { locale: Locale; category?: string }) {
@@ -38,7 +39,7 @@ export async function HomePage({ locale, category }: { locale: Locale; category?
         <Link href={`${href(locale)}#products`} scroll={false} aria-current={!category ? 'true' : undefined}>{t.all}</Link>
         {groups.map(group => <Link key={group.id} href={`${href(locale)}?category=${encodeURIComponent(group.slug)}#products`} scroll={false} aria-current={category === group.slug ? 'true' : undefined}>{group.name}</Link>)}
       </nav>
-      {catalog && catalog.data.length > 0 ? <div className="product-grid home-product-grid">{catalog.data.slice(0, 7).map(item => <ProductCard key={item.id} item={item} locale={locale} previewImage={previewProductImage(item.id)} secondaryImage={previewProductSecondaryImage(item.id)} details={previewProductDetails(item.id, locale)} showPresentation={false} />)}<CardReveal key={category||'all'}/></div> : <div className="catalog-notice"><p>{catalog ? messages[locale].noAvailable : messages[locale].unavailable}</p><Link href={`${href(locale)}#products`} scroll={false} className="text-link">{t.clearFilters}</Link></div>}
+      {catalog && catalog.data.length > 0 ? <div className="product-grid home-product-grid">{catalog.data.slice(0, 7).map(item => <ProductCard key={item.id} item={item} locale={locale} previewImage={previewProductImage(item.id)} secondaryImage={previewProductSecondaryImage(item.id)} details={previewProductDetails(item.id, locale)} showPresentation={false} />)}<CardReveal key={category||'all'}/></div> : catalog?<div className="catalog-notice"><p>{messages[locale].noAvailable}</p><Link href={`${href(locale)}#products`} scroll={false} className="text-link">{t.clearFilters}</Link></div>:<ServiceState locale={locale} compact/>}
     </div></section>}
     {editorial}
     <HomeSocial locale={locale} cms={cms} fromTone={previousTone} />
