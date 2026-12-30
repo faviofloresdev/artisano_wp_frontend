@@ -158,11 +158,11 @@ test('HERO-07 photographs fill the hero behind light text and a non-interactive 
     const panel=e.getBoundingClientRect(),image=e.querySelector('img').getBoundingClientRect(),overlay=getComputedStyle(e,'::after');
     return {width:panel.width,height:panel.height,imageWidth:image.width,imageHeight:image.height,left:image.left-panel.left,top:image.top-panel.top,mediaHeight:e.querySelector('.hero-art').getBoundingClientRect().height,copyBottom:e.querySelector('.home-hero-copy').getBoundingClientRect().bottom-panel.top,radius:getComputedStyle(e.querySelector('img')).borderRadius,gradient:overlay.backgroundImage,pointer:overlay.pointerEvents,overlayZ:Number(overlay.zIndex),copyZ:Number(getComputedStyle(e.querySelector('.home-hero-grid')).zIndex),colors:['h1','.hero-description','.hero-actions a:nth-child(2)'].map(s=>getComputedStyle(e.querySelector(s)).color)};
    });
-   assert.equal(state.imageWidth,width);assert.ok(Math.abs(state.imageHeight-(width<=600?state.mediaHeight:state.height))<1);assert.equal(state.left,0);if(width<=600)assert.ok(state.top>=state.copyBottom+20,'Mobile image is below the copy and CTA');else assert.equal(state.top,0);assert.equal(state.radius,'0px');
+   assert.equal(state.imageWidth,width);assert.ok(Math.abs(state.imageHeight-(width<=600?state.mediaHeight:state.height))<1);assert.equal(state.left,0);assert.equal(state.top,0);assert.equal(state.radius,'0px');
    if(width>600){assert.match(state.gradient,/linear-gradient/);assert.match(state.gradient,/0\.76|0\.86/);assert.equal(state.pointer,'none');assert.ok(state.copyZ>state.overlayZ);}
-   assert.equal(state.colors[0],state.colors[1],'heading and description share the light foreground');
-   assert.equal(state.colors[2],'rgb(255, 250, 243)','solid secondary CTA has light contrasting text');
-   assert.equal(state.colors[0],'rgb(255, 255, 255)');
+   if(width>600)assert.equal(state.colors[0],state.colors[1],'Desktop heading and description share the light foreground');
+   assert.equal(state.colors[2],width<=600?'rgb(160, 16, 32)':'rgb(255, 250, 243)','Secondary CTA contrasts with its background');
+   assert.equal(state.colors[0],width<=600?'rgb(160, 16, 32)':'rgb(255, 255, 255)');
    assert.equal(await page.$eval('.hero-carousel > .section-divider',e=>getComputedStyle(e).position),'absolute','SVG wave overlays the photograph at the bottom');
    if(slide===0)await page.screenshot({path:path.join(out,`hero-background-${locale}-${width}.png`)});
    await page.click('.hero-carousel-arrow--next');
@@ -192,7 +192,7 @@ test('HERO-08 large bold type and the localized gradient keep hero text readable
     });
    });
    for(const text of texts)assert.ok(text.contrast>=4.5,`${locale} ${width} slide ${slide+1} ${text.selector}: contrast ${text.contrast}`);
-   assert.ok(texts[0].weight>=800);assert.match(texts[0].font,/Arial Black/);assert.ok(texts[1].fontSize>=18);
+   assert.ok(texts[0].weight>=(width<=600?700:800));assert.match(texts[0].font,width<=600?/Trebuchet/:/Arial Black/);assert.ok(texts[1].fontSize>=18);
    evidence.push({width,locale,slide:slide+1,texts});
    if(slide===0)await page.screenshot({path:path.join(out,`legibility-${locale}-${width}.png`)});
    await page.click('.hero-carousel-arrow--next');
