@@ -561,23 +561,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .hero-carousel-panel--orange .hero-carousel-stage img { object-fit:cover;object-position:center;background:#ff7900; }
 .hero-carousel .hero-background-video[hidden] { display:none; }
 @media(max-width:600px){
- .hero-carousel { padding-bottom:64px;background:var(--color-paper); }
- .hero-carousel-panel { grid-template-rows:auto 1fr;background:var(--color-paper); }
- .hero-carousel-panel::after { display:none; }
- .hero-carousel .home-hero-grid { grid-row:2;min-height:0;max-height:none;padding-block:24px 20px;align-items:start;gap:0; }
- .hero-carousel .home-hero-copy { max-width:none; }
- .hero-carousel.home-hero :is(h1,.hero-title-sizer) { font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,7.2vw,2rem);line-height:1.15;color:var(--brand-wine);max-width:none;margin:0 0 12px;text-shadow:none; }
- .hero-carousel.home-hero .hero-description { color:var(--color-ink);font-size:calc(1rem + 2pt);line-height:1.55;max-width:none;text-shadow:none; }
- .hero-carousel .hero-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;margin-top:20px; }
+ .hero-carousel { padding-bottom:0;background:var(--brand-coffee); }
+ .hero-carousel-panel { grid-template-rows:none;background:var(--brand-coffee); }
+ .hero-carousel-panel::after { display:block;background:linear-gradient(180deg,rgba(20,15,12,.6) 0%,rgba(20,15,12,.72) 42%,rgba(20,15,12,.86) 100%); }
+ .hero-carousel .home-hero-grid { grid-row:auto;min-height:clamp(520px,calc(100svh - 200px),600px);max-height:none;padding-block:40px 104px;align-items:end;gap:0; }
+ .hero-carousel .home-hero-copy { max-width:560px; }
+ .hero-carousel.home-hero :is(h1,.hero-title-sizer) { font-family:var(--font-display);font-weight:700;font-size:clamp(1.85rem,8vw,2.2rem);line-height:1.12;color:#fff;max-width:none;margin:0 0 16px;text-shadow:0 2px 12px #0003; }
+ .hero-carousel.home-hero .hero-description { color:#fff;font-size:calc(1rem + 2pt);line-height:1.55;max-width:38ch;text-shadow:0 1px 8px #0003; }
+ .hero-carousel .hero-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;margin-top:24px; }
  :root .hero-carousel .hero-actions a { display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;min-width:0;min-height:48px;padding:12px 10px;font-size:14px;line-height:1.4;border:1px solid transparent;border-radius:8px; }
- :root .hero-carousel .hero-actions a.hero-primary-cta { background:var(--brand-wine);color:var(--color-paper); }
- :root .hero-carousel .hero-actions a.hero-secondary-cta { background:transparent;border:1px solid var(--brand-wine);color:var(--brand-wine); }
- :root .hero-carousel .hero-actions .brand-cta:focus-visible { outline:3px solid var(--brand-wine);outline-offset:3px;box-shadow:none; }
- .hero-carousel .hero-art { grid-row:1;position:relative;inset:auto;aspect-ratio:1916 / 1080;height:auto;width:100%;max-width:none;margin:0; }
+ :root .hero-carousel .hero-actions a.hero-primary-cta { background:#ff8800;color:#2f251e; }
+ :root .hero-carousel .hero-actions a.hero-secondary-cta { background:rgba(20,15,12,.2);border:1px solid #fffaf3;color:#fffaf3; }
+ :root .hero-carousel .hero-actions .brand-cta:focus-visible { outline:3px solid #fffaf3;outline-offset:3px;box-shadow:none; }
+ .hero-carousel .hero-art { grid-row:auto;position:absolute;inset:0;aspect-ratio:auto;height:100%;width:100%;max-width:none;margin:0; }
  .hero-carousel .hero-carousel-stage { position:absolute;inset:0;height:100%;padding:0; }
- .hero-carousel-arrow,.hero-carousel-controls { bottom:12px; }
+ .hero-carousel-arrow,.hero-carousel-controls { bottom:20px; }
+ .hero-carousel-indicators { background:rgba(20,15,12,.65); }
  .hero-carousel > .section-divider { display:none; }
- .hero-carousel .hero-carousel-stage img,.hero-carousel .hero-background-video { object-fit:contain;object-position:center;background:#ff7900; }
+ .hero-carousel .hero-carousel-stage img,.hero-carousel .hero-background-video { object-fit:cover;object-position:65% center;background:#ff7900; }
 }
 
 .home-product-grid > .product-card { border:1.5px solid #c78b80;border-radius:24px;box-shadow:0 5px 12px #57201906; }

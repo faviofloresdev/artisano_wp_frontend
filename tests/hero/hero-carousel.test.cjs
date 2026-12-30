@@ -160,9 +160,9 @@ test('HERO-07 photographs fill the hero behind light text and a non-interactive 
    });
    assert.equal(state.imageWidth,width);assert.ok(Math.abs(state.imageHeight-(width<=600?state.mediaHeight:state.height))<1);assert.equal(state.left,0);assert.equal(state.top,0);assert.equal(state.radius,'0px');
    if(width>600){assert.match(state.gradient,/linear-gradient/);assert.match(state.gradient,/0\.76|0\.86/);assert.equal(state.pointer,'none');assert.ok(state.copyZ>state.overlayZ);}
-   if(width>600)assert.equal(state.colors[0],state.colors[1],'Desktop heading and description share the light foreground');
-   assert.equal(state.colors[2],width<=600?'rgb(160, 16, 32)':'rgb(255, 250, 243)','Secondary CTA contrasts with its background');
-   assert.equal(state.colors[0],width<=600?'rgb(160, 16, 32)':'rgb(255, 255, 255)');
+   assert.equal(state.colors[0],state.colors[1],'Heading and description share the light foreground');
+   assert.equal(state.colors[2],'rgb(255, 250, 243)','Secondary CTA contrasts with its background');
+   assert.equal(state.colors[0],'rgb(255, 255, 255)');
    assert.equal(await page.$eval('.hero-carousel > .section-divider',e=>getComputedStyle(e).position),'absolute','SVG wave overlays the photograph at the bottom');
    if(slide===0)await page.screenshot({path:path.join(out,`hero-background-${locale}-${width}.png`)});
    await page.click('.hero-carousel-arrow--next');
