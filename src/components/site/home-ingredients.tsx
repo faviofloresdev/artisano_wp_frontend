@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
 import { href } from '@/lib/routes';
 import styles from './home-ingredients.module.css';
+import photoStyles from './ingredient-photos.module.css';
 import { contentText, type ContentSection } from '@/lib/web-content-shared';
 import { FoodDoodle } from './food-doodle';
 
@@ -18,8 +19,8 @@ export function HomeIngredients({ locale, content }: { locale: Locale; content?:
     <FoodDoodle kind="kitchen" tone="paper"/>
     <div className={`site-container ${styles.layout}`}>
       <div className={styles.photos}>
-        <Image src={first} alt={content?.imageAlt||t.arepa} unoptimized={first.startsWith('https://')} width={450} height={600} sizes="(max-width: 760px) 44vw, 29vw" />
-        <Image src={second} alt={content?.secondImageAlt||t.empanada} unoptimized={second.startsWith('https://')} width={450} height={600} sizes="(max-width: 760px) 44vw, 29vw" />
+        <Image className={photoStyles.photo} src={first} alt={content?.imageAlt||t.arepa} unoptimized={first.startsWith('https://')} width={450} height={600} sizes="(max-width: 760px) 44vw, 29vw" />
+        <Image className={photoStyles.photo} src={second} alt={content?.secondImageAlt||t.empanada} unoptimized={second.startsWith('https://')} width={450} height={600} sizes="(max-width: 760px) 44vw, 29vw" />
       </div>
       <div className={styles.copy}>
         <p className={styles.eyebrow}><span aria-hidden="true">✦</span> {contentText(content,'eyebrow',t.eyebrow)}</p>

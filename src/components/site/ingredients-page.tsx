@@ -9,6 +9,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { SectionDivider } from './section-divider';
 import {IngredientCardReveal} from './ingredient-card-reveal';
 import styles from './ingredients-page.module.css';
+import photoStyles from './ingredient-photos.module.css';
 import {FoodDoodle} from './food-doodle';
 import doodles from './food-doodle.module.css';
 import { contentSlot, contentText, type ContentSection, type WebContent } from '@/lib/web-content-shared';
@@ -16,8 +17,8 @@ import { contentSlot, contentText, type ContentSection, type WebContent } from '
 export function IngredientPhotos({ locale, content }: { locale: Locale; content?: ContentSection }) {
   const first=content?.imageUrl||'/images/products/scenes/arepa-tradicional.jpeg',second=content?.secondImageUrl||'/images/products/scenes/empanada-carne.jpeg';
   return <div className={`${styles.photos} interior-hero-visual`}>
-    <Image src={first} alt={content?.imageAlt||(locale === 'es' ? 'Arepas tradicionales servidas junto a su empaque' : 'Traditional arepas served beside their package')} unoptimized={first.startsWith('https://')} width={300} height={375} sizes="(max-width: 760px) 43vw, 23vw" />
-    <Image src={second} alt={content?.secondImageAlt||(locale === 'es' ? 'Empanadas de carne servidas junto a su empaque' : 'Beef empanadas served beside their package')} unoptimized={second.startsWith('https://')} width={300} height={375} sizes="(max-width: 760px) 43vw, 23vw" />
+    <Image className={photoStyles.photo} src={first} alt={content?.imageAlt||(locale === 'es' ? 'Arepas tradicionales servidas junto a su empaque' : 'Traditional arepas served beside their package')} unoptimized={first.startsWith('https://')} width={300} height={375} sizes="(max-width: 760px) 43vw, 23vw" />
+    <Image className={photoStyles.photo} src={second} alt={content?.secondImageAlt||(locale === 'es' ? 'Empanadas de carne servidas junto a su empaque' : 'Beef empanadas served beside their package')} unoptimized={second.startsWith('https://')} width={300} height={375} sizes="(max-width: 760px) 43vw, 23vw" />
   </div>;
 }
 
