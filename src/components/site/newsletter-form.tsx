@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { executeNewsletterCaptcha } from '@/lib/recaptcha';
+import {TurnstileField,type TurnstileHandle} from './turnstile-field';
 import Link from 'next/link';
 import { href } from '@/lib/routes';
 import type { Locale } from '@/lib/i18n';
@@ -31,7 +31,7 @@ export function NewsletterForm({ locale, content, captchaKey='' }: { locale: Loc
   const [errors, setErrors] = useState<{ email?: string; consent?: string }>({});
   const [status, setStatus] = useState('');
   const [sending,setSending]=useState(false),[accepted,setAccepted]=useState(false);
-  const locked=useRef(false),retry=useRef<{signature:string;id:string}|null>(null);
+  const captcha=useRef<TurnstileHandle>(null),locked=useRef(false),retry=useRef<{signature:string;id:string}|null>(null);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -52,7 +52,7 @@ export function NewsletterForm({ locale, content, captchaKey='' }: { locale: Loc
     try{
       const payload={email:email.toLowerCase(),locale,consent:true},signature=JSON.stringify(payload);
       if(retry.current?.signature!==signature)retry.current={signature,id:crypto.randomUUID()};
-      const captchaToken=await executeNewsletterCaptcha(captchaKey);
+      const captchaToken=await captcha.current!.execute();
       const response=await fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':retry.current.id},body:JSON.stringify({...payload,captchaToken}),signal:AbortSignal.timeout(20000)});
       const receipt=await response.json();
       if(response.status===200&&receipt.status==='accepted'){
@@ -80,6 +80,7 @@ export function NewsletterForm({ locale, content, captchaKey='' }: { locale: Loc
       </label>
       <Link className="newsletter-privacy" href={content?.secondaryHref || href(locale, 'privacy')}>{t.privacy}</Link>
       {errors.consent && <p className="newsletter-error" id="newsletter-consent-error">{errors.consent}</p>}
+      <TurnstileField ref={captcha} siteKey={captchaKey} action="newsletter" locale={locale}/>
       <p className="newsletter-status" role="status" aria-live="polite" data-newsletter-accepted={accepted}>{status}</p>
     </form>
   </section>;

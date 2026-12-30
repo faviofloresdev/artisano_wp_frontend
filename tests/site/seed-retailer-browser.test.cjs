@@ -21,7 +21,7 @@ test('Seed to Table sandbox: three product links, one sample location, combined 
   await page.$eval('[data-store-products] summary',e=>e.click());assert.equal(await page.$$eval('[data-store-products] button[data-store-product-card]',es=>es.length),3);
   assert.equal(await page.$$eval('[data-store-products] [data-store-product-card] img',es=>es.length),3);
   await page.type('#store-search','Naples');assert.equal(await page.$$eval('[data-store-code]',es=>es.length),1);await page.$eval('#store-search',e=>{e.value='Miami';e.dispatchEvent(new Event('input',{bubbles:true}));});
-  await page.click('#store-search',{clickCount:3});await page.keyboard.press('Backspace');await page.type('#store-search','Miami');assert.equal(await page.$$eval('[data-store-code]',es=>es.length),0);
+  await page.click('#store-search',{count:3});await page.keyboard.press('Backspace');await page.type('#store-search','Miami');assert.equal(await page.$$eval('[data-store-code]',es=>es.length),0);
   await page.$eval('form[role=search] button',e=>e.click());assert.equal(await page.$$eval('[data-store-code]',es=>es.length),1);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.evaluate(()=>{document.activeElement?.blur();scrollTo({top:0,behavior:'instant'});});await page.screenshot({path:path.join(out,`seed-${locale}-${width}.png`),fullPage:true});

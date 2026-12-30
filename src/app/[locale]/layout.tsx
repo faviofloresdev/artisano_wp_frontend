@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { siteIcons } from '@/lib/site-icons';
 import { isLocale } from '@/lib/i18n';
@@ -10,11 +9,11 @@ import { webContent } from '@/lib/web-content';
 import { contentSlot } from '@/lib/web-content-shared';
 import { CartProvider } from '@/components/purchase/cart-provider';
 import { CookiePreferences } from '@/components/site/cookie-preferences';
-import { RecaptchaPresence } from '@/components/site/recaptcha-presence';
+import {ConnectionNotice,ServiceState} from '@/components/site/service-state';
 export const metadata: Metadata = { icons: siteIcons };
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  if (!isLocale(locale)) return <html lang="es"><body>{children}</body></html>;
   const cms = await webContent(locale);
-  return <html className="overflow-x-clip" lang={locale}><body className="overflow-x-clip"><CartProvider locale={locale}><a href="#content" className="skip-link">{copy[locale].skip}</a><SiteHeader locale={locale} content={contentSlot(cms,'header')} /><main id="content">{children}</main><SiteFooter locale={locale} cms={cms} /><CookiePreferences locale={locale}/><RecaptchaPresence siteKey={process.env.RECAPTCHA_SITE_KEY||''}/></CartProvider></body></html>;
+  return <html className="overflow-x-clip" lang={locale}><body className="overflow-x-clip"><CartProvider locale={locale}><a href="#content" className="skip-link">{copy[locale].skip}</a><ConnectionNotice locale={locale}/><SiteHeader locale={locale} content={contentSlot(cms,'header')} /><main id="content">{cms.unavailable?<ServiceState locale={locale}/>:children}</main><SiteFooter locale={locale} cms={cms} /><CookiePreferences locale={locale}/></CartProvider></body></html>;
 }

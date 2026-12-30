@@ -1,7 +1,8 @@
 import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { product, publicSiteUrl } from '@/lib/catalog';
+import { product, publicSiteUrl,CatalogUnavailable } from '@/lib/catalog';
+import {ServiceState} from '@/components/site/service-state';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { href, sectionFor } from '@/lib/routes';
 import { ProductDetailPage } from '@/components/catalog/product-detail-page';
@@ -20,7 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale, section, slug } = await params;
   if (!isLocale(locale) || sectionFor(locale, section) !== 'shop') notFound();
-  const item = await load(locale, slug);
+  let item;
+  try{item=await load(locale, slug);}catch(error){if(error instanceof CatalogUnavailable)return <ServiceState locale={locale}/>;throw error;}
   if (!item) notFound();
   return <ProductDetailPage locale={locale} item={item}/>;
 }

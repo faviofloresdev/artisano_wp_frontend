@@ -9,6 +9,7 @@ import { PartyTrayBuilder } from './party-tray-builder';
 import { InstagramPosts } from './instagram-posts';
 import { CardReveal } from './card-reveal';
 import { PageHero } from './page-hero';
+import { BrandLogo } from './brand-logo';
 import styles from './catering-page.module.css';
 
 export function CateringPage({ locale, cms }: { locale: Locale; cms?: WebContent }) {
@@ -21,7 +22,7 @@ export function CateringPage({ locale, cms }: { locale: Locale; cms?: WebContent
   <section className={styles.hero} aria-labelledby="catering-title">
    <div className={`site-container ${styles.heroGrid}`}><CardReveal selector=":scope > .catering-hero-copy, :scope > .catering-hero-photo"/>
     <div className={`catering-hero-copy ${styles.heroCopy}`}><p className={styles.eyebrow}>{hero.eyebrow}</p><h1 id="catering-title">{hero.title}</h1><p className={styles.intro}>{hero.text}</p><div className={styles.heroActions}>{trays && hero.primaryHref && <Link href={hero.primaryHref} className="brand-cta">{hero.primaryLabel}<Arrow/></Link>}{hero.secondaryHref && <a href={hero.secondaryHref} target="_blank" rel="noopener noreferrer" className={styles.lightLink}>{hero.secondaryLabel}<Arrow/></a>}</div><div className={styles.heroNote}><span aria-hidden="true">✦</span><span>{es ? 'Bandejas para compartir, a tu gusto.' : 'Party trays, made your way.'}</span></div></div>
-    {hero.imageUrl && <div className={`catering-hero-photo ${styles.heroPhoto}`}><Image src={hero.imageUrl} alt={hero.imageAlt || ''} fill sizes="(max-width: 760px) 100vw, 50vw" priority unoptimized={hero.imageUrl.startsWith('https://')}/><span className={styles.photoStamp}>ARTISANO<span>PARTY TRAYS</span></span></div>}
+    {hero.imageUrl && <div className={`catering-hero-photo ${styles.heroPhoto}`}><Image src={hero.imageUrl} alt={hero.imageAlt || ''} fill sizes="(max-width: 760px) 100vw, 50vw" priority unoptimized={hero.imageUrl.startsWith('https://')}/><span className={styles.photoStamp} data-catering-logo><BrandLogo src={contentSlot(cms,'header')?.imageUrl || undefined} alt={contentSlot(cms,'header')?.imageAlt || undefined}/></span></div>}
    </div>
   </section>
   {trays && <section id="bandejas" className={`site-container ${styles.trays}`} aria-labelledby="catering-trays-title"><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>{trays.eyebrow}</p><h2 id="catering-trays-title">{trays.title}</h2></div><p>{trays.text}</p></div><PartyTrayBuilder locale={locale} trays={trays} sizes={sizes || undefined} whatsapp={story?.secondaryHref || whatsapp} whatsappLabel={story?.secondaryLabel} instagram={instagram}/></section>}

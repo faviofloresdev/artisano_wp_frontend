@@ -1,4 +1,5 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
+import {readRequestBody,RequestBodyTooLarge} from '@/lib/request-body';
 const authMethods = new Map([
   ['auth/sign-in/email','POST'],['auth/sign-out','POST'],['auth/get-session','GET'],
   ['auth/two-factor/enable','POST'],['auth/two-factor/verify-totp','POST'],['auth/two-factor/verify-backup-code','POST'],
@@ -9,11 +10,12 @@ async function proxy(request:Request, context:{params:Promise<{path:string[]}>})
   const contentRoute = path==='content' && request.method==='GET' || /^content\/[a-z][a-z0-9-]{0,60}$/.test(path) && request.method==='POST';
   const emailRoute=path==='email-templates'&&request.method==='GET'||/^email-templates\/[a-z][a-z0-9-]{0,59}(?:\/test)?$/.test(path)&&request.method==='POST';
   const managementRoute=request.method==='GET'&&(/^manage\/[a-z-]+$/.test(path)||path==='manage/finances/export')||request.method==='POST'&&/^manage\/[a-z-]+\/[0-9a-f-]{36}$/.test(path);
+  const usersRoute=path==='users'&&['GET','POST'].includes(request.method)||request.method==='POST'&&/^users\/[A-Za-z0-9_-]{1,80}(?:\/password-link)?$/.test(path)||request.method==='POST'&&/^password\/(request|reset)$/.test(path);
   const mediaRoute=path==='media/upload'&&request.method==='POST';
   const labelRoute=request.method==='GET'&&/^sales\/orders\/[0-9a-f-]{36}\/labels(?:\/[0-9a-f-]{36}\/file)?$/.test(path)||request.method==='POST'&&/^sales\/orders\/[0-9a-f-]{36}\/label-jobs\/[0-9a-f-]{36}\/(retry|recover)$/.test(path);
   const salesRoute=request.method==='GET'&&(/^sales\/(options|orders)$/.test(path)||/^sales\/orders\/[0-9a-f-]{36}$/.test(path))||request.method==='POST'&&(/^sales\/(quote|orders)$/.test(path)||/^sales\/orders\/[0-9a-f-]{36}\/(transition|archive|payment)$/.test(path));
   const headers=new Headers({'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'});
-  if(!managementRoute && !mediaRoute && !contentRoute && !emailRoute && !salesRoute && !labelRoute && authMethods.get(path)!==request.method) return NextResponse.json({error:{code:'STAFF_ROUTE_NOT_ALLOWED'}},{status:404,headers});
+  if(!usersRoute && !managementRoute && !mediaRoute && !contentRoute && !emailRoute && !salesRoute && !labelRoute && authMethods.get(path)!==request.method) return NextResponse.json({error:{code:'STAFF_ROUTE_NOT_ALLOWED'}},{status:404,headers});
   const publicUrl=process.env.SITE_URL;
   const backend=process.env.STRAPI_URL;
   if(!backend || !publicUrl) return NextResponse.json({error:{code:'STAFF_NOT_CONFIGURED'}},{status:503,headers});
@@ -28,7 +30,8 @@ async function proxy(request:Request, context:{params:Promise<{path:string[]}>})
   let body:string|undefined;
   if(request.method==='POST'){
     if(!request.headers.get('content-type')?.startsWith('application/json'))return NextResponse.json({error:{code:'INVALID_CONTENT_TYPE'}},{status:415,headers});
-    body=await request.text();if(new TextEncoder().encode(body).length>(mediaRoute?8000000:managementRoute?131072:contentRoute?131072:emailRoute?32768:salesRoute?16384:8192))return NextResponse.json({error:{code:'REQUEST_TOO_LARGE'}},{status:413,headers});
+    try{body=await readRequestBody(request,mediaRoute?8000000:managementRoute?131072:contentRoute?131072:emailRoute?32768:salesRoute?16384:8192);}
+    catch(error){return NextResponse.json({error:{code:error instanceof RequestBodyTooLarge?'REQUEST_TOO_LARGE':'INVALID_STAFF_REQUEST'}},{status:error instanceof RequestBodyTooLarge?413:400,headers});}
     forward.set('Content-Type','application/json');
   }
   try {

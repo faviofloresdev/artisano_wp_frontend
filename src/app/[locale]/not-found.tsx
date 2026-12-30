@@ -1,4 +1,5 @@
-import Link from 'next/link';
-export default function NotFound() {
-  return <section className="site-container section-pad empty-state"><h1>Página no disponible<br /><span lang="en">Page not available</span></h1><p><Link href="/" className="text-link">Elegir idioma / Choose language</Link></p></section>;
-}
+'use client';
+import {useParams} from 'next/navigation';
+import {ServiceState,ErrorDocument} from '@/components/site/service-state';
+import {isLocale} from '@/lib/i18n';
+export default function NotFound(){const params=useParams<{locale:string}>();return isLocale(params.locale)?<ServiceState locale={params.locale} kind="not-found"/>:<ErrorDocument kind="not-found"/>;}

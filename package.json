@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --hostname 0.0.0.0",
+    "dev": "next dev --webpack --hostname 127.0.0.1",
     "build": "next build --webpack",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
@@ -42,18 +42,22 @@
     "test:filters:scroll": "node --test --test-concurrency=1 tests/catalog/filter-scroll.test.cjs",
     "test:hero:autoplay": "node --test --test-concurrency=1 tests/hero/hero-autoplay.test.cjs",
     "test:home:reveal": "node --test --test-concurrency=1 tests/site/home-product-reveal.test.cjs",
-    "test:recaptcha:loader": "node --test tests/site/recaptcha-loader.test.cjs",
-    "test:recaptcha:presence": "node --test --test-concurrency=1 tests/site/recaptcha-presence.test.cjs tests/site/recaptcha-loader.test.cjs",
     "test:story:reveal": "node --test --test-concurrency=1 tests/site/story-reveal.test.cjs tests/site/about-content.test.cjs tests/site/home-product-reveal.test.cjs",
     "test:admin:workspace": "node --test tests/admin/workspace.test.cjs tests/admin/setup-key.test.cjs",
-    "test:admin:management": "node --test --test-concurrency=1 --test-timeout=180000 tests/admin/management.test.cjs tests/admin/workspace.test.cjs tests/admin/setup-key.test.cjs"
+    "test:admin:management": "node --test --test-concurrency=1 --test-timeout=180000 tests/admin/management.test.cjs tests/admin/workspace.test.cjs tests/admin/setup-key.test.cjs",
+    "build:cloudflare": "node scripts/build-cloudflare.cjs",
+    "preview:cloudflare": "opennextjs-cloudflare preview",
+    "deploy:cloudflare": "node scripts/cloudflare-env.cjs --check && opennextjs-cloudflare deploy -- --keep-vars",
+    "test:turnstile": "node --test tests/site/turnstile-loader.test.cjs tests/site/turnstile-forms.test.cjs",
+    "test:security": "node --test --test-concurrency=1 tests/site/security-boundaries.test.cjs tests/site/cloudflare-env.test.cjs tests/site/security-browser.test.cjs"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "1.21.2",
     "@stripe/stripe-js": "10.5.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "echarts": "6.1.0",
-    "next": "16.5.0",
+    "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
@@ -65,9 +69,13 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "playwright": "1.65.2",
-    "puppeteer-core": "24.43.1",
+    "puppeteer-core": "26.3.0",
     "tailwindcss": "4.3.5",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "terser": "^5.51.3"
   },
   "engines": {
     "node": ">=24 <25"

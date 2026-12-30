@@ -20,6 +20,8 @@
 .admin-interface-language select:focus-visible { outline:2px solid var(--brand-wine);outline-offset:2px; }
 @media(max-width:600px) { .admin-interface-language { min-width:100px;max-width:115px;font-size:10px; }.admin-interface-language select { min-height:44px; } }
 .workspace-app .admin-header button { font-size:12px; min-height:36px; padding:8px 14px; border-color:var(--workspace-line); color:#566175; }
+.admin-header button.admin-sign-out { align-self:flex-end; box-sizing:border-box; height:40px; min-height:40px; }
+@media(max-width:600px) { .admin-header button.admin-sign-out { height:44px; min-height:44px; } }
 .workspace-account { display:flex; align-items:center; gap:10px; min-width:0; }
 .workspace-avatar { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:#fbedf0; color:#a80f27; font-weight:700; flex-shrink:0; }
 .workspace-account strong { display:block; font-size:13px; overflow-wrap:anywhere; }

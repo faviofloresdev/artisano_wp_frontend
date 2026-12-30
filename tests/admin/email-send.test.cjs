@@ -13,7 +13,7 @@ test('Admin email test: recipient validation, sender-domain error, intentional n
   await page.evaluate(label=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===label).click(),locale==='es'?'Correos':'Emails');
   await page.waitForSelector('#email-event');await page.select('#email-event','order-confirmed');await page.waitForSelector('#email-test-to');
   await page.type('#email-test-to','invalid');await page.$eval('[data-email-test] form',e=>e.requestSubmit());assert.equal(commands.length,0);
-  await page.click('#email-test-to',{clickCount:3});await page.keyboard.press('Backspace');await page.type('#email-test-to','recipient@example.invalid');
+  await page.click('#email-test-to',{count:3});await page.keyboard.press('Backspace');await page.type('#email-test-to','recipient@example.invalid');
   await page.$eval('[data-email-test] form',e=>{e.requestSubmit();e.requestSubmit();});await page.waitForFunction(()=>document.querySelector('[data-email-test] [role=status]')?.textContent.includes('RESEND_FROM_EMAIL'));assert.equal(commands.length,1);
   await page.$eval('[data-email-test] form',e=>e.requestSubmit());await page.waitForFunction(()=>document.querySelector('[data-email-test] [role=status]')?.textContent.includes('duplic'));assert.equal(commands.length,2);assert.notEqual(commands[0].requestId,commands[1].requestId);
   await page.$eval('[data-email-test] form',e=>e.requestSubmit());await page.waitForFunction(()=>/Resend (aceptó|accepted)/.test(document.querySelector('[data-email-test] [role=status]')?.textContent||''));assert.equal(commands.length,3);assert.deepEqual(commands[1],commands[2]);assert.equal(commands[2].locale,locale);

@@ -33,18 +33,20 @@ async function request<T>(route: string, locale: Locale, query: Record<string, s
 }
 export async function products(locale: Locale, page: number, q: string, category?: string,features?:string[],facets?:Selection[],inStock=false,pageSize=12): Promise<CatalogPage> {
   const result = await request<CatalogPage>('products', locale, { page: String(page), pageSize: String(pageSize), ...(inStock?{inStock:'true'}:{}), ...(q ? { q } : {}), ...(category ? { category } : {}),...(features?.length?{features:features.join(',')}:{}),...(facets?.length?{facets:JSON.stringify(facets)}:{}) });
-  if (!result) throw new CatalogUnavailable('Catalog not found.');
+  if (!result || !Array.isArray(result.data) || !result.meta?.pagination || !Number.isSafeInteger(result.meta.pagination.total)) throw new CatalogUnavailable('Catalog not available.');
   return result;
 }
 export async function categories(locale: Locale): Promise<CatalogEntry[]> {
   const result = await request<CatalogPage>('categories', locale, { pageSize: '50' });
-  if (!result) throw new CatalogUnavailable('Categories not found.');
+  if (!result || !Array.isArray(result.data)) throw new CatalogUnavailable('Categories not available.');
   return result.data;
 }
 export async function product(locale: Locale, slug: string): Promise<CatalogEntry | null> {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 160) return null;
   const result = await request<{ data: CatalogEntry }>(`products/${encodeURIComponent(slug)}`, locale);
-  return result?.data ?? null;
+  if(result===null)return null;
+  if(!result.data || typeof result.data!=='object' || typeof result.data.name!=='string' || typeof result.data.slug!=='string' || !result.data.seo)throw new CatalogUnavailable('Product not available.');
+  return result.data;
 }
 export function publicSiteUrl(): URL | undefined {
   const value = process.env.SITE_URL;

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import {ServiceState} from './service-state';
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
 import { href } from '@/lib/routes';
@@ -46,6 +47,7 @@ export async function IngredientsPage({ locale, cms }: { locale: Locale; cms?: W
     <section id="product-ingredients" className={styles.recipes} aria-labelledby="product-ingredients-title">
       <div className="site-container">
         <div className={styles.heading}><h2 id="product-ingredients-title">{contentText(recipes,'title',t.recipes)}</h2><p>{contentText(recipes,'text',t.recipesIntro)}</p></div>
+        {recipes===undefined&&catalog===null&&<ServiceState locale={locale} compact/>}
         <div className={styles.recipeList}>{products.map(product => <details key={product.slug} id={`recipe-${product.slug}`} className={styles.recipe}>
           <summary>{product.image&&<Image src={product.image} alt="" unoptimized={product.image.startsWith('https://')} width={64} height={80} sizes="64px" />}<span className={styles.recipeTitle}>{product.title}<span className={styles.allergen}>{product.allergen}</span></span><span className={styles.expand} aria-hidden="true">+</span></summary>
           <div className={styles.recipeBody}><h3>{t.ingredients}</h3><p lang={locale}>{product.ingredients}</p><h3>{t.allergens}</h3><p>{product.allergen}.</p></div>

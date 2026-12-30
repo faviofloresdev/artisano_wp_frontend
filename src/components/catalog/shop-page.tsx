@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { ShopHero } from './shop-hero';
 import { ProductCard } from './product-card';
-import { products, categories,CatalogQueryInvalid } from '@/lib/catalog';
+import { products, categories,CatalogQueryInvalid,CatalogUnavailable } from '@/lib/catalog';
+import {ServiceState} from '@/components/site/service-state';
 import { messages, type Locale } from '@/lib/i18n';
 import { copy } from '@/lib/site-copy';
 import { href } from '@/lib/routes';
@@ -40,7 +41,9 @@ export async function ShopPage({ locale, search }: { locale: Locale; search: Sea
   const page = Number(rawPage);
   const features=(Array.isArray(search.features)?search.features:search.features===undefined?[]:[search.features]).flatMap(value=>value.split(','));
   if(features.length>8||new Set(features).size!==features.length||features.some(code=>!/^[a-z][a-z0-9-]{0,79}$/.test(code)))notFound();
-  const [result, groups] = await Promise.all([products(locale, page, q, category,features,facets,true), categories(locale)]).catch(error=>{if(error instanceof CatalogQueryInvalid)notFound();throw error;});
+  const loaded = await Promise.all([products(locale, page, q, category,features,facets,true), categories(locale)]).catch(error=>{if(error instanceof CatalogQueryInvalid)notFound();if(error instanceof CatalogUnavailable)return null;throw error;});
+  if(!loaded)return <ServiceState locale={locale}/>;
+  const [result,groups]=loaded;
   const choices=result.meta.features||[];
   const link = (n: number, selected: string | undefined,attributes=features) => `${href(locale, 'shop')}?${new URLSearchParams({ ...(q ? { q } : {}), ...(selected ? { category: selected } : {}),...(attributes.length?{features:attributes.join(',')} :{}),...(facets.length?{facets:JSON.stringify(facets)}:{}), page: String(n) })}`;
   return <>
