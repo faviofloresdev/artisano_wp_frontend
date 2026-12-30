@@ -13,6 +13,8 @@ import styles from './catering-page.module.css';
 export function PartyTrayBuilder({ locale, trays, sizes, whatsapp, whatsappLabel, instagram }: { locale: Locale; trays: ContentSection; sizes?: ContentSection; whatsapp?: string; whatsappLabel?: string; instagram?: string }) {
  const es = locale === 'es', options = (trays.items || []).filter(item => item.title?.trim()), quantities = (sizes?.items || []).filter(item => item.title?.trim());
  const [trayIndex, setTrayIndex] = useState(0), [sizeIndex, setSizeIndex] = useState(0);
+ const [filling, setFilling] = useState<'chicken' | 'beef'>('chicken');
+ const fillingLabel = filling === 'chicken' ? (es ? 'Pollo' : 'Chicken') : (es ? 'Carne de res' : 'Beef');
  const [eventDate, setEventDate] = useState(''), [guests, setGuests] = useState('');
  const guestsInvalid = guests !== '' && (!Number.isSafeInteger(Number(guests)) || Number(guests) < 1);
  const dateInvalid = eventDate !== '' && (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate) || !Number.isFinite(new Date(`${eventDate}T12:00:00`).getTime()));
@@ -20,13 +22,13 @@ export function PartyTrayBuilder({ locale, trays, sizes, whatsapp, whatsappLabel
  const formattedDate = eventDate && !dateInvalid ? new Intl.DateTimeFormat(es ? 'es-US' : 'en-US', { dateStyle: 'long' }).format(new Date(`${eventDate}T12:00:00`)) : '';
  const tray = options[trayIndex] || options[0], size = quantities[sizeIndex] || quantities[0];
  if (!tray) return null;
- const selection = `${tray.title}${size ? ` · ${size.title} ${size.subtitle || ''}` : ''}`;
+ const selection = `${tray.title}${size ? ` · ${size.title} ${size.subtitle || ''}` : ''} · ${fillingLabel}`;
  let inquiry: string | undefined;
  try {
   const url = new URL(whatsapp || '');
   if (url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com'].includes(url.hostname) && !url.username && !url.password) {
    url.searchParams.set('text', es ? `Hola, me interesa ${tray.title}${size ? ` de ${size.title} ${size.subtitle || 'unidades'}` : ''}. Quisiera consultar disponibilidad y precio para mi evento.` : `Hi, I'm interested in the ${tray.title}${size ? ` with ${size.title} ${size.subtitle || 'pieces'}` : ''}. I'd like to ask about availability and pricing for my event.`);
-   const details = [formattedDate && `${es ? 'Fecha del evento' : 'Event date'}: ${formattedDate}.`, guests && !guestsInvalid && `${es ? 'Número de personas' : 'Number of guests'}: ${Number(guests)}.`].filter(Boolean);
+   const details = [`${es ? 'Relleno' : 'Filling'}: ${fillingLabel}.`, formattedDate && `${es ? 'Fecha del evento' : 'Event date'}: ${formattedDate}.`, guests && !guestsInvalid && `${es ? 'Número de personas' : 'Number of guests'}: ${Number(guests)}.`].filter(Boolean);
    if (details.length) url.searchParams.set('text', `${url.searchParams.get('text')}\n${details.join('\n')}`);
    inquiry = url.href;
   }
@@ -38,6 +40,7 @@ export function PartyTrayBuilder({ locale, trays, sizes, whatsapp, whatsappLabel
    <div className={styles.trayCopy}><div className={styles.trayName}><h3>{item.title}</h3><span className={styles.check} aria-hidden="true">{index === trayIndex && <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m5 12 4 4L19 6"/></svg>}</span></div><p>{item.text}</p><span className={styles.choose}>{index === trayIndex ? (es ? 'Tu elección' : 'Your choice') : trays.primaryLabel || (es ? 'Elegir esta bandeja' : 'Choose this tray')}<span aria-hidden="true">→</span></span></div>
   </label>)}</fieldset>
   {!!quantities.length && <fieldset className={styles.sizes}><legend className="sr-only">{sizes?.title || (es ? 'Cantidad de unidades' : 'Unit count')}</legend><div className={styles.sizeCopy}><span className={styles.step}>02</span><div><h3>{sizes?.title}</h3><p>{sizes?.text}</p></div></div><div className={styles.sizeOptions}>{quantities.map((item, index) => <label key={index} className={styles.size} data-party-size data-selected={index === sizeIndex}><input className="sr-only" type="radio" name="party-size" value={index} checked={index === sizeIndex} onChange={() => setSizeIndex(index)}/><strong>{item.title}</strong><span>{item.subtitle}</span></label>)}</div></fieldset>}
+  <fieldset className={styles.sizes}><legend className="sr-only">{es ? 'Elige el relleno' : 'Choose the filling'}</legend><div className={styles.sizeCopy}><span className={styles.step}>03</span><div><h3>{es ? 'Elige el relleno' : 'Choose the filling'}</h3><p>{es ? 'Pollo o carne de res para tu bandeja.' : 'Chicken or beef for your tray.'}</p></div></div><div className={styles.fillingOptions}>{(['chicken', 'beef'] as const).map(value => <label key={value} className={styles.filling} data-party-filling data-selected={filling === value}><input className="sr-only" type="radio" name="party-filling" value={value} checked={filling === value} onChange={() => setFilling(value)}/><strong>{value === 'chicken' ? (es ? 'Pollo' : 'Chicken') : (es ? 'Carne de res' : 'Beef')}</strong></label>)}</div></fieldset>
   <fieldset className={styles.eventDetails}>
    <legend>{es ? 'Cuéntanos sobre tu evento' : 'Tell us about your event'}</legend>
    <p id="catering-event-help">{es ? 'Opcional. Incluiremos estos datos en el mensaje que elijas enviar por WhatsApp para coordinar tu pedido. La consulta no reserva una fecha.' : 'Optional. We’ll include these details in the message you choose to send through WhatsApp to arrange your order. An inquiry does not reserve a date.'} <Link href={href(locale,'privacy')}>{es?'Política de privacidad':'Privacy policy'}</Link></p>
