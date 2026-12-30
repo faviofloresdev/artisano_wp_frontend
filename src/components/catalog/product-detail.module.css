@@ -1,6 +1,6 @@
 .layout:global(.product-detail) { align-items: start; }
 .gallery { min-width: 0; align-self:start; }
-.photo { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: var(--brand-beige); }
+.photo { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #fff; }
 .photo img { object-fit: contain; }
 .zoomSurface { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:zoom-in; --zoom-x:50%; --zoom-y:50%; }
 .zoomSurface img { transform:scale(1); transform-origin:var(--zoom-x) var(--zoom-y); transition:transform 220ms ease; }
@@ -9,9 +9,9 @@
 .zoomSurface:focus-visible { outline:3px solid var(--brand-wine); outline-offset:-4px; border-radius:18px; }
 .zoomOpen { position:absolute; right:16px; bottom:16px; display:grid; place-items:center; width:44px; height:44px; border:1px solid #decaba; border-radius:50%; background:#fff; color:var(--brand-wine); box-shadow:0 2px 8px #0001; }
 .thumbnails { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-.thumbnails button { min-width: 80px; min-height: 80px; padding: 3px; border: 2px solid transparent; border-radius: 10px; background: var(--color-paper); }
+.thumbnails button { width:76px; height:76px; min-width:76px; min-height:76px; padding:0;overflow:hidden; border: 2px solid transparent; border-radius: 10px; background: #fff; }
 .thumbnails button[aria-pressed=true] { border-color: var(--brand-wine); }
-.thumbnails img { display: block; border-radius: 6px; object-fit: contain; }
+.thumbnails img { display:block;width:100%;height:100%;border-radius:6px;object-fit:cover; }
 .intro { padding-top: 24px; min-width: 0; }
 .intro h1 { font-size: clamp(2.4rem,4vw,4.2rem); margin-bottom: 20px; }
 .presentation { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: calc(.85rem + 2pt); color: var(--brand-coffee); font-weight: 700; }
@@ -44,5 +44,5 @@
 @media (prefers-reduced-motion: reduce) {
  .accordion summary > span,.accordion::details-content,.zoomSurface img { transition: none; }
 }
-@media(max-width:760px) { .gallery { position: static; } .intro { padding-top: 0; } .photo { aspect-ratio: 4 / 5; } .features { gap: 8px; } .accordion summary { padding-inline: 18px; } .accordionBody { padding-inline: 18px; } }
+@media(max-width:760px) { .gallery { position: static; } .intro { padding-top: 0; } .features { gap: 8px; } .accordion summary { padding-inline: 18px; } .accordionBody { padding-inline: 18px; } }
 .attributes{display:grid;gap:.5rem;margin:1rem 0}.attributes>div{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;border-bottom:1px solid #dfd1c4;padding:.5rem 0}.attributes dt{font-weight:600}.attributes dd{margin:0}
