@@ -156,10 +156,10 @@ test('HERO-07 photographs fill the hero behind light text and a non-interactive 
    await page.waitForFunction(()=>document.querySelector('.hero-carousel-panel[aria-hidden="false"] img').complete);
    const state=await page.$eval(activePanel,e=>{
     const panel=e.getBoundingClientRect(),image=e.querySelector('img').getBoundingClientRect(),overlay=getComputedStyle(e,'::after');
-    return {width:panel.width,height:panel.height,imageWidth:image.width,imageHeight:image.height,left:image.left-panel.left,top:image.top-panel.top,radius:getComputedStyle(e.querySelector('img')).borderRadius,gradient:overlay.backgroundImage,pointer:overlay.pointerEvents,overlayZ:Number(overlay.zIndex),copyZ:Number(getComputedStyle(e.querySelector('.home-hero-grid')).zIndex),colors:['h1','.hero-description','.hero-actions a:nth-child(2)'].map(s=>getComputedStyle(e.querySelector(s)).color)};
+    return {width:panel.width,height:panel.height,imageWidth:image.width,imageHeight:image.height,left:image.left-panel.left,top:image.top-panel.top,mediaHeight:e.querySelector('.hero-art').getBoundingClientRect().height,copyBottom:e.querySelector('.home-hero-copy').getBoundingClientRect().bottom-panel.top,radius:getComputedStyle(e.querySelector('img')).borderRadius,gradient:overlay.backgroundImage,pointer:overlay.pointerEvents,overlayZ:Number(overlay.zIndex),copyZ:Number(getComputedStyle(e.querySelector('.home-hero-grid')).zIndex),colors:['h1','.hero-description','.hero-actions a:nth-child(2)'].map(s=>getComputedStyle(e.querySelector(s)).color)};
    });
-   assert.equal(state.imageWidth,width);assert.equal(state.imageHeight,state.height);assert.equal(state.left,0);assert.equal(state.top,0);assert.equal(state.radius,'0px');
-   assert.match(state.gradient,/linear-gradient/);assert.match(state.gradient,/0\.76|0\.86/);assert.equal(state.pointer,'none');assert.ok(state.copyZ>state.overlayZ);
+   assert.equal(state.imageWidth,width);assert.ok(Math.abs(state.imageHeight-(width<=600?state.mediaHeight:state.height))<1);assert.equal(state.left,0);if(width<=600)assert.ok(state.top>=state.copyBottom+20,'Mobile image is below the copy and CTA');else assert.equal(state.top,0);assert.equal(state.radius,'0px');
+   if(width>600){assert.match(state.gradient,/linear-gradient/);assert.match(state.gradient,/0\.76|0\.86/);assert.equal(state.pointer,'none');assert.ok(state.copyZ>state.overlayZ);}
    assert.equal(state.colors[0],state.colors[1],'heading and description share the light foreground');
    assert.equal(state.colors[2],'rgb(255, 250, 243)','solid secondary CTA has light contrasting text');
    assert.equal(state.colors[0],'rgb(255, 255, 255)');
@@ -180,7 +180,7 @@ test('HERO-08 large bold type and the localized gradient keep hero text readable
     // Browsers omit the default 180deg direction when serializing CSS gradients.
     const gradient=getComputedStyle(e,'::after').backgroundImage,vertical=!gradient.startsWith('linear-gradient(90deg'),panel=e.getBoundingClientRect();
     const matches=[...gradient.matchAll(/rgba?\(([^)]+)\)(?:\s+([\d.]+)%)?/g)];
-    const stops=matches.map((m,i)=>({color:m[1].split(',').map(Number),at:m[2]===undefined?(i===0?0:1):Number(m[2])/100}));
+    const solid=getComputedStyle(e,'::after').display==='none',solidColor=getComputedStyle(e).backgroundColor.match(/[\d.]+/g).map(Number);const stops=solid?[{color:solidColor,at:0},{color:solidColor,at:1}]:matches.map((m,i)=>({color:m[1].split(',').map(Number),at:m[2]===undefined?(i===0?0:1):Number(m[2])/100}));
     const luminance=rgb=>{const v=rgb.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;});return .2126*v[0]+.7152*v[1]+.0722*v[2];};
     return ['h1','.hero-description'].map(selector=>{
      const text=e.querySelector(selector),r=text.getBoundingClientRect(),s=getComputedStyle(text),p=vertical?(r.bottom-panel.top)/panel.height:(r.right-panel.left)/panel.width;
